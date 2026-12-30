@@ -2449,7 +2449,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6004,11 +6004,11 @@ impl ShortcutStorageV2Test {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_add_stores_params_separately_from_action" => __xlate_catch_future(async { (self.test_add_stores_params_separately_from_action()).await; }).await,
-                        "test_add_without_params_keeps_legacy_shape" => __xlate_catch_future(async { (self.test_add_without_params_keeps_legacy_shape()).await; }).await,
-                        "test_update_params_replace_clear_and_preserve" => __xlate_catch_future(async { (self.test_update_params_replace_clear_and_preserve()).await; }).await,
-                        "test_add_rejects_invalid_vc_params" => __xlate_catch_future(async { (self.test_add_rejects_invalid_vc_params()).await; }).await,
-                        "test_game_params_are_not_spec_validated" => __xlate_catch_future(async { (self.test_game_params_are_not_spec_validated()).await; }).await,
+                        "test_add_stores_params_separately_from_action" => __xlate_ut_catch_future(async { (self.test_add_stores_params_separately_from_action()).await; }).await,
+                        "test_add_without_params_keeps_legacy_shape" => __xlate_ut_catch_future(async { (self.test_add_without_params_keeps_legacy_shape()).await; }).await,
+                        "test_update_params_replace_clear_and_preserve" => __xlate_ut_catch_future(async { (self.test_update_params_replace_clear_and_preserve()).await; }).await,
+                        "test_add_rejects_invalid_vc_params" => __xlate_ut_catch_future(async { (self.test_add_rejects_invalid_vc_params()).await; }).await,
+                        "test_game_params_are_not_spec_validated" => __xlate_ut_catch_future(async { (self.test_game_params_are_not_spec_validated()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6048,15 +6048,15 @@ impl ShortcutStorageV2Test {
     }
     pub async fn test_add_rejects_invalid_vc_params(&mut self) {
         let mut store = MemoryStore::new();
-        let __ut_res_4 = __xlate_catch_future(async {
+        let __ut_res_4 = __xlate_ut_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "x".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("vc")).unwrap()), (("value").to_string(), serde_json::to_value(&("echo_start")).unwrap())].into_iter().collect())), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect())))).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_4, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_5 = __xlate_catch_future(async {
+        let __ut_res_5 = __xlate_ut_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "x".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("vc")).unwrap()), (("value").to_string(), serde_json::to_value(&("echo_start")).unwrap())].into_iter().collect())), Some(serde_json::Value::Object(vec![(("speed").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())))).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_5, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_6 = __xlate_catch_future(async {
+        let __ut_res_6 = __xlate_ut_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "x".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("vc")).unwrap()), (("value").to_string(), serde_json::to_value(&("karaoke_start")).unwrap())].into_iter().collect())), Some(serde_json::Value::Object(vec![(("lyrics").to_string(), serde_json::to_value(&(123)).unwrap())].into_iter().collect())))).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_6, "ValueError", "ValueError", None, self.__base.long_message, None);
@@ -6302,12 +6302,12 @@ impl ExecuteShortcutParamsTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_vc_receives_only_filtered_valid_params" => __xlate_catch_future(async { (self.test_vc_receives_only_filtered_valid_params()).await; }).await,
-                        "test_vc_invalid_values_are_dropped_not_fatal" => __xlate_catch_future(async { (self.test_vc_invalid_values_are_dropped_not_fatal()).await; }).await,
-                        "test_vc_without_params_calls_as_before" => __xlate_catch_future(async { (self.test_vc_without_params_calls_as_before()).await; }).await,
-                        "test_game_legacy_options_are_passed" => __xlate_catch_future(async { (self.test_game_legacy_options_are_passed()).await; }).await,
-                        "test_game_v2_params_are_passed" => __xlate_catch_future(async { (self.test_game_v2_params_are_passed()).await; }).await,
-                        "test_general_and_support_called_without_params" => __xlate_catch_future(async { (self.test_general_and_support_called_without_params()).await; }).await,
+                        "test_vc_receives_only_filtered_valid_params" => __xlate_ut_catch_future(async { (self.test_vc_receives_only_filtered_valid_params()).await; }).await,
+                        "test_vc_invalid_values_are_dropped_not_fatal" => __xlate_ut_catch_future(async { (self.test_vc_invalid_values_are_dropped_not_fatal()).await; }).await,
+                        "test_vc_without_params_calls_as_before" => __xlate_ut_catch_future(async { (self.test_vc_without_params_calls_as_before()).await; }).await,
+                        "test_game_legacy_options_are_passed" => __xlate_ut_catch_future(async { (self.test_game_legacy_options_are_passed()).await; }).await,
+                        "test_game_v2_params_are_passed" => __xlate_ut_catch_future(async { (self.test_game_v2_params_are_passed()).await; }).await,
+                        "test_general_and_support_called_without_params" => __xlate_ut_catch_future(async { (self.test_general_and_support_called_without_params()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6530,7 +6530,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_game_legacy_options_are_passed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_game_legacy_options_are_passed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6568,7 +6568,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_game_v2_params_are_passed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_game_v2_params_are_passed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6606,7 +6606,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_general_and_support_called_without_params()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_general_and_support_called_without_params()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6644,7 +6644,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_vc_invalid_values_are_dropped_not_fatal()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_vc_invalid_values_are_dropped_not_fatal()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6682,7 +6682,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_vc_receives_only_filtered_valid_params()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_vc_receives_only_filtered_valid_params()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6720,7 +6720,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_vc_without_params_calls_as_before()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_vc_without_params_calls_as_before()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6762,7 +6762,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_add_rejects_invalid_vc_params()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_add_rejects_invalid_vc_params()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6800,7 +6800,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_add_stores_params_separately_from_action()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_add_stores_params_separately_from_action()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6838,7 +6838,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_add_without_params_keeps_legacy_shape()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_add_without_params_keeps_legacy_shape()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6876,7 +6876,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_game_params_are_not_spec_validated()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_game_params_are_not_spec_validated()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6914,7 +6914,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_update_params_replace_clear_and_preserve()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_update_params_replace_clear_and_preserve()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

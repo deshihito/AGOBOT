@@ -1765,7 +1765,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5396,11 +5396,11 @@ impl RedirectTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_redirect_to_private_is_rejected_before_second_request" => __xlate_catch_future(async { (self.test_redirect_to_private_is_rejected_before_second_request()).await; }).await,
-                        "test_public_relative_redirect_is_followed" => __xlate_catch_future(async { (self.test_public_relative_redirect_is_followed()).await; }).await,
-                        "test_oversized_body_is_rejected" => __xlate_catch_future(async { (self.test_oversized_body_is_rejected()).await; }).await,
-                        "test_partial_chunks_are_read_to_eof" => __xlate_catch_future(async { (self.test_partial_chunks_are_read_to_eof()).await; }).await,
-                        "test_streaming_body_limit_is_enforced" => __xlate_catch_future(async { (self.test_streaming_body_limit_is_enforced()).await; }).await,
+                        "test_redirect_to_private_is_rejected_before_second_request" => __xlate_ut_catch_future(async { (self.test_redirect_to_private_is_rejected_before_second_request()).await; }).await,
+                        "test_public_relative_redirect_is_followed" => __xlate_ut_catch_future(async { (self.test_public_relative_redirect_is_followed()).await; }).await,
+                        "test_oversized_body_is_rejected" => __xlate_ut_catch_future(async { (self.test_oversized_body_is_rejected()).await; }).await,
+                        "test_partial_chunks_are_read_to_eof" => __xlate_ut_catch_future(async { (self.test_partial_chunks_are_read_to_eof()).await; }).await,
+                        "test_streaming_body_limit_is_enforced" => __xlate_ut_catch_future(async { (self.test_streaming_body_limit_is_enforced()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5481,8 +5481,8 @@ impl PublicResolverTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_rejects_private_ip_from_actual_connector_resolution" => __xlate_catch_future(async { (self.test_rejects_private_ip_from_actual_connector_resolution()).await; }).await,
-                        "test_accepts_public_ip_from_actual_connector_resolution" => __xlate_catch_future(async { (self.test_accepts_public_ip_from_actual_connector_resolution()).await; }).await,
+                        "test_rejects_private_ip_from_actual_connector_resolution" => __xlate_ut_catch_future(async { (self.test_rejects_private_ip_from_actual_connector_resolution()).await; }).await,
+                        "test_accepts_public_ip_from_actual_connector_resolution" => __xlate_ut_catch_future(async { (self.test_accepts_public_ip_from_actual_connector_resolution()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5498,7 +5498,7 @@ impl PublicResolverTest {
     pub async fn test_rejects_private_ip_from_actual_connector_resolution(&mut self) {
         let mut resolver = crate::core::general::web_search::PublicResolver::new();
         resolver._resolver = todo!("UNIMPLEMENTED: TestCase method `Resolver` is unsupported");
-        let __ut_res_18 = __xlate_catch_future(async {
+        let __ut_res_18 = __xlate_ut_catch_future(async {
             (resolver.resolve("attacker.example".to_string(), 80, socket.AF_INET)).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_18, "OSError", "OSError", None, self.__base.long_message, None);

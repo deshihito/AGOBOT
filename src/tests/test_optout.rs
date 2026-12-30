@@ -2925,7 +2925,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6484,9 +6484,9 @@ impl StoreTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "test_defaults_are_all_false" => __xlate_catch(|| { self.test_defaults_are_all_false(); }),
-                        "test_set_and_read_back_per_user" => __xlate_catch_future(async { (self.test_set_and_read_back_per_user()).await; }).await,
-                        "test_clearing_all_removes_record" => __xlate_catch_future(async { (self.test_clearing_all_removes_record()).await; }).await,
-                        "test_unknown_feature_rejected" => __xlate_catch_future(async { (self.test_unknown_feature_rejected()).await; }).await,
+                        "test_set_and_read_back_per_user" => __xlate_ut_catch_future(async { (self.test_set_and_read_back_per_user()).await; }).await,
+                        "test_clearing_all_removes_record" => __xlate_ut_catch_future(async { (self.test_clearing_all_removes_record()).await; }).await,
+                        "test_unknown_feature_rejected" => __xlate_ut_catch_future(async { (self.test_unknown_feature_rejected()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6520,7 +6520,7 @@ impl StoreTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("42").to_string()), __xlate_py_from_json(&(store.data)), self.__base.long_message, None);
     }
     pub async fn test_unknown_feature_rejected(&mut self) {
-        let __ut_res_6 = __xlate_catch_future(async {
+        let __ut_res_6 = __xlate_ut_catch_future(async {
             (crate::core::general::optout::set_optout(42, "omikuji".to_string(), true, Some(FakeStore::new()))).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_6, "ValueError", "ValueError", None, self.__base.long_message, None);
@@ -6565,8 +6565,8 @@ impl PanelTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_view" => __xlate_catch(|| { self.make_view(); }),
                         "test_view_builds_with_three_toggles" => __xlate_catch(|| { self.test_view_builds_with_three_toggles(); }),
-                        "test_toggle_commentgacha_writes_store" => __xlate_catch_future(async { (self.test_toggle_commentgacha_writes_store()).await; }).await,
-                        "test_toggle_miq_writes_existing_prefs" => __xlate_catch_future(async { (self.test_toggle_miq_writes_existing_prefs()).await; }).await,
+                        "test_toggle_commentgacha_writes_store" => __xlate_ut_catch_future(async { (self.test_toggle_commentgacha_writes_store()).await; }).await,
+                        "test_toggle_miq_writes_existing_prefs" => __xlate_ut_catch_future(async { (self.test_toggle_miq_writes_existing_prefs()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6713,7 +6713,7 @@ impl ImakitaEnforcementTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_opted_out_author_excluded_from_summary_material" => __xlate_catch_future(async { (self.test_opted_out_author_excluded_from_summary_material()).await; }).await,
+                        "test_opted_out_author_excluded_from_summary_material" => __xlate_ut_catch_future(async { (self.test_opted_out_author_excluded_from_summary_material()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6826,7 +6826,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_opted_out_author_excluded_from_summary_material()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_opted_out_author_excluded_from_summary_material()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6868,7 +6868,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_toggle_commentgacha_writes_store()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_toggle_commentgacha_writes_store()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6906,7 +6906,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_toggle_miq_writes_existing_prefs()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_toggle_miq_writes_existing_prefs()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7028,7 +7028,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_clearing_all_removes_record()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_clearing_all_removes_record()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7104,7 +7104,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_set_and_read_back_per_user()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_set_and_read_back_per_user()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7142,7 +7142,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unknown_feature_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unknown_feature_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

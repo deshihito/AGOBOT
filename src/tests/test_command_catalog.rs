@@ -4773,7 +4773,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8752,13 +8752,13 @@ impl CommandCatalogTest {
         let mut choices = self.run_async(complete(interaction, "vc"));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut everything = self.run_async(complete(interaction, ""));
-        __xlate_assert_eq(__XlatePyVal::Int(((match everything {})) as i128), __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::help::help::command_catalog::visible_commands(&(CommandCatalogTest::__classvar_catalog().lock().unwrap().clone()), { None })).iter().map(|__pyv_109| __xlate_py_from_json((__pyv_109))).collect())]), self.__base.long_message, None);
-        __xlate_assert_cmp(__XlatePyVal::Int(((match everything {})) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
+        __xlate_assert_eq(match everything {}, __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::help::help::command_catalog::visible_commands(&(CommandCatalogTest::__classvar_catalog().lock().unwrap().clone()), { None })).iter().map(|__pyv_109| __xlate_py_from_json((__pyv_109))).collect())]), self.__base.long_message, None);
+        __xlate_assert_cmp(match everything {}, __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
         {
             let __never_110 = match everything {};
             let mut choice = match __never_110 {};
-            __xlate_assert_cmp(__XlatePyVal::Int(((match choice {})) as i128), __XlatePyVal::Int(((100)) as i128), "less_equal", self.__base.long_message, None);
-            __xlate_assert_cmp(__XlatePyVal::Int(((match choice {})) as i128), __XlatePyVal::Int(((100)) as i128), "less_equal", self.__base.long_message, None);
+            __xlate_assert_cmp(match choice {}, __XlatePyVal::Int(((100)) as i128), "less_equal", self.__base.long_message, None);
+            __xlate_assert_cmp(match choice {}, __XlatePyVal::Int(((100)) as i128), "less_equal", self.__base.long_message, None);
         }
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

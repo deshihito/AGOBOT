@@ -2548,7 +2548,7 @@ impl EarthquakeCog {
         }
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=POLL_SECONDS)` is unsupported by default (core/support/earthquake/cog.py:216:4)
-    pub async fn poll_loop(&self) {
+    pub async fn poll_loop(&mut self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

@@ -3414,7 +3414,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7085,8 +7085,8 @@ impl ForcedDisplayApiTest {
         __errs
     }
     pub fn test_no_per_guild_toggle_api_remains(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(ads, "ads_enabled"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(ads, "set_ads_enabled"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 
@@ -7125,9 +7125,9 @@ impl BumpRecordAdTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "record" => __xlate_catch_future(async { (self.record(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_record_embed_has_ad_field_by_default" => __xlate_catch_future(async { (self.test_record_embed_has_ad_field_by_default()).await; }).await,
-                        "test_record_embed_has_ad_field_even_with_legacy_off_setting" => __xlate_catch_future(async { (self.test_record_embed_has_ad_field_even_with_legacy_off_setting()).await; }).await,
+                        "record" => __xlate_ut_catch_future(async { (self.record(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_record_embed_has_ad_field_by_default" => __xlate_ut_catch_future(async { (self.test_record_embed_has_ad_field_by_default()).await; }).await,
+                        "test_record_embed_has_ad_field_even_with_legacy_off_setting" => __xlate_ut_catch_future(async { (self.test_record_embed_has_ad_field_even_with_legacy_off_setting()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7201,8 +7201,8 @@ impl SokunukeRecordAdTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_announce_has_ad_field_by_default" => __xlate_catch_future(async { (self.test_announce_has_ad_field_by_default()).await; }).await,
-                        "test_announce_has_ad_field_even_with_legacy_off_setting" => __xlate_catch_future(async { (self.test_announce_has_ad_field_even_with_legacy_off_setting()).await; }).await,
+                        "test_announce_has_ad_field_by_default" => __xlate_ut_catch_future(async { (self.test_announce_has_ad_field_by_default()).await; }).await,
+                        "test_announce_has_ad_field_even_with_legacy_off_setting" => __xlate_ut_catch_future(async { (self.test_announce_has_ad_field_even_with_legacy_off_setting()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7265,14 +7265,14 @@ impl SettingsPanelTest {
         __errs
     }
     pub fn test_view_has_no_ads_toggle_button(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(BumpRtaSettingsView, "ads_button"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
         let mut view = BumpRtaSettingsView(());
         let mut custom_ids = view.clone().get_children().iter().map(|child| ((*child)).get_custom_id()).collect::<Vec<_>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("support:bumprta_settings:ads").to_string()), __XlatePyVal::List((custom_ids).iter().map(|__pyv_40| { let _ = (__pyv_40); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
     }
     pub fn test_view_has_no_ads_state(&mut self) {
         let mut view = BumpRtaSettingsView(());
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(view, "ads_on"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 
@@ -7310,7 +7310,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_record_embed_has_ad_field_by_default()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_record_embed_has_ad_field_by_default()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7348,7 +7348,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_record_embed_has_ad_field_even_with_legacy_off_setting()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_record_embed_has_ad_field_even_with_legacy_off_setting()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7688,7 +7688,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_announce_has_ad_field_by_default()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_announce_has_ad_field_by_default()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7730,7 +7730,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_announce_has_ad_field_even_with_legacy_off_setting()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_announce_has_ad_field_even_with_legacy_off_setting()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

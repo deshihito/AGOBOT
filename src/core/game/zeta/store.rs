@@ -1371,17 +1371,18 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.zetamodoki")))
 }
 
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct CustomSituationStore {
     pub path: PathBuf,
     pub _data: Option<Value>,
-    pub _lock: Option<Lock>,
+    pub _lock: Option<Value>,
 }
 impl CustomSituationStore {
     pub fn __xlate_placeholder() -> Self { Self { path: std::path::PathBuf::new(), _data: None, _lock: None } }
     pub fn new(path: &PathBuf) -> Self {
         Self { path: (path).clone(), _data: None, _lock: None }
     }
-    pub fn _get_lock(&mut self) -> Lock {
+    pub fn _get_lock(&mut self) -> Value {
         if self._lock.is_none() {
             self._lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
         }
@@ -1511,7 +1512,7 @@ impl CustomSituationStore {
         os.fsync(f.fileno());
         std::fs::rename(&tmp, &self.path).unwrap();
     }
-    pub async fn _save(&self) -> bool {
+    pub async fn _save(&mut self) -> bool {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_10: Option<bool> = None;
@@ -1559,11 +1560,11 @@ impl CustomSituationStore {
         }
         unreachable!();
     }
-    pub fn list(&self, user_id: i64) -> Vec<Value> {
+    pub fn list(&mut self, user_id: i64) -> Vec<Value> {
         let mut entries = __get_or(&self._root(), &format!("{}", user_id), serde_json::Value::Array(vec![]));
         { let __v = &(entries); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|e| ((e.is_object()) && __truthy(&(__get(&e, "id"))))).map(|e| e).collect::<Vec<_>>()
     }
-    pub fn get(&self, user_id: i64, entry_id: String) -> Option<Value> {
+    pub fn get(&mut self, user_id: i64, entry_id: String) -> Option<Value> {
         self.list(user_id).iter().cloned().filter(|e| __xlate_value_compare("==", &(e).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(entry_id)).unwrap())).map(|e| e).next()
     }
     pub fn to_persona(&self, entry: &Value) -> crate::core::game::zeta::common::BotPersona {

@@ -1883,7 +1883,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5439,7 +5439,7 @@ impl OthelloTest {
         let mut plain = todo!("UNIMPLEMENTED: method `convert` has no rule");
         let mut labelled = todo!("UNIMPLEMENTED: method `convert` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        { let __v = match &((todo!("UNIMPLEMENTED: PIL ImageChops.difference is unsupported (image type not proven)")).getbbox()) { Some(__pyv_30) => { let __pyt_31 = (__pyv_30); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_31.0)) as i128), __XlatePyVal::Int((*(&__pyt_31.1)) as i128), __XlatePyVal::Int((*(&__pyt_31.2)) as i128), __XlatePyVal::Int((*(&__pyt_31.3)) as i128)]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = (todo!("UNIMPLEMENTED: PIL ImageChops.difference is unsupported (image type not proven)")).getbbox(); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
     }
 }
 
@@ -5478,9 +5478,9 @@ impl OthelloSelectTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_select_places_the_corresponding_legal_move" => __xlate_catch_future(async { (self.test_select_places_the_corresponding_legal_move()).await; }).await,
-                        "test_other_players_cannot_use_select" => __xlate_catch_future(async { (self.test_other_players_cannot_use_select()).await; }).await,
-                        "test_stale_select_during_cpu_turn_is_rejected_without_exception" => __xlate_catch_future(async { (self.test_stale_select_during_cpu_turn_is_rejected_without_exception()).await; }).await,
+                        "test_select_places_the_corresponding_legal_move" => __xlate_ut_catch_future(async { (self.test_select_places_the_corresponding_legal_move()).await; }).await,
+                        "test_other_players_cannot_use_select" => __xlate_ut_catch_future(async { (self.test_other_players_cannot_use_select()).await; }).await,
+                        "test_stale_select_during_cpu_turn_is_rejected_without_exception" => __xlate_ut_catch_future(async { (self.test_stale_select_during_cpu_turn_is_rejected_without_exception()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5516,7 +5516,7 @@ impl OthelloSelectTest {
         select._values = vec!["1".to_string()];
         todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_true(__XlatePyVal::Bool((game.acted)), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_41) => __xlate_py_from_json((__pyv_41)), None => __XlatePyVal::Null }, __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((moves).iter().map(|__pyv_48| { let __pyt_49 = (__pyv_48); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_49.0)) as i128), __XlatePyVal::Int((*(&__pyt_49.1)) as i128)]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128))), __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((moves).iter().map(|__pyv_56| { let __pyt_57 = (__pyv_56); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_57.0)) as i128), __XlatePyVal::Int((*(&__pyt_57.1)) as i128)]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str((BLACK).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }, __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((moves).iter().map(|__pyv_46| { let __pyt_47 = (__pyv_46); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_47.0)) as i128), __XlatePyVal::Int((*(&__pyt_47.1)) as i128)]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128))), __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((moves).iter().map(|__pyv_54| { let __pyt_55 = (__pyv_54); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_55.0)) as i128), __XlatePyVal::Int((*(&__pyt_55.1)) as i128)]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str((BLACK).to_string()), self.__base.long_message, None);
     }
     pub async fn test_other_players_cannot_use_select(&mut self) {
         let mut game = OthelloGame::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "human".to_string(), 5);
@@ -5533,7 +5533,7 @@ impl OthelloSelectTest {
         select._values = vec!["1".to_string()];
         todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_false(__XlatePyVal::Bool((game.acted)), self.__base.long_message, None);
-        __xlate_assert_eq(match &(game.board) { Some(__pyv_59) => __xlate_py_from_json((__pyv_59)), None => __XlatePyVal::Null }, __XlatePyVal::List((new_board()).iter().map(|__pyv_62| __XlatePyVal::List((__pyv_62).iter().map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string())).collect())).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(game.board) { Some(__pyv_57) => __xlate_py_from_json((__pyv_57)), None => __XlatePyVal::Null }, __XlatePyVal::List((new_board()).iter().map(|__pyv_60| __XlatePyVal::List((__pyv_60).iter().map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string())).collect())).collect()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_stale_select_during_cpu_turn_is_rejected_without_exception(&mut self) {
@@ -5585,8 +5585,8 @@ impl PokerTest {
     pub fn test_hand_rank_order(&mut self) {
         let mut hands = vec![vec!["2♠".to_string(), "3♥".to_string(), "4♦".to_string(), "5♣".to_string(), "6♠".to_string()], vec!["A♠".to_string(), "A♥".to_string(), "A♦".to_string(), "A♣".to_string(), "2♠".to_string()], vec!["2♠".to_string(), "2♥".to_string(), "2♦".to_string(), "3♣".to_string(), "3♠".to_string()]];
         let mut ranked = hands.iter().map(|hand| (evaluate(&(serde_json::to_value(&((*hand))).unwrap()))).0).collect::<Vec<_>>();
-        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_66| __xlate_py_from_json((__pyv_66))).collect()), __XlatePyVal::Int(((1)) as i128)), __xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_69| __xlate_py_from_json((__pyv_69))).collect()), __XlatePyVal::Int(((2)) as i128)), "greater", self.__base.long_message, None);
-        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_72| __xlate_py_from_json((__pyv_72))).collect()), __XlatePyVal::Int(((2)) as i128)), __xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_75| __xlate_py_from_json((__pyv_75))).collect()), __XlatePyVal::Int(((0)) as i128)), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_64| __xlate_py_from_json((__pyv_64))).collect()), __XlatePyVal::Int(((1)) as i128)), __xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_67| __xlate_py_from_json((__pyv_67))).collect()), __XlatePyVal::Int(((2)) as i128)), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_70| __xlate_py_from_json((__pyv_70))).collect()), __XlatePyVal::Int(((2)) as i128)), __xlate_py_subscript(__XlatePyVal::List((ranked).iter().map(|__pyv_73| __xlate_py_from_json((__pyv_73))).collect()), __XlatePyVal::Int(((0)) as i128)), "greater", self.__base.long_message, None);
     }
     pub fn test_wheel_straight_flush(&mut self) {
         let (mut score, mut name) = evaluate(&(serde_json::to_value(&(vec![serde_json::Value::String(("A♠").to_string()), serde_json::Value::String(("2♠").to_string()), serde_json::Value::String(("3♠").to_string()), serde_json::Value::String(("4♠").to_string()), serde_json::Value::String(("5♠").to_string())])).unwrap()));
@@ -5624,7 +5624,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_players_cannot_use_select()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_players_cannot_use_select()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5662,7 +5662,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_places_the_corresponding_legal_move()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_places_the_corresponding_legal_move()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5700,7 +5700,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_stale_select_during_cpu_turn_is_rejected_without_exception()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_stale_select_during_cpu_turn_is_rejected_without_exception()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

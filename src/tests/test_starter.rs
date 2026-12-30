@@ -1772,7 +1772,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5460,11 +5460,11 @@ impl PanelTest {
     pub fn test_button_only_when_unclaimed(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelView (tests/test_starter.py:126:8)
         let mut view = MoneyPanelView::new(__XlateNamespace::new(vec![]), 1, "home");
-        let mut labels = view.children.into_iter().map(|c| getattr(c, "label", ())).collect::<Vec<_>>();
+        let mut labels = view.children.into_iter().map(|c| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).collect::<Vec<_>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("スターターを受け取る").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_11| { let _ = (__pyv_11); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         view._starter = true;
         view.refresh();
-        labels = view.children.into_iter().map(|c| getattr(c, "label", ())).collect::<Vec<_>>();
+        labels = view.children.into_iter().map(|c| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("スターターを受け取る").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_13| { let _ = (__pyv_13); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
     }
     pub fn test_guide_line_only_for_low_balance(&mut self) {

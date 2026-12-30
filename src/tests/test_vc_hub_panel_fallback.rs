@@ -1638,7 +1638,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5190,10 +5190,10 @@ impl VcPanelFallbackTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "run_vc" => __xlate_catch_future(async { (self.run_vc(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_normal_path_uses_followup" => __xlate_catch_future(async { (self.test_normal_path_uses_followup()).await; }).await,
-                        "test_unknown_interaction_falls_back_to_channel_message" => __xlate_catch_future(async { (self.test_unknown_interaction_falls_back_to_channel_message()).await; }).await,
-                        "test_other_not_found_still_raises" => __xlate_catch_future(async { (self.test_other_not_found_still_raises()).await; }).await,
+                        "run_vc" => __xlate_ut_catch_future(async { (self.run_vc(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_normal_path_uses_followup" => __xlate_ut_catch_future(async { (self.test_normal_path_uses_followup()).await; }).await,
+                        "test_unknown_interaction_falls_back_to_channel_message" => __xlate_ut_catch_future(async { (self.test_unknown_interaction_falls_back_to_channel_message()).await; }).await,
+                        "test_other_not_found_still_raises" => __xlate_ut_catch_future(async { (self.test_other_not_found_still_raises()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5222,7 +5222,7 @@ impl VcPanelFallbackTest {
     pub async fn test_unknown_interaction_falls_back_to_channel_message(&mut self) {
         let mut interaction = make_interaction(not_found(10062));
         __xlate_log_capture_begin(Some("cogs.sio_voice".to_string()), 30i64);
-        let __ut_res_0 = __xlate_catch_future(async {
+        let __ut_res_0 = __xlate_ut_catch_future(async {
             (self.run_vc(interaction)).await;
         }).await;
         let __ut_records_1 = __xlate_log_capture_end();
@@ -5234,7 +5234,7 @@ impl VcPanelFallbackTest {
     }
     pub async fn test_other_not_found_still_raises(&mut self) {
         let mut interaction = make_interaction(not_found(10008));
-        let __ut_res_5 = __xlate_catch_future(async {
+        let __ut_res_5 = __xlate_ut_catch_future(async {
             (self.run_vc(interaction)).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_5, "NotFound", "NotFound", None, self.__base.long_message, None);
@@ -5282,7 +5282,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_path_uses_followup()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_path_uses_followup()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5324,7 +5324,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_not_found_still_raises()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_not_found_still_raises()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5366,7 +5366,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unknown_interaction_falls_back_to_channel_message()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unknown_interaction_falls_back_to_channel_message()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

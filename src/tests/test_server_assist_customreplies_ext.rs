@@ -1876,7 +1876,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5513,11 +5513,11 @@ impl CustomReplyExtTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_variables_are_expanded" => __xlate_catch_future(async { (self.test_variables_are_expanded()).await; }).await,
-                        "test_role_is_granted_on_trigger" => __xlate_catch_future(async { (self.test_role_is_granted_on_trigger()).await; }).await,
-                        "test_role_not_granted_twice" => __xlate_catch_future(async { (self.test_role_not_granted_twice()).await; }).await,
-                        "test_min_role_blocks_members_without_role" => __xlate_catch_future(async { (self.test_min_role_blocks_members_without_role()).await; }).await,
-                        "test_min_role_allows_member_with_role_and_admin" => __xlate_catch_future(async { (self.test_min_role_allows_member_with_role_and_admin()).await; }).await,
+                        "test_variables_are_expanded" => __xlate_ut_catch_future(async { (self.test_variables_are_expanded()).await; }).await,
+                        "test_role_is_granted_on_trigger" => __xlate_ut_catch_future(async { (self.test_role_is_granted_on_trigger()).await; }).await,
+                        "test_role_not_granted_twice" => __xlate_ut_catch_future(async { (self.test_role_not_granted_twice()).await; }).await,
+                        "test_min_role_blocks_members_without_role" => __xlate_ut_catch_future(async { (self.test_min_role_blocks_members_without_role()).await; }).await,
+                        "test_min_role_allows_member_with_role_and_admin" => __xlate_ut_catch_future(async { (self.test_min_role_allows_member_with_role_and_admin()).await; }).await,
                         "test_normalize_keeps_valid_role_id_only" => __xlate_catch(|| { self.test_normalize_keeps_valid_role_id_only(); }),
                         _ => Ok(()),
                     };
@@ -5623,7 +5623,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_min_role_allows_member_with_role_and_admin()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_min_role_allows_member_with_role_and_admin()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5665,7 +5665,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_min_role_blocks_members_without_role()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_min_role_blocks_members_without_role()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5749,7 +5749,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_role_is_granted_on_trigger()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_role_is_granted_on_trigger()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5791,7 +5791,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_role_not_granted_twice()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_role_not_granted_twice()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5833,7 +5833,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_variables_are_expanded()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_variables_are_expanded()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

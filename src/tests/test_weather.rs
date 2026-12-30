@@ -3209,7 +3209,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7113,7 +7113,7 @@ impl CogFetchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_cache_and_error" => __xlate_catch_future(async { (self.test_cache_and_error()).await; }).await,
+                        "test_cache_and_error" => __xlate_ut_catch_future(async { (self.test_cache_and_error()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7140,7 +7140,7 @@ impl CogFetchTest {
         (fetcher).assert_awaited_once();
         let mut failing = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("WeatherFetchError", __xlate_py_str(&__XlatePyVal::Str(("接続失敗").to_string()))); __mock };
         cog._fetcher = failing.clone();
-        let __ut_res_146 = __xlate_catch_future(async {
+        let __ut_res_146 = __xlate_ut_catch_future(async {
             (cog.get_forecast("270000".to_string())).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_146, "WeatherFetchError", "WeatherFetchError", None, self.__base.long_message, None);
@@ -7293,7 +7293,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cache_and_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cache_and_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

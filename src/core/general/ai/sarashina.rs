@@ -1947,7 +1947,7 @@ pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
         if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             return result["text"].strip();
         }
-        __data_logger().warning(&format!("Sarashina 音声認識の応答に text がありません。応答の型: {}", r#type(result).__name__));
+        __data_logger().warning(&format!("Sarashina 音声認識の応答に text がありません。応答の型: {}", todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")));
         __xlate_raise("RuntimeError", format!("{}", "Sarashina 音声認識 API の応答に文字起こし結果がありませんでした。"));
     }
     __str_of(&((_with_key_failover(_attempt)).await))

@@ -3170,7 +3170,7 @@ pub fn reset_cache() {
 
 pub fn _entry_store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__entries().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
@@ -3537,7 +3537,7 @@ pub async fn _create_temp(cog: &Value, guild: &Value, member: &Value, join_chann
         }
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (panel) escape into enclosing scope (core/support/server_assist/features/tempvoice.py:236:4)
-    (_put_entry(channel.id, &(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(channel.id)).unwrap()), (("guild_id").to_string(), (guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()), (("owner_id").to_string(), (member.get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()), (("panel_id").to_string(), serde_json::to_value(&(getattr(panel, "id", ()))).unwrap())].into_iter().collect())))).await;
+    (_put_entry(channel.id, &(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(channel.id)).unwrap()), (("guild_id").to_string(), (guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()), (("owner_id").to_string(), (member.get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()), (("panel_id").to_string(), { let _ = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")); serde_json::Value::Null })].into_iter().collect())))).await;
 }
 
 pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, after: &Value) {

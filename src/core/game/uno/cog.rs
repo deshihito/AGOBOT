@@ -4266,7 +4266,7 @@ impl Uno {
     pub fn _clear_snapshot(&self, channel_id: Option<Value>) {
         crate::core::game::hub::game_restore::clear_session("uno".to_string(), ((channel_id).clone().unwrap()).as_i64().unwrap());
     }
-    pub async fn restore_after_restart(&self) {
+    pub async fn restore_after_restart(&mut self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("uno".to_string());
         for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;
@@ -4322,9 +4322,9 @@ impl Uno {
     // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): channel_id, entry (core/game/uno/cog.py:850:4)
     pub async fn finish_game(&self, channel_id: i64, winner_id: i64) {
         let mut channel = todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
-        let mut guild = getattr(match channel {}, "guild", ());
-        if (__xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) && { let _ = (guild); false }) {
-            (crate::core::game::hub::party_ranking::shared().record_win(guild.id, winner_id, "uno".to_string())).await;
+        let mut guild = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if (__xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) && match guild {}) {
+            (crate::core::game::hub::party_ranking::shared().record_win(match guild {}, winner_id, "uno".to_string())).await;
         }
         let mut body = format!("*** {} さんが手札をすべて使い切り、見事勝利しました！ ***", cached_display_name(self.bot, winner_id, ()));
         if __xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) {

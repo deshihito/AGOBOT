@@ -5092,7 +5092,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -9188,14 +9188,14 @@ impl LunaSettingsStoreTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
-                        "test_settings_round_trip" => __xlate_catch_future(async { (self.test_settings_round_trip()).await; }).await,
-                        "test_delete_custom_persona_clears_settings" => __xlate_catch_future(async { (self.test_delete_custom_persona_clears_settings()).await; }).await,
+                        "test_settings_round_trip" => __xlate_ut_catch_future(async { (self.test_settings_round_trip()).await; }).await,
+                        "test_delete_custom_persona_clears_settings" => __xlate_ut_catch_future(async { (self.test_delete_custom_persona_clears_settings()).await; }).await,
                         "test_support_registration" => __xlate_catch(|| { self.test_support_registration(); }),
                         "test_action_registry_spec" => __xlate_catch(|| { self.test_action_registry_spec(); }),
                         "test_view_builds_with_expected_controls" => __xlate_catch(|| { self.test_view_builds_with_expected_controls(); }),
-                        "test_on_message_groups_fragmented_sends_into_one_reply" => __xlate_catch_future(async { (self.test_on_message_groups_fragmented_sends_into_one_reply()).await; }).await,
-                        "test_on_message_probability_zero_never_replies" => __xlate_catch_future(async { (self.test_on_message_probability_zero_never_replies()).await; }).await,
-                        "test_on_message_ignores_bots_commands_and_other_channels" => __xlate_catch_future(async { (self.test_on_message_ignores_bots_commands_and_other_channels()).await; }).await,
+                        "test_on_message_groups_fragmented_sends_into_one_reply" => __xlate_ut_catch_future(async { (self.test_on_message_groups_fragmented_sends_into_one_reply()).await; }).await,
+                        "test_on_message_probability_zero_never_replies" => __xlate_ut_catch_future(async { (self.test_on_message_probability_zero_never_replies()).await; }).await,
+                        "test_on_message_ignores_bots_commands_and_other_channels" => __xlate_ut_catch_future(async { (self.test_on_message_ignores_bots_commands_and_other_channels()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9254,7 +9254,7 @@ impl LunaSettingsStoreTest {
     }
     pub fn test_view_builds_with_expected_controls(&mut self) {
         let mut view = crate::core::support::server_assist::features::luna_ai::build_view(&(serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(())).unwrap())]))).unwrap()), 1);
-        let mut kinds = view.clone().get_children().iter().map(|item| (r#type((*item)).__name__).clone()).collect::<Vec<_>>();
+        let mut kinds = view.clone().get_children().iter().map(|item| (todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).clone()).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("AssistChannelSelect").to_string()), __XlatePyVal::List((kinds).iter().map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("LunaCustomButton").to_string()), __XlatePyVal::List((kinds).iter().map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("LunaCustomDeleteButton").to_string()), __XlatePyVal::List((kinds).iter().map(|__pyv_148| __XlatePyVal::Str((__pyv_148).to_string())).collect()), self.__base.long_message, None);
@@ -9370,11 +9370,11 @@ impl IconTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "test_icon_asset_is_bundled_jpeg" => __xlate_catch(|| { self.test_icon_asset_is_bundled_jpeg(); }),
-                        "test_create_webhook_sets_avatar_bytes" => __xlate_catch_future(async { (self.test_create_webhook_sets_avatar_bytes()).await; }).await,
-                        "test_existing_webhook_without_avatar_gets_edited" => __xlate_catch_future(async { (self.test_existing_webhook_without_avatar_gets_edited()).await; }).await,
-                        "test_webhook_is_cached_per_channel" => __xlate_catch_future(async { (self.test_webhook_is_cached_per_channel()).await; }).await,
-                        "test_existing_webhook_with_avatar_is_left_alone" => __xlate_catch_future(async { (self.test_existing_webhook_with_avatar_is_left_alone()).await; }).await,
-                        "test_send_reply_avatar_url_only_from_env" => __xlate_catch_future(async { (self.test_send_reply_avatar_url_only_from_env()).await; }).await,
+                        "test_create_webhook_sets_avatar_bytes" => __xlate_ut_catch_future(async { (self.test_create_webhook_sets_avatar_bytes()).await; }).await,
+                        "test_existing_webhook_without_avatar_gets_edited" => __xlate_ut_catch_future(async { (self.test_existing_webhook_without_avatar_gets_edited()).await; }).await,
+                        "test_webhook_is_cached_per_channel" => __xlate_ut_catch_future(async { (self.test_webhook_is_cached_per_channel()).await; }).await,
+                        "test_existing_webhook_with_avatar_is_left_alone" => __xlate_ut_catch_future(async { (self.test_existing_webhook_with_avatar_is_left_alone()).await; }).await,
+                        "test_send_reply_avatar_url_only_from_env" => __xlate_ut_catch_future(async { (self.test_send_reply_avatar_url_only_from_env()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9621,7 +9621,7 @@ impl FakePostgrestQuery {
                 let mut row = match __never_196 {};
                 if keys.iter().all(|k| match row {}) {
                     match row {};
-                    return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![match row {}]))).unwrap())]);
+                    return __XlateNamespace::new(vec![("data".to_string(), { let _ = (match row {}); serde_json::Value::Null })]);
                 }
             }
             match rows {};
@@ -9883,9 +9883,9 @@ impl WebSearchFetchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_fetch_returns_blocks_when_cue_matches" => __xlate_catch_future(async { (self.test_fetch_returns_blocks_when_cue_matches()).await; }).await,
-                        "test_fetch_skips_without_cue" => __xlate_catch_future(async { (self.test_fetch_skips_without_cue()).await; }).await,
-                        "test_fetch_failure_is_soft" => __xlate_catch_future(async { (self.test_fetch_failure_is_soft()).await; }).await,
+                        "test_fetch_returns_blocks_when_cue_matches" => __xlate_ut_catch_future(async { (self.test_fetch_returns_blocks_when_cue_matches()).await; }).await,
+                        "test_fetch_skips_without_cue" => __xlate_ut_catch_future(async { (self.test_fetch_skips_without_cue()).await; }).await,
+                        "test_fetch_failure_is_soft" => __xlate_ut_catch_future(async { (self.test_fetch_failure_is_soft()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10105,7 +10105,7 @@ impl SendSanitizeTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_send_reply_sanitizes_mentions" => __xlate_catch_future(async { (self.test_send_reply_sanitizes_mentions()).await; }).await,
+                        "test_send_reply_sanitizes_mentions" => __xlate_ut_catch_future(async { (self.test_send_reply_sanitizes_mentions()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10251,11 +10251,11 @@ impl LoadingPlaceholderTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_send_loading_returns_message_and_delete_removes_it" => __xlate_catch_future(async { (self.test_send_loading_returns_message_and_delete_removes_it()).await; }).await,
-                        "test_send_loading_failure_is_soft" => __xlate_catch_future(async { (self.test_send_loading_failure_is_soft()).await; }).await,
+                        "test_send_loading_returns_message_and_delete_removes_it" => __xlate_ut_catch_future(async { (self.test_send_loading_returns_message_and_delete_removes_it()).await; }).await,
+                        "test_send_loading_failure_is_soft" => __xlate_ut_catch_future(async { (self.test_send_loading_failure_is_soft()).await; }).await,
                         "_runtime" => __xlate_catch(|| { self._runtime(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_placeholder_shown_and_removed_on_success" => __xlate_catch_future(async { (self.test_placeholder_shown_and_removed_on_success()).await; }).await,
-                        "test_placeholder_removed_on_generation_failure" => __xlate_catch_future(async { (self.test_placeholder_removed_on_generation_failure()).await; }).await,
+                        "test_placeholder_shown_and_removed_on_success" => __xlate_ut_catch_future(async { (self.test_placeholder_shown_and_removed_on_success()).await; }).await,
+                        "test_placeholder_removed_on_generation_failure" => __xlate_ut_catch_future(async { (self.test_placeholder_removed_on_generation_failure()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10439,9 +10439,9 @@ impl KiosapiTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "test_config_prefers_ai_prefixed_key_and_default_base" => __xlate_catch(|| { self.test_config_prefers_ai_prefixed_key_and_default_base(); }),
                         "test_config_falls_back_to_plain_key" => __xlate_catch(|| { self.test_config_falls_back_to_plain_key(); }),
-                        "test_sse_deltas_parse_openai_stream" => __xlate_catch_future(async { (self.test_sse_deltas_parse_openai_stream()).await; }).await,
-                        "test_chat_text_routes_to_kiosapi_when_selected" => __xlate_catch_future(async { (self.test_chat_text_routes_to_kiosapi_when_selected()).await; }).await,
-                        "test_kiosapi_stream_requires_key" => __xlate_catch_future(async { (self.test_kiosapi_stream_requires_key()).await; }).await,
+                        "test_sse_deltas_parse_openai_stream" => __xlate_ut_catch_future(async { (self.test_sse_deltas_parse_openai_stream()).await; }).await,
+                        "test_chat_text_routes_to_kiosapi_when_selected" => __xlate_ut_catch_future(async { (self.test_chat_text_routes_to_kiosapi_when_selected()).await; }).await,
+                        "test_kiosapi_stream_requires_key" => __xlate_ut_catch_future(async { (self.test_kiosapi_stream_requires_key()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10482,7 +10482,7 @@ impl KiosapiTest {
             // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_luna_ai.py:1020:12)
         }
         let mut got = todo!("UNIMPLEMENTED: async comprehensions are not supported");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match got {}, __XlatePyVal::List(vec![__XlatePyVal::Str(("まぁ").to_string()), __XlatePyVal::Str(("様子").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_chat_text_routes_to_kiosapi_when_selected(&mut self) {
         // UNIMPLEMENTED: function `fake_stream` has unannotated parameter(s): messages, max_tokens (tests/test_luna_ai.py:1026:8)
@@ -10491,16 +10491,16 @@ impl KiosapiTest {
         todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_kiosapi_stream_requires_key(&mut self) {
-        let __patcher_244 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_244.start();
-        let __patchguard_245 = __XlatePatchGuard { patcher: __patcher_244 };
+        let __patcher_243 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_243.start();
+        let __patchguard_244 = __XlatePatchGuard { patcher: __patcher_243 };
         { let __k = "AI_KIOSAPI_API_KEY".to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         { let __k = "KIOSAPI_API_KEY".to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
-        let __ut_res_246 = __xlate_catch(|| {
+        let __ut_res_245 = __xlate_catch(|| {
             // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1043:16)
         });
-        let _ = __xlate_check_raises(__ut_res_246, "RuntimeError", "RuntimeError", None, self.__base.long_message, None);
-        drop(__patchguard_245);
+        let _ = __xlate_check_raises(__ut_res_245, "RuntimeError", "RuntimeError", None, self.__base.long_message, None);
+        drop(__patchguard_244);
     }
 }
 
@@ -10538,8 +10538,8 @@ impl ChatTextTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_chat_text_accumulates_stream_deltas" => __xlate_catch_future(async { (self.test_chat_text_accumulates_stream_deltas()).await; }).await,
-                        "test_chat_text_propagates_http_error" => __xlate_catch_future(async { (self.test_chat_text_propagates_http_error()).await; }).await,
+                        "test_chat_text_accumulates_stream_deltas" => __xlate_ut_catch_future(async { (self.test_chat_text_accumulates_stream_deltas()).await; }).await,
+                        "test_chat_text_propagates_http_error" => __xlate_ut_catch_future(async { (self.test_chat_text_propagates_http_error()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10698,15 +10698,15 @@ impl SarashinaTest {
                         "test_config_default_and_custom_base_url" => __xlate_catch(|| { self.test_config_default_and_custom_base_url(); }),
                         "test_payload_thinking_model_widens_budget_and_sets_effort" => __xlate_catch(|| { self.test_payload_thinking_model_widens_budget_and_sets_effort(); }),
                         "test_payload_non_thinking_model_has_no_reasoning_effort" => __xlate_catch(|| { self.test_payload_non_thinking_model_has_no_reasoning_effort(); }),
-                        "test_stream_posts_and_parses_only_content_deltas" => __xlate_catch_future(async { (self.test_stream_posts_and_parses_only_content_deltas()).await; }).await,
-                        "test_stream_requires_key" => __xlate_catch_future(async { (self.test_stream_requires_key()).await; }).await,
-                        "test_stream_failover_to_next_key_on_429" => __xlate_catch_future(async { (self.test_stream_failover_to_next_key_on_429()).await; }).await,
-                        "test_stream_all_keys_429_raises_429" => __xlate_catch_future(async { (self.test_stream_all_keys_429_raises_429()).await; }).await,
-                        "test_stream_no_failover_on_non_429_error" => __xlate_catch_future(async { (self.test_stream_no_failover_on_non_429_error()).await; }).await,
-                        "test_chat_text_routes_to_sarashina_with_integration_model" => __xlate_catch_future(async { (self.test_chat_text_routes_to_sarashina_with_integration_model()).await; }).await,
-                        "test_images_not_supported_on_sarashina" => __xlate_catch_future(async { (self.test_images_not_supported_on_sarashina()).await; }).await,
-                        "test_reply_429_fails_soft_and_removes_placeholder" => __xlate_catch_future(async { (self.test_reply_429_fails_soft_and_removes_placeholder()).await; }).await,
-                        "test_integration_429_fails_soft_and_keeps_turns" => __xlate_catch_future(async { (self.test_integration_429_fails_soft_and_keeps_turns()).await; }).await,
+                        "test_stream_posts_and_parses_only_content_deltas" => __xlate_ut_catch_future(async { (self.test_stream_posts_and_parses_only_content_deltas()).await; }).await,
+                        "test_stream_requires_key" => __xlate_ut_catch_future(async { (self.test_stream_requires_key()).await; }).await,
+                        "test_stream_failover_to_next_key_on_429" => __xlate_ut_catch_future(async { (self.test_stream_failover_to_next_key_on_429()).await; }).await,
+                        "test_stream_all_keys_429_raises_429" => __xlate_ut_catch_future(async { (self.test_stream_all_keys_429_raises_429()).await; }).await,
+                        "test_stream_no_failover_on_non_429_error" => __xlate_ut_catch_future(async { (self.test_stream_no_failover_on_non_429_error()).await; }).await,
+                        "test_chat_text_routes_to_sarashina_with_integration_model" => __xlate_ut_catch_future(async { (self.test_chat_text_routes_to_sarashina_with_integration_model()).await; }).await,
+                        "test_images_not_supported_on_sarashina" => __xlate_ut_catch_future(async { (self.test_images_not_supported_on_sarashina()).await; }).await,
+                        "test_reply_429_fails_soft_and_removes_placeholder" => __xlate_ut_catch_future(async { (self.test_reply_429_fails_soft_and_removes_placeholder()).await; }).await,
+                        "test_integration_429_fails_soft_and_keeps_turns" => __xlate_ut_catch_future(async { (self.test_integration_429_fails_soft_and_keeps_turns()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10737,102 +10737,102 @@ impl SarashinaTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("sarashina")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_247 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_246 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::provider_name()).to_string()), __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
-        drop(__envpatch_247);
-        let __patcher_248 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "SARASHINA".to_string())], false);
-        let _ = __patcher_248.start();
-        let __patchguard_249 = __XlatePatchGuard { patcher: __patcher_248 };
+        drop(__envpatch_246);
+        let __patcher_247 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "SARASHINA".to_string())], false);
+        let _ = __patcher_247.start();
+        let __patchguard_248 = __XlatePatchGuard { patcher: __patcher_247 };
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::provider_name()).to_string()), __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
-        drop(__patchguard_249);
+        drop(__patchguard_248);
     }
     pub fn test_default_models_on_sarashina(&mut self) {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("sarashina")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_250 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_249 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_sarashina_env();
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::model_name()).to_string()), __XlatePyVal::Str(("sarashina3.2-mini-thinking").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::integration_model_name()).to_string()), __XlatePyVal::Str(("sarashina3-nano").to_string()), self.__base.long_message, None);
-        drop(__envpatch_250);
+        drop(__envpatch_249);
     }
     pub fn test_model_env_overrides_win_on_sarashina(&mut self) {
         let mut extra = serde_json::Value::Object(vec![(("LUNA_AI_MODEL").to_string(), serde_json::to_value(&("sarashina3-nano")).unwrap()), (("LUNA_AI_INTEGRATION_MODEL").to_string(), serde_json::to_value(&("custom-x")).unwrap())].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("sarashina")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_251 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_250 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::model_name()).to_string()), __XlatePyVal::Str(("sarashina3-nano").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::integration_model_name()).to_string()), __XlatePyVal::Str(("custom-x").to_string()), self.__base.long_message, None);
-        drop(__envpatch_251);
+        drop(__envpatch_250);
     }
     pub fn test_api_keys_single(&mut self) {
-        let __patcher_252 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_252.start();
-        let __patchguard_253 = __XlatePatchGuard { patcher: __patcher_252 };
+        let __patcher_251 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_251.start();
+        let __patchguard_252 = __XlatePatchGuard { patcher: __patcher_251 };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_255| __XlatePyVal::Str((__pyv_255).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]), self.__base.long_message, None);
-        drop(__patchguard_253);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_254| __XlatePyVal::Str((__pyv_254).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]), self.__base.long_message, None);
+        drop(__patchguard_252);
     }
     pub fn test_api_keys_numbered_and_comma_list_deduped(&mut self) {
-        let __patcher_256 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_256.start();
-        let __patchguard_257 = __XlatePatchGuard { patcher: __patcher_256 };
+        let __patcher_255 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_255.start();
+        let __patchguard_256 = __XlatePatchGuard { patcher: __patcher_255 };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &" key-1 ");
         std::env::set_var(&"SARASHINA_API_KEY_2", &"key-2");
         std::env::set_var(&"SARASHINA_API_KEY_3", &"");
         std::env::set_var(&"SARASHINA_API_KEYS", &"key-3, key-1,,key-4");
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_259| __XlatePyVal::Str((__pyv_259).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string()), __XlatePyVal::Str(("key-3").to_string()), __XlatePyVal::Str(("key-4").to_string())]), self.__base.long_message, None);
-        drop(__patchguard_257);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_258| __XlatePyVal::Str((__pyv_258).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string()), __XlatePyVal::Str(("key-3").to_string()), __XlatePyVal::Str(("key-4").to_string())]), self.__base.long_message, None);
+        drop(__patchguard_256);
     }
     pub fn test_api_keys_numbered_up_to_10(&mut self) {
-        let __patcher_260 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_260.start();
-        let __patchguard_261 = __XlatePatchGuard { patcher: __patcher_260 };
+        let __patcher_259 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_259.start();
+        let __patchguard_260 = __XlatePatchGuard { patcher: __patcher_259 };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         std::env::set_var(&"SARASHINA_API_KEY_5", &"key-5");
         std::env::set_var(&"SARASHINA_API_KEY_10", &"key-10");
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_263| __XlatePyVal::Str((__pyv_263).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-5").to_string()), __XlatePyVal::Str(("key-10").to_string())]), self.__base.long_message, None);
-        drop(__patchguard_261);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_262| __XlatePyVal::Str((__pyv_262).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-5").to_string()), __XlatePyVal::Str(("key-10").to_string())]), self.__base.long_message, None);
+        drop(__patchguard_260);
     }
     pub fn test_api_keys_empty_when_unset(&mut self) {
-        let __patcher_264 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_264.start();
-        let __patchguard_265 = __XlatePatchGuard { patcher: __patcher_264 };
+        let __patcher_263 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_263.start();
+        let __patchguard_264 = __XlatePatchGuard { patcher: __patcher_263 };
         self._pop_sarashina_env();
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_267| __XlatePyVal::Str((__pyv_267).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        drop(__patchguard_265);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys()).iter().map(|__pyv_266| __XlatePyVal::Str((__pyv_266).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        drop(__patchguard_264);
     }
     pub fn test_key_order_rotates_per_call(&mut self) {
-        let __patcher_268 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_268.start();
-        let __patchguard_269 = __XlatePatchGuard { patcher: __patcher_268 };
+        let __patcher_267 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_267.start();
+        let __patchguard_268 = __XlatePatchGuard { patcher: __patcher_267 };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         std::env::set_var(&"SARASHINA_API_KEY_2", &"key-2");
         let mut first = crate::core::support::server_assist::features::luna_ai::_sarashina_key_order().iter().filter_map(|__comp_item| { let (_i, key) = __comp_item.clone(); Some(key) }).collect::<Vec<_>>();
         let mut second = crate::core::support::server_assist::features::luna_ai::_sarashina_key_order().iter().filter_map(|__comp_item| { let (_i, key) = __comp_item.clone(); Some(key) }).collect::<Vec<_>>();
         let mut third = crate::core::support::server_assist::features::luna_ai::_sarashina_key_order().iter().filter_map(|__comp_item| { let (_i, key) = __comp_item.clone(); Some(key) }).collect::<Vec<_>>();
-        drop(__patchguard_269);
-        __xlate_assert_eq(__XlatePyVal::List((first).iter().map(|__pyv_271| __XlatePyVal::Str((__pyv_271).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((second).iter().map(|__pyv_273| __XlatePyVal::Str((__pyv_273).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-2").to_string()), __XlatePyVal::Str(("key-1").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((third).iter().map(|__pyv_275| __XlatePyVal::Str((__pyv_275).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string())]), self.__base.long_message, None);
+        drop(__patchguard_268);
+        __xlate_assert_eq(__XlatePyVal::List((first).iter().map(|__pyv_270| __XlatePyVal::Str((__pyv_270).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((second).iter().map(|__pyv_272| __XlatePyVal::Str((__pyv_272).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-2").to_string()), __XlatePyVal::Str(("key-1").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((third).iter().map(|__pyv_274| __XlatePyVal::Str((__pyv_274).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string())]), self.__base.long_message, None);
     }
     pub fn test_config_default_and_custom_base_url(&mut self) {
-        let __patcher_276 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_276.start();
-        let __patchguard_277 = __XlatePatchGuard { patcher: __patcher_276 };
+        let __patcher_275 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_275.start();
+        let __patchguard_276 = __XlatePatchGuard { patcher: __patcher_275 };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         let (mut keys, mut base_url) = crate::core::support::server_assist::features::luna_ai::_sarashina_config();
-        __xlate_assert_eq(__XlatePyVal::List((keys).iter().map(|__pyv_279| __XlatePyVal::Str((__pyv_279).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((keys).iter().map(|__pyv_278| __XlatePyVal::Str((__pyv_278).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((base_url).to_string()), __XlatePyVal::Str(("https://api.sarashina.ai/v1").to_string()), self.__base.long_message, None);
         std::env::set_var(&"SARASHINA_BASE_URL", &"https://example.invalid/v9/");
         let (mut _keys, mut base_url) = crate::core::support::server_assist::features::luna_ai::_sarashina_config();
         __xlate_assert_eq(__XlatePyVal::Str((base_url).to_string()), __XlatePyVal::Str(("https://example.invalid/v9").to_string()), self.__base.long_message, None);
-        drop(__patchguard_277);
+        drop(__patchguard_276);
     }
     pub fn test_payload_thinking_model_widens_budget_and_sets_effort(&mut self) {
         let mut payload = crate::core::support::server_assist::features::luna_ai::_sarashina_payload(vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&("hi")).unwrap())].into_iter().collect())], 800, "sarashina3.2-mini-thinking".to_string());
@@ -10860,15 +10860,15 @@ impl SarashinaTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(sent)), __XlatePyVal::Str(("json").to_string())), __XlatePyVal::Str(("reasoning_effort").to_string())), __XlatePyVal::Str(("low").to_string()), self.__base.long_message, None);
     }
     pub async fn test_stream_requires_key(&mut self) {
-        let __patcher_281 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_281.start();
-        let __patchguard_282 = __XlatePatchGuard { patcher: __patcher_281 };
+        let __patcher_280 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_280.start();
+        let __patchguard_281 = __XlatePatchGuard { patcher: __patcher_280 };
         self._pop_sarashina_env();
-        let __ut_res_283 = __xlate_catch(|| {
+        let __ut_res_282 = __xlate_catch(|| {
             // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1268:16)
         });
-        let _ = __xlate_check_raises(__ut_res_283, "RuntimeError", "RuntimeError", None, self.__base.long_message, None);
-        drop(__patchguard_282);
+        let _ = __xlate_check_raises(__ut_res_282, "RuntimeError", "RuntimeError", None, self.__base.long_message, None);
+        drop(__patchguard_281);
     }
     pub async fn test_stream_failover_to_next_key_on_429(&mut self) {
         let mut lines = vec!["data: {\"choices\": [{\"delta\": {\"content\": \"返事\"}}]}".as_bytes().to_vec(), vec![100u8, 97u8, 116u8, 97u8, 58u8, 32u8, 91u8, 68u8, 79u8, 78u8, 69u8, 93u8]];
@@ -10876,19 +10876,19 @@ impl SarashinaTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1279:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut auths = FakeSarashinaSession::__classvar_captured().iter().map(|call| (((*call)).get("headers").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "headers"))).clone()).get("Authorization").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "Authorization"))).clone()).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::List((auths).iter().map(|__pyv_286| __xlate_py_from_json((__pyv_286))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-1").to_string()), __XlatePyVal::Str(("Bearer key-2").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((auths).iter().map(|__pyv_285| __xlate_py_from_json((__pyv_285))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-1").to_string()), __XlatePyVal::Str(("Bearer key-2").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_stream_all_keys_429_raises_429(&mut self) {
         FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null), FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1291:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((FakeSarashinaSession::__classvar_captured()).iter().map(|__pyv_290| __xlate_py_from_json((__pyv_290))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((FakeSarashinaSession::__classvar_captured()).iter().map(|__pyv_289| __xlate_py_from_json((__pyv_289))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_stream_no_failover_on_non_429_error(&mut self) {
         FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(500)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1302:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((FakeSarashinaSession::__classvar_captured()).iter().map(|__pyv_294| __xlate_py_from_json((__pyv_294))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((FakeSarashinaSession::__classvar_captured()).iter().map(|__pyv_293| __xlate_py_from_json((__pyv_293))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_chat_text_routes_to_sarashina_with_integration_model(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
@@ -10901,11 +10901,11 @@ impl SarashinaTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("sarashina")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_296 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_295 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_false(__XlatePyVal::Bool(((crate::core::support::server_assist::features::luna_ai::_images_supported()).await)), self.__base.long_message, None);
         let mut attachment = __XlateNamespace::new(vec![("content_type".to_string(), serde_json::to_value(&("image/png")).unwrap()), ("filename".to_string(), serde_json::to_value(&("x.png")).unwrap())]);
         let mut content = (crate::core::support::server_assist::features::luna_ai::_build_user_content("見て".to_string(), vec![serde_json::to_value(&(attachment)).unwrap()])).await;
-        drop(__envpatch_296);
+        drop(__envpatch_295);
         __xlate_assert_in(__XlatePyVal::Str(("見ることはできない").to_string()), __xlate_py_from_json(&(content)), self.__base.long_message, None);
     }
     pub async fn test_reply_429_fails_soft_and_removes_placeholder(&mut self) {
@@ -10915,7 +10915,7 @@ impl SarashinaTest {
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:1342:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1345:8)
         send_reply.assert_not_awaited();
-        __xlate_assert_eq(__XlatePyVal::List((channel.sent_texts).iter().map(|__pyv_298| __XlatePyVal::Str((__pyv_298).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((channel.sent_texts).iter().map(|__pyv_297| __XlatePyVal::Str((__pyv_297).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string())]), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&(channel.messages), 0 as i64).deleted)), self.__base.long_message, None);
     }
     pub async fn test_integration_429_fails_soft_and_keeps_turns(&mut self) {
@@ -10980,16 +10980,16 @@ impl DeepaiTest {
                         "test_provider_name_selects_deepai_and_aliases" => __xlate_catch(|| { self.test_provider_name_selects_deepai_and_aliases(); }),
                         "test_default_models_on_deepai" => __xlate_catch(|| { self.test_default_models_on_deepai(); }),
                         "test_model_env_override_wins_on_deepai" => __xlate_catch(|| { self.test_model_env_override_wins_on_deepai(); }),
-                        "test_deepai_stream_widens_token_floor_and_timeout" => __xlate_catch_future(async { (self.test_deepai_stream_widens_token_floor_and_timeout()).await; }).await,
-                        "test_deepai_stream_keeps_larger_budget" => __xlate_catch_future(async { (self.test_deepai_stream_keeps_larger_budget()).await; }).await,
-                        "test_chat_text_routes_to_deepai_when_selected" => __xlate_catch_future(async { (self.test_chat_text_routes_to_deepai_when_selected()).await; }).await,
-                        "test_images_supported_follows_deepai_catalog" => __xlate_catch_future(async { (self.test_images_supported_follows_deepai_catalog()).await; }).await,
-                        "test_images_unsupported_when_catalog_fetch_fails" => __xlate_catch_future(async { (self.test_images_unsupported_when_catalog_fetch_fails()).await; }).await,
+                        "test_deepai_stream_widens_token_floor_and_timeout" => __xlate_ut_catch_future(async { (self.test_deepai_stream_widens_token_floor_and_timeout()).await; }).await,
+                        "test_deepai_stream_keeps_larger_budget" => __xlate_ut_catch_future(async { (self.test_deepai_stream_keeps_larger_budget()).await; }).await,
+                        "test_chat_text_routes_to_deepai_when_selected" => __xlate_ut_catch_future(async { (self.test_chat_text_routes_to_deepai_when_selected()).await; }).await,
+                        "test_images_supported_follows_deepai_catalog" => __xlate_ut_catch_future(async { (self.test_images_supported_follows_deepai_catalog()).await; }).await,
+                        "test_images_unsupported_when_catalog_fetch_fails" => __xlate_ut_catch_future(async { (self.test_images_unsupported_when_catalog_fetch_fails()).await; }).await,
                         "test_deepai_budget_uses_catalog_cap" => __xlate_catch(|| { self.test_deepai_budget_uses_catalog_cap(); }),
                         "test_deepai_budget_resizes_to_fit_window" => __xlate_catch(|| { self.test_deepai_budget_resizes_to_fit_window(); }),
                         "test_deepai_budget_window_only_and_fallbacks" => __xlate_catch(|| { self.test_deepai_budget_window_only_and_fallbacks(); }),
-                        "test_deepai_stream_uses_catalog_budget_when_available" => __xlate_catch_future(async { (self.test_deepai_stream_uses_catalog_budget_when_available()).await; }).await,
-                        "test_reply_deepai_error_fails_soft_and_removes_placeholder" => __xlate_catch_future(async { (self.test_reply_deepai_error_fails_soft_and_removes_placeholder()).await; }).await,
+                        "test_deepai_stream_uses_catalog_budget_when_available" => __xlate_ut_catch_future(async { (self.test_deepai_stream_uses_catalog_budget_when_available()).await; }).await,
+                        "test_reply_deepai_error_fails_soft_and_removes_placeholder" => __xlate_ut_catch_future(async { (self.test_reply_deepai_error_fails_soft_and_removes_placeholder()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -11012,45 +11012,45 @@ impl DeepaiTest {
     }
     pub fn test_provider_name_selects_deepai_and_aliases(&mut self) {
         for raw in { let __t = (("deepai".to_string(), "DEEPAI".to_string(), "deepaicode".to_string(), "deepai_code".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            let __patcher_299 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), raw)], false);
-            let _ = __patcher_299.start();
-            let __patchguard_300 = __XlatePatchGuard { patcher: __patcher_299 };
+            let __patcher_298 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), raw)], false);
+            let _ = __patcher_298.start();
+            let __patchguard_299 = __XlatePatchGuard { patcher: __patcher_298 };
             __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::provider_name()).to_string()), __XlatePyVal::Str(("deepai").to_string()), self.__base.long_message, None);
-            drop(__patchguard_300);
+            drop(__patchguard_299);
         }
-        let __patcher_301 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "unknown-x".to_string())], false);
-        let _ = __patcher_301.start();
-        let __patchguard_302 = __XlatePatchGuard { patcher: __patcher_301 };
+        let __patcher_300 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "unknown-x".to_string())], false);
+        let _ = __patcher_300.start();
+        let __patchguard_301 = __XlatePatchGuard { patcher: __patcher_300 };
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::provider_name()).to_string()), __XlatePyVal::Str(("deepai").to_string()), self.__base.long_message, None);
-        drop(__patchguard_302);
-        let __patcher_303 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())], false);
-        let _ = __patcher_303.start();
-        let __patchguard_304 = __XlatePatchGuard { patcher: __patcher_303 };
+        drop(__patchguard_301);
+        let __patcher_302 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())], false);
+        let _ = __patcher_302.start();
+        let __patchguard_303 = __XlatePatchGuard { patcher: __patcher_302 };
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::provider_name()).to_string()), __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
-        drop(__patchguard_304);
-        let __patcher_305 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "logfare".to_string())], false);
-        let _ = __patcher_305.start();
-        let __patchguard_306 = __XlatePatchGuard { patcher: __patcher_305 };
+        drop(__patchguard_303);
+        let __patcher_304 = __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), "logfare".to_string())], false);
+        let _ = __patcher_304.start();
+        let __patchguard_305 = __XlatePatchGuard { patcher: __patcher_304 };
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::provider_name()).to_string()), __XlatePyVal::Str(("deepai").to_string()), self.__base.long_message, None);
-        drop(__patchguard_306);
+        drop(__patchguard_305);
     }
     pub fn test_default_models_on_deepai(&mut self) {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_307 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_306 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::model_name()).to_string()), __XlatePyVal::Str(("muse-ember").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::integration_model_name()).to_string()), __XlatePyVal::Str(("muse-ember").to_string()), self.__base.long_message, None);
-        drop(__envpatch_307);
+        drop(__envpatch_306);
     }
     pub fn test_model_env_override_wins_on_deepai(&mut self) {
         let mut extra = serde_json::Value::Object(vec![(("LUNA_AI_MODEL").to_string(), serde_json::to_value(&("gpt-6-luna")).unwrap())].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_308 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_307 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::model_name()).to_string()), __XlatePyVal::Str(("gpt-6-luna").to_string()), self.__base.long_message, None);
-        drop(__envpatch_308);
+        drop(__envpatch_307);
     }
     pub async fn test_deepai_stream_widens_token_floor_and_timeout(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
@@ -11058,10 +11058,10 @@ impl DeepaiTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_309 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_308 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1416:12)
-        drop(__envpatch_309);
+        drop(__envpatch_308);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(seen)), __XlatePyVal::Str(("model").to_string())), __XlatePyVal::Str(("muse-ember").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(seen)), __XlatePyVal::Str(("max_tokens").to_string())), __XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::DEEPAI_MIN_COMPLETION_TOKENS)) as i128), self.__base.long_message, None);
@@ -11073,9 +11073,9 @@ impl DeepaiTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_310 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_309 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1433:12)
-        drop(__envpatch_310);
+        drop(__envpatch_309);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(seen)), __XlatePyVal::Str(("max_tokens").to_string())), __XlatePyVal::Int(((9000)) as i128), self.__base.long_message, None);
     }
@@ -11093,11 +11093,11 @@ impl DeepaiTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_312 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_311 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1460:12)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1464:12)
-        drop(__envpatch_312);
+        drop(__envpatch_311);
     }
     pub async fn test_images_unsupported_when_catalog_fetch_fails(&mut self) {
         async fn failing_fetch() {
@@ -11106,9 +11106,9 @@ impl DeepaiTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_313 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_312 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1474:12)
-        drop(__envpatch_313);
+        drop(__envpatch_312);
     }
     pub fn test_deepai_budget_uses_catalog_cap(&mut self) {
         let mut entry = serde_json::Value::Object(vec![(("maxTokens").to_string(), serde_json::to_value(&(131072)).unwrap()), (("contextWindow").to_string(), serde_json::to_value(&(320000)).unwrap())].into_iter().collect());
@@ -11137,10 +11137,10 @@ impl DeepaiTest {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
         let mut env = serde_json::Value::Object(vec![(("LUNA_AI_PROVIDER").to_string(), serde_json::to_value(&("deepai")).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(extra)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (env).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        let __envpatch_314 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_313 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1519:12)
-        drop(__envpatch_314);
+        drop(__envpatch_313);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(seen)), __XlatePyVal::Str(("max_tokens").to_string())), __XlatePyVal::Int(((131072)) as i128), self.__base.long_message, None);
     }
@@ -11151,7 +11151,7 @@ impl DeepaiTest {
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:1531:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1534:8)
         send_reply.assert_not_awaited();
-        __xlate_assert_eq(__XlatePyVal::List((channel.sent_texts).iter().map(|__pyv_316| __XlatePyVal::Str((__pyv_316).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((channel.sent_texts).iter().map(|__pyv_315| __XlatePyVal::Str((__pyv_315).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string())]), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&(channel.messages), 0 as i64).deleted)), self.__base.long_message, None);
     }
 }
@@ -11189,7 +11189,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_chat_text_accumulates_stream_deltas()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_chat_text_accumulates_stream_deltas()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11227,7 +11227,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_chat_text_propagates_http_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_chat_text_propagates_http_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11657,7 +11657,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_chat_text_routes_to_deepai_when_selected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_chat_text_routes_to_deepai_when_selected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11809,7 +11809,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_deepai_stream_keeps_larger_budget()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_deepai_stream_keeps_larger_budget()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11847,7 +11847,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_deepai_stream_uses_catalog_budget_when_available()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_deepai_stream_uses_catalog_budget_when_available()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11885,7 +11885,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_deepai_stream_widens_token_floor_and_timeout()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_deepai_stream_widens_token_floor_and_timeout()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11961,7 +11961,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_images_supported_follows_deepai_catalog()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_images_supported_follows_deepai_catalog()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -11999,7 +11999,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_images_unsupported_when_catalog_fetch_fails()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_images_unsupported_when_catalog_fetch_fails()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12113,7 +12113,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_reply_deepai_error_fails_soft_and_removes_placeholder()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_reply_deepai_error_fails_soft_and_removes_placeholder()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12467,7 +12467,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_create_webhook_sets_avatar_bytes()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_create_webhook_sets_avatar_bytes()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12505,7 +12505,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_existing_webhook_with_avatar_is_left_alone()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_existing_webhook_with_avatar_is_left_alone()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12543,7 +12543,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_existing_webhook_without_avatar_gets_edited()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_existing_webhook_without_avatar_gets_edited()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12619,7 +12619,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_send_reply_avatar_url_only_from_env()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_send_reply_avatar_url_only_from_env()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12657,7 +12657,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_webhook_is_cached_per_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_webhook_is_cached_per_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12699,7 +12699,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_chat_text_routes_to_kiosapi_when_selected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_chat_text_routes_to_kiosapi_when_selected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12813,7 +12813,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_kiosapi_stream_requires_key()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_kiosapi_stream_requires_key()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12851,7 +12851,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_sse_deltas_parse_openai_stream()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_sse_deltas_parse_openai_stream()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12893,7 +12893,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_placeholder_removed_on_generation_failure()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_placeholder_removed_on_generation_failure()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12931,7 +12931,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_placeholder_shown_and_removed_on_success()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_placeholder_shown_and_removed_on_success()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -12969,7 +12969,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_send_loading_failure_is_soft()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_send_loading_failure_is_soft()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -13007,7 +13007,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_send_loading_returns_message_and_delete_removes_it()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_send_loading_returns_message_and_delete_removes_it()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -13137,7 +13137,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_delete_custom_persona_clears_settings()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_delete_custom_persona_clears_settings()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -13221,7 +13221,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_on_message_groups_fragmented_sends_into_one_reply()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_on_message_groups_fragmented_sends_into_one_reply()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -13263,7 +13263,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_on_message_ignores_bots_commands_and_other_channels()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_on_message_ignores_bots_commands_and_other_channels()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -13305,7 +13305,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_on_message_probability_zero_never_replies()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_on_message_probability_zero_never_replies()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -13347,7 +13347,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_settings_round_trip()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_settings_round_trip()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -15487,7 +15487,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_chat_text_routes_to_sarashina_with_integration_model()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_chat_text_routes_to_sarashina_with_integration_model()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -15613,7 +15613,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_images_not_supported_on_sarashina()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_images_not_supported_on_sarashina()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -15655,7 +15655,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_integration_429_fails_soft_and_keeps_turns()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_integration_429_fails_soft_and_keeps_turns()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -15907,7 +15907,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_reply_429_fails_soft_and_removes_placeholder()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_reply_429_fails_soft_and_removes_placeholder()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -15949,7 +15949,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_stream_all_keys_429_raises_429()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_stream_all_keys_429_raises_429()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -15991,7 +15991,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_stream_failover_to_next_key_on_429()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_stream_failover_to_next_key_on_429()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -16033,7 +16033,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_stream_no_failover_on_non_429_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_stream_no_failover_on_non_429_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -16075,7 +16075,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_stream_posts_and_parses_only_content_deltas()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_stream_posts_and_parses_only_content_deltas()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -16117,7 +16117,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_stream_requires_key()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_stream_requires_key()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -16159,7 +16159,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_send_reply_sanitizes_mentions()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_send_reply_sanitizes_mentions()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -17057,7 +17057,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_fetch_failure_is_soft()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_fetch_failure_is_soft()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -17095,7 +17095,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_fetch_returns_blocks_when_cue_matches()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_fetch_returns_blocks_when_cue_matches()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -17133,7 +17133,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_fetch_skips_without_cue()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_fetch_skips_without_cue()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

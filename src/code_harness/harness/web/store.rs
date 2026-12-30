@@ -521,7 +521,7 @@ impl Store {
         let mut __this = Self { db_path: std::path::PathBuf::new(), _lock: None, conn: None };
         __this.db_path = std::path::PathBuf::from((db_path).as_str().unwrap_or(""));
         { let __r = if true { std::fs::create_dir_all(&__this.db_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&__this.db_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-        __this._lock = Some(serde_json::to_value(&(__import__("threading").Lock())).unwrap());
+        __this._lock = Some({ let _ = (todo!("UNIMPLEMENTED: method `Lock` has no rule")); serde_json::Value::Null });
         __this.conn = Some(serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned()))).unwrap());
         __this.conn.row_factory = sqlite3.Row;
         todo!("UNIMPLEMENTED: method `executescript` has no rule");
@@ -618,7 +618,7 @@ impl Store {
     pub fn create_project(&mut self, user_id: i64, name: String, source: String, github_full_name: Option<String>, workspace: String, github_repos: Option<Vec<String>>) -> Value {
         let mut pid = __xlate_random_bytes(6 as usize).iter().map(|__b| format!("{:02x}", __b)).collect::<String>();
         let mut repos = { let __v = (github_repos).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { if (github_full_name).as_ref().is_some_and(|__x| !__x.is_empty()) { vec![github_full_name.clone().unwrap()] } else { vec![] } } };
-        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, user_id, name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
+        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, user_id, name.clone(), source, github_full_name, todo!("UNIMPLEMENTED: method `dumps` has no rule"), workspace, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
         self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
     pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {

@@ -1770,7 +1770,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3159,11 +3159,11 @@ impl JankenEscrowTest {
                         "make_cog" => __xlate_catch(|| { self.make_cog(); }),
                         "make_game" => __xlate_catch(|| { self.make_game(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "reload_entries" => __xlate_catch(|| { self.reload_entries(); }),
-                        "test_collect_records_then_restart_refunds_all" => __xlate_catch_future(async { (self.test_collect_records_then_restart_refunds_all()).await; }).await,
-                        "test_normal_payout_clears_ledger_no_double_refund" => __xlate_catch_future(async { (self.test_normal_payout_clears_ledger_no_double_refund()).await; }).await,
-                        "test_refund_failure_keeps_entry_for_next_startup" => __xlate_catch_future(async { (self.test_refund_failure_keeps_entry_for_next_startup()).await; }).await,
-                        "test_collect_failure_rolls_back_and_ledger_matches" => __xlate_catch_future(async { (self.test_collect_failure_rolls_back_and_ledger_matches()).await; }).await,
-                        "test_no_wager_game_writes_nothing" => __xlate_catch_future(async { (self.test_no_wager_game_writes_nothing()).await; }).await,
+                        "test_collect_records_then_restart_refunds_all" => __xlate_ut_catch_future(async { (self.test_collect_records_then_restart_refunds_all()).await; }).await,
+                        "test_normal_payout_clears_ledger_no_double_refund" => __xlate_ut_catch_future(async { (self.test_normal_payout_clears_ledger_no_double_refund()).await; }).await,
+                        "test_refund_failure_keeps_entry_for_next_startup" => __xlate_ut_catch_future(async { (self.test_refund_failure_keeps_entry_for_next_startup()).await; }).await,
+                        "test_collect_failure_rolls_back_and_ledger_matches" => __xlate_ut_catch_future(async { (self.test_collect_failure_rolls_back_and_ledger_matches()).await; }).await,
+                        "test_no_wager_game_writes_nothing" => __xlate_ut_catch_future(async { (self.test_no_wager_game_writes_nothing()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -3294,7 +3294,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_collect_failure_rolls_back_and_ledger_matches()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_collect_failure_rolls_back_and_ledger_matches()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3336,7 +3336,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_collect_records_then_restart_refunds_all()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_collect_records_then_restart_refunds_all()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3378,7 +3378,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_no_wager_game_writes_nothing()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_no_wager_game_writes_nothing()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3420,7 +3420,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_payout_clears_ledger_no_double_refund()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_payout_clears_ledger_no_double_refund()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3462,7 +3462,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_refund_failure_keeps_entry_for_next_startup()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_refund_failure_keeps_entry_for_next_startup()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

@@ -1292,7 +1292,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -2737,9 +2737,9 @@ impl ReminderWorkerLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_connection_error_is_quiet_warning" => __xlate_catch_future(async { (self.test_connection_error_is_quiet_warning()).await; }).await,
-                        "test_other_api_error_stays_error_with_traceback" => __xlate_catch_future(async { (self.test_other_api_error_stays_error_with_traceback()).await; }).await,
-                        "test_unexpected_error_stays_error_with_traceback" => __xlate_catch_future(async { (self.test_unexpected_error_stays_error_with_traceback()).await; }).await,
+                        "test_connection_error_is_quiet_warning" => __xlate_ut_catch_future(async { (self.test_connection_error_is_quiet_warning()).await; }).await,
+                        "test_other_api_error_stays_error_with_traceback" => __xlate_ut_catch_future(async { (self.test_other_api_error_stays_error_with_traceback()).await; }).await,
+                        "test_unexpected_error_stays_error_with_traceback" => __xlate_ut_catch_future(async { (self.test_unexpected_error_stays_error_with_traceback()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -2754,7 +2754,7 @@ impl ReminderWorkerLoggingTests {
     pub async fn test_connection_error_is_quiet_warning(&mut self) {
         let mut worker = _make_worker(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
-        let __ut_res_0 = __xlate_catch_future(async {
+        let __ut_res_0 = __xlate_ut_catch_future(async {
             (worker.__base.reminder_worker()).await;
         }).await;
         let __ut_records_1 = __xlate_log_capture_end();
@@ -2767,7 +2767,7 @@ impl ReminderWorkerLoggingTests {
     pub async fn test_other_api_error_stays_error_with_traceback(&mut self) {
         let mut worker = _make_worker(__data_OTHER_API_ERROR());
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
-        let __ut_res_2 = __xlate_catch_future(async {
+        let __ut_res_2 = __xlate_ut_catch_future(async {
             (worker.__base.reminder_worker()).await;
         }).await;
         let __ut_records_3 = __xlate_log_capture_end();
@@ -2779,7 +2779,7 @@ impl ReminderWorkerLoggingTests {
     pub async fn test_unexpected_error_stays_error_with_traceback(&mut self) {
         let mut worker = _make_worker(RuntimeError("boom"));
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
-        let __ut_res_4 = __xlate_catch_future(async {
+        let __ut_res_4 = __xlate_ut_catch_future(async {
             (worker.__base.reminder_worker()).await;
         }).await;
         let __ut_records_5 = __xlate_log_capture_end();
@@ -2835,10 +2835,10 @@ impl SeizonLoopLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_panic_check_connection_error_is_quiet_warning" => __xlate_catch_future(async { (self.test_panic_check_connection_error_is_quiet_warning()).await; }).await,
-                        "test_panic_check_other_error_stays_error" => __xlate_catch_future(async { (self.test_panic_check_other_error_stays_error()).await; }).await,
-                        "test_pester_check_connection_error_is_quiet_warning" => __xlate_catch_future(async { (self.test_pester_check_connection_error_is_quiet_warning()).await; }).await,
-                        "test_pester_check_other_api_error_stays_error" => __xlate_catch_future(async { (self.test_pester_check_other_api_error_stays_error()).await; }).await,
+                        "test_panic_check_connection_error_is_quiet_warning" => __xlate_ut_catch_future(async { (self.test_panic_check_connection_error_is_quiet_warning()).await; }).await,
+                        "test_panic_check_other_error_stays_error" => __xlate_ut_catch_future(async { (self.test_panic_check_other_error_stays_error()).await; }).await,
+                        "test_pester_check_connection_error_is_quiet_warning" => __xlate_ut_catch_future(async { (self.test_pester_check_connection_error_is_quiet_warning()).await; }).await,
+                        "test_pester_check_other_api_error_stays_error" => __xlate_ut_catch_future(async { (self.test_pester_check_other_api_error_stays_error()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -2853,7 +2853,7 @@ impl SeizonLoopLoggingTests {
     pub async fn test_panic_check_connection_error_is_quiet_warning(&mut self) {
         let mut cog = _make_fujo(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
-        let __ut_res_6 = __xlate_catch_future(async {
+        let __ut_res_6 = __xlate_ut_catch_future(async {
             (cog.check_panic_alerts()).await;
         }).await;
         let __ut_records_7 = __xlate_log_capture_end();
@@ -2865,7 +2865,7 @@ impl SeizonLoopLoggingTests {
     pub async fn test_panic_check_other_error_stays_error(&mut self) {
         let mut cog = _make_fujo(RuntimeError("boom"));
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
-        let __ut_res_8 = __xlate_catch_future(async {
+        let __ut_res_8 = __xlate_ut_catch_future(async {
             (cog.check_panic_alerts()).await;
         }).await;
         let __ut_records_9 = __xlate_log_capture_end();
@@ -2877,7 +2877,7 @@ impl SeizonLoopLoggingTests {
     pub async fn test_pester_check_connection_error_is_quiet_warning(&mut self) {
         let mut cog = _make_fujo(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
-        let __ut_res_10 = __xlate_catch_future(async {
+        let __ut_res_10 = __xlate_ut_catch_future(async {
             (cog.check_duo_pester()).await;
         }).await;
         let __ut_records_11 = __xlate_log_capture_end();
@@ -2889,7 +2889,7 @@ impl SeizonLoopLoggingTests {
     pub async fn test_pester_check_other_api_error_stays_error(&mut self) {
         let mut cog = _make_fujo(__data_OTHER_API_ERROR());
         __xlate_log_capture_begin(Some("core.game.seizon.cog".to_string()), 10i64);
-        let __ut_res_12 = __xlate_catch_future(async {
+        let __ut_res_12 = __xlate_ut_catch_future(async {
             (cog.check_duo_pester()).await;
         }).await;
         let __ut_records_13 = __xlate_log_capture_end();
@@ -2937,9 +2937,9 @@ impl PublicRankingLoggingTests {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_make_cog" => __xlate_catch(|| { self._make_cog(); }),
-                        "_run_loop" => __xlate_catch_future(async { (self._run_loop(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_loop_connection_error_is_quiet_warning" => __xlate_catch_future(async { (self.test_loop_connection_error_is_quiet_warning()).await; }).await,
-                        "test_loop_other_error_stays_error_with_traceback" => __xlate_catch_future(async { (self.test_loop_other_error_stays_error_with_traceback()).await; }).await,
+                        "_run_loop" => __xlate_ut_catch_future(async { (self._run_loop(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_loop_connection_error_is_quiet_warning" => __xlate_ut_catch_future(async { (self.test_loop_connection_error_is_quiet_warning()).await; }).await,
+                        "test_loop_other_error_stays_error_with_traceback" => __xlate_ut_catch_future(async { (self.test_loop_other_error_stays_error_with_traceback()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -3159,7 +3159,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_loop_connection_error_is_quiet_warning()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_loop_connection_error_is_quiet_warning()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3197,7 +3197,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_loop_other_error_stays_error_with_traceback()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_loop_other_error_stays_error_with_traceback()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3239,7 +3239,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_connection_error_is_quiet_warning()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_connection_error_is_quiet_warning()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3277,7 +3277,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_api_error_stays_error_with_traceback()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_api_error_stays_error_with_traceback()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3315,7 +3315,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unexpected_error_stays_error_with_traceback()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unexpected_error_stays_error_with_traceback()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3357,7 +3357,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_panic_check_connection_error_is_quiet_warning()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_panic_check_connection_error_is_quiet_warning()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3395,7 +3395,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_panic_check_other_error_stays_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_panic_check_other_error_stays_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3433,7 +3433,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_pester_check_connection_error_is_quiet_warning()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_pester_check_connection_error_is_quiet_warning()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3471,7 +3471,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_pester_check_other_api_error_stays_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_pester_check_other_api_error_stays_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

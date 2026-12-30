@@ -3856,7 +3856,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5352,11 +5352,11 @@ impl ServerLogSettingsTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
-                        "test_join_logs" => __xlate_catch_future(async { (self.test_join_logs()).await; }).await,
-                        "test_disabled_does_nothing" => __xlate_catch_future(async { (self.test_disabled_does_nothing()).await; }).await,
-                        "test_message_delete_logs" => __xlate_catch_future(async { (self.test_message_delete_logs()).await; }).await,
-                        "test_role_create_and_delete_log" => __xlate_catch_future(async { (self.test_role_create_and_delete_log()).await; }).await,
-                        "test_channel_create_and_delete_log" => __xlate_catch_future(async { (self.test_channel_create_and_delete_log()).await; }).await,
+                        "test_join_logs" => __xlate_ut_catch_future(async { (self.test_join_logs()).await; }).await,
+                        "test_disabled_does_nothing" => __xlate_ut_catch_future(async { (self.test_disabled_does_nothing()).await; }).await,
+                        "test_message_delete_logs" => __xlate_ut_catch_future(async { (self.test_message_delete_logs()).await; }).await,
+                        "test_role_create_and_delete_log" => __xlate_ut_catch_future(async { (self.test_role_create_and_delete_log()).await; }).await,
+                        "test_channel_create_and_delete_log" => __xlate_ut_catch_future(async { (self.test_channel_create_and_delete_log()).await; }).await,
                         "test_settings_view_controls" => __xlate_catch(|| { self.test_settings_view_controls(); }),
                         _ => Ok(()),
                     };
@@ -5469,7 +5469,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_channel_create_and_delete_log()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_channel_create_and_delete_log()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5553,7 +5553,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disabled_does_nothing()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disabled_does_nothing()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5637,7 +5637,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_logs()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_logs()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5679,7 +5679,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_delete_logs()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_delete_logs()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5721,7 +5721,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_role_create_and_delete_log()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_role_create_and_delete_log()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

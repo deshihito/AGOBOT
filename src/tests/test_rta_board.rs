@@ -2927,7 +2927,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6466,7 +6466,7 @@ impl RtaBoardStructureTest {
         let (mut _cog, mut view) = make_view(HashMap::new());
         let mut selects = view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Select")) })).map(|item| ((*item)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((selects).iter().map(|__pyv_28| { let __pyo_29 = (__pyv_28); __XlatePyVal::Object(format!("{:?}", __pyo_29), "Item".to_string(), vec![("custom_id".to_string(), match &(__pyo_29.get_custom_id()) { Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()), None => __XlatePyVal::Null }), ("label".to_string(), match &(__pyo_29.get_label()) { Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()), None => __XlatePyVal::Null }), ("disabled".to_string(), __XlatePyVal::Bool((__pyo_29.get_disabled()))), ("row".to_string(), match &(__pyo_29.get_row()) { Some(__pyv_32) => __XlatePyVal::Int((*(__pyv_32)) as i128), None => __XlatePyVal::Null }), ("width".to_string(), __XlatePyVal::Int(((__pyo_29.get_width())) as i128)), ("value".to_string(), match &(__pyo_29.get_value()) { Some(__pyv_33) => __XlatePyVal::Str((__pyv_33).to_string()), None => __XlatePyVal::Null }), ("default".to_string(), match &(__pyo_29.get_default()) { Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()), None => __XlatePyVal::Null }), ("placeholder".to_string(), match &(__pyo_29.get_placeholder()) { Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()), None => __XlatePyVal::Null })], vec!["Item".to_string(), "Item".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(view, "event_type"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
     pub fn test_toggle_buttons_reflect_state(&mut self) {
         let (mut _cog, mut view) = make_view(HashMap::from([("scope".to_string(), serde_json::Value::String(("global").to_string())), ("slowest".to_string(), serde_json::to_value(&(true)).unwrap())]));
@@ -6515,9 +6515,9 @@ impl RtaBoardSwitchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_scope_switch_reloads_with_new_state" => __xlate_catch_future(async { (self.test_scope_switch_reloads_with_new_state()).await; }).await,
-                        "test_speed_switch_reloads_slowest" => __xlate_catch_future(async { (self.test_speed_switch_reloads_slowest()).await; }).await,
-                        "test_load_failure_shows_text_only" => __xlate_catch_future(async { (self.test_load_failure_shows_text_only()).await; }).await,
+                        "test_scope_switch_reloads_with_new_state" => __xlate_ut_catch_future(async { (self.test_scope_switch_reloads_with_new_state()).await; }).await,
+                        "test_speed_switch_reloads_slowest" => __xlate_ut_catch_future(async { (self.test_speed_switch_reloads_slowest()).await; }).await,
+                        "test_load_failure_shows_text_only" => __xlate_ut_catch_future(async { (self.test_load_failure_shows_text_only()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6669,7 +6669,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_load_failure_shows_text_only()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_load_failure_shows_text_only()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6707,7 +6707,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_scope_switch_reloads_with_new_state()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_scope_switch_reloads_with_new_state()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6745,7 +6745,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_speed_switch_reloads_slowest()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_speed_switch_reloads_slowest()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

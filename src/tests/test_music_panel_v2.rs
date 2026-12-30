@@ -2975,7 +2975,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6485,7 +6485,7 @@ pub fn structure_signature(layout: __XlateView) -> Vec<String> {
     let mut signature: Vec<Vec<(String, ())>> = Vec::new();
     for item in container_of(layout).children {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            signature.push(item.children.into_iter().map(|child| (r#type(child).__name__, getattr(child, "label", ()))).collect::<Vec<_>>());
+            signature.push(item.children.into_iter().map(|child| (todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"), todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"))).collect::<Vec<_>>());
         }
     }
     signature
@@ -6659,9 +6659,9 @@ impl MusicPanelImplDriveTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_panel_impl_sends_layout_view" => __xlate_catch_future(async { (self.test_panel_impl_sends_layout_view()).await; }).await,
-                        "test_update_panel_edits_with_layout_view" => __xlate_catch_future(async { (self.test_update_panel_edits_with_layout_view()).await; }).await,
-                        "test_spatial_panel_sends_spatial_control_view" => __xlate_catch_future(async { (self.test_spatial_panel_sends_spatial_control_view()).await; }).await,
+                        "test_panel_impl_sends_layout_view" => __xlate_ut_catch_future(async { (self.test_panel_impl_sends_layout_view()).await; }).await,
+                        "test_update_panel_edits_with_layout_view" => __xlate_ut_catch_future(async { (self.test_update_panel_edits_with_layout_view()).await; }).await,
+                        "test_spatial_panel_sends_spatial_control_view" => __xlate_ut_catch_future(async { (self.test_spatial_panel_sends_spatial_control_view()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6739,7 +6739,7 @@ impl MusicPanelHeadingEmojiTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_heading_renders_music_emoji_markup" => __xlate_catch_future(async { (self.test_heading_renders_music_emoji_markup()).await; }).await,
+                        "test_heading_renders_music_emoji_markup" => __xlate_ut_catch_future(async { (self.test_heading_renders_music_emoji_markup()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6815,9 +6815,9 @@ impl VoiceControlViewEmojiTest {
     pub fn test_search_and_library_buttons_use_emoji_arg(&mut self) {
         let mut by_emoji = serde_json::Value::Object(vec![].into_iter().collect());
         for child in self._view().get_children().iter().cloned() {
-            let mut emoji = getattr(child, "emoji", ());
-            if { let _ = (emoji); false } {
-                by_emoji[emoji.name] = serde_json::to_value(&(child)).unwrap();
+            let mut emoji = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if match emoji {} {
+                by_emoji[match emoji {}] = serde_json::to_value(&(child)).unwrap();
             }
         }
         for name in { let __t = (("loupe".to_string(), "book".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
@@ -6871,7 +6871,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_heading_renders_music_emoji_markup()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_heading_renders_music_emoji_markup()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6913,7 +6913,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_panel_impl_sends_layout_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_panel_impl_sends_layout_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6951,7 +6951,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_spatial_panel_sends_spatial_control_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_spatial_panel_sends_spatial_control_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6989,7 +6989,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_update_panel_edits_with_layout_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_update_panel_edits_with_layout_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

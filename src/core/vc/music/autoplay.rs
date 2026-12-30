@@ -1627,8 +1627,8 @@ impl AutoplayMixin {
         if (vc.is_none() || !(vc.is_connected())) {
             return false;
         }
-        let mut channel = getattr(vc, "channel", ());
-        let mut members = { let __v = ({ let _ = &channel; () }).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().filter(|m| !({ let _ = &(**m); false })).map(|m| ((*m)).clone()).collect::<Vec<_>>();
+        let mut channel = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        let mut members = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().filter(|m| !({ let _ = &(**m); false })).map(|m| ((*m)).clone()).collect::<Vec<_>>();
         if !(!(members).is_empty()) {
             return false;
         }

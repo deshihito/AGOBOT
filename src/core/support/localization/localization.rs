@@ -1361,9 +1361,9 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
 
 pub fn _translate_embed(embed: &Value, locale: String) {
     for attribute in { let __t = (("title".to_string(), "description".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-        let mut value = getattr(embed, attribute, ());
-        if ({ let _ = &value; false }) {
-            setattr(embed, attribute, translate_text(value, locale));
+        let mut value = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            todo!("UNIMPLEMENTED: dynamic `setattr` target/attribute is not statically known");
         }
     }
     let mut footer = embed.get("footer").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -1387,14 +1387,14 @@ pub fn _translate_view(view: &Value, locale: String) {
         }
         { visited.insert(id(item)); };
         for attribute in { let __t = (("label".to_string(), "placeholder".to_string(), "title".to_string(), "description".to_string(), "content".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
-            let mut value = getattr(item, attribute, ());
-            if ({ let _ = &value; false }) {
+            let mut value = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_1: Option<()> = None;
                     let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        setattr(item, attribute, translate_text(value, locale));
+                        todo!("UNIMPLEMENTED: dynamic `setattr` target/attribute is not statically known");
                         None
                     }));
                     match __try_res_0 {
@@ -1440,10 +1440,12 @@ pub fn _translate_view(view: &Value, locale: String) {
             visit(&(accessory));
         }
         for attribute in { let __t = (("children".to_string(), "items".to_string(), "components".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            let mut children = getattr(item, attribute, ());
-            if { let _ = (children); false } {
-                for child in children.into_iter() {
-                    visit(child);
+            let mut children = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if match children {} {
+                {
+                    let __never_4 = match children {};
+                    let mut child = match __never_4 {};
+                    visit(match child {});
                 }
             }
         }
@@ -1462,16 +1464,16 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
     let mut locale: String = String::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<Value> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+        let mut __try_ret_6: Option<Value> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
             locale = guild_locale(guild_id.unwrap(), ());
             None
         }));
-        match __try_res_4 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -1479,26 +1481,26 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                             return Some((kwargs).clone());
                             None
                         }));
-                        match __h_res_7 {
-                            Ok(__hr) => { __try_ret_5 = __hr; }
-                            Err(__hp) => { __try_pend_6 = Some(__hp); }
+                        match __h_res_8 {
+                            Ok(__hr) => { __try_ret_6 = __hr; }
+                            Err(__hp) => { __try_pend_7 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_6 {
             return __v;
         }
     }
@@ -1542,16 +1544,16 @@ pub fn main() {
             let mut _data: Value = serde_json::Value::Null;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_9: Option<()> = None;
-                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_10: Option<()> = None;
+                let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     _data = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&__data__KEY_CATALOG_DIR().join(&format!("{}.json", _locale))).unwrap()).unwrap();
                     None
                 }));
-                match __try_res_8 {
+                match __try_res_9 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_9 = __r;
+                            __try_ret_10 = __r;
                         } else {
                         }
                     }
@@ -1559,26 +1561,26 @@ pub fn main() {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "FileNotFoundError|OSError|ValueError") {
-                                let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     _data = serde_json::Value::Object(vec![].into_iter().collect());
                                     None
                                 }));
-                                match __h_res_11 {
-                                    Ok(__hr) => { __try_ret_9 = __hr; }
-                                    Err(__hp) => { __try_pend_10 = Some(__hp); }
+                                match __h_res_12 {
+                                    Ok(__hr) => { __try_ret_10 = __hr; }
+                                    Err(__hp) => { __try_pend_11 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_11 = Some(__payload);
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_10 {
+                if let Some(__p) = __try_pend_11 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_9 {
+                if let Some(__v) = __try_ret_10 {
                     return;
                 }
             }
@@ -1589,16 +1591,16 @@ pub fn main() {
         let mut _ENGLISH_CATALOG: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_13: Option<()> = None;
-            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_14: Option<()> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut _ENGLISH_CATALOG: HashMap<String, String> = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&__data__CATALOG_PATH()).unwrap()).unwrap();
                 None
             }));
-            match __try_res_12 {
+            match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_13 = __r;
+                        __try_ret_14 = __r;
                     } else {
                     }
                 }
@@ -1606,26 +1608,26 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError|OSError|ValueError") {
-                            let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 _ENGLISH_CATALOG = serde_json::Value::Object(vec![].into_iter().collect());
                                 None
                             }));
-                            match __h_res_15 {
-                                Ok(__hr) => { __try_ret_13 = __hr; }
-                                Err(__hp) => { __try_pend_14 = Some(__hp); }
+                            match __h_res_16 {
+                                Ok(__hr) => { __try_ret_14 = __hr; }
+                                Err(__hp) => { __try_pend_15 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_15 = Some(__payload);
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_15 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_14 {
+            if let Some(__p) = __try_pend_15 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_13 {
+            if let Some(__v) = __try_ret_14 {
                 return;
             }
         }

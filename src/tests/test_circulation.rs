@@ -2650,7 +2650,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6236,7 +6236,7 @@ impl MiningDefinitionTest {
     }
     pub fn test_old_daily_caps_are_gone(&mut self) {
         for name in { let __t = (("YIELD_TABLE".to_string(), "DAILY_USER_LIMIT".to_string(), "COOLDOWN_HOURS".to_string(), "DAILY_GLOBAL_COIN_CAP".to_string(), "DAILY_GLOBAL_MATERIAL_CAP".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
-            __xlate_assert_false(__XlatePyVal::Bool((hasattr(mining, name))), self.__base.long_message, Some(format!("{}", name)));
+            __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, Some(format!("{}", name)));
         }
     }
 }

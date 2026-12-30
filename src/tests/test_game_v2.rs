@@ -3095,7 +3095,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6618,7 +6618,7 @@ impl GamePanelV2Test {
         let mut panel = GamePanelView::new("タイトル".to_string(), "本文".to_string(), Some(((600) as f64)), { None });
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((panel.clone().get_children().iter().cloned().map(|item| ({ let __t = &(item); (__t.is_ui_kind("Container")) }))).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Bool(*(__pyv_3))).collect())]), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(panel, "embed"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
     pub fn test_button_limits(&mut self) {
         let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), Some(((600) as f64)), { None });

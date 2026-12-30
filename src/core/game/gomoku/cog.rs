@@ -2868,14 +2868,14 @@ pub const IMG_SIZE: i64 = 640;
 
 pub const MARGIN: i64 = 40;
 
-pub fn __global__BASE_CACHE() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__BASE_CACHE() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn _wood_base() -> __XlateImage {
-    if { let _ = (__global__BASE_CACHE().lock().unwrap().clone()); false } {
-        return todo!("UNIMPLEMENTED: method `copy` has no rule");
+    if __global__BASE_CACHE().lock().unwrap().clone().is_some() {
+        return ((__global__BASE_CACHE().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'copy'")).clone();
     }
     let mut img = __XlateImage::new("RGB", (IMG_SIZE), (IMG_SIZE), __XlatePilColor::Tuple(vec![(238), (198), (130)]));
     let mut overlay = __XlateImage::new("RGBA", (IMG_SIZE), (IMG_SIZE), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
@@ -2892,7 +2892,7 @@ pub fn _wood_base() -> __XlateImage {
     img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut draw = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     match draw {};
-    *__global__BASE_CACHE().lock().unwrap() = img;
+    *__global__BASE_CACHE().lock().unwrap() = Some(serde_json::to_value(&(img)).unwrap());
     img.copy()
 }
 
@@ -3000,7 +3000,7 @@ impl Gomoku {
         crate::core::game::hub::game_restore::save_session(GAME_ID.to_string(), ((g.channel_id).clone().unwrap()).as_i64().unwrap(), (g.guild_id).clone().map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/gomoku/cog.py:351:4)
-    pub async fn restore_after_restart(&self) {
+    pub async fn restore_after_restart(&mut self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries(GAME_ID.to_string());
         for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;

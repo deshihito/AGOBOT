@@ -4213,7 +4213,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8123,7 +8123,7 @@ impl DispatchTest {
         todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         let mut modal = interaction.response.modal;
         { let __v = match &(modal) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __xlate_assert_eq(__XlatePyVal::Str((r#type(modal).__name__).to_string()), __XlatePyVal::Str(("ItemAmountModal").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"), __XlatePyVal::Str(("ItemAmountModal").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((modal).as_ref().and_then(|__v| __v.get("action")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("sell").to_string()), self.__base.long_message, None);
         __td_21.exit();
     }

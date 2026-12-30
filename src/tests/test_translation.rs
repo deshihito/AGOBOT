@@ -1285,7 +1285,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4814,9 +4814,9 @@ impl TranslationTest {
                         "test_settings_are_scoped_to_user_and_use_guild_locale_as_default" => __xlate_catch(|| { self.test_settings_are_scoped_to_user_and_use_guild_locale_as_default(); }),
                         "test_settings_accept_explicit_source_and_target" => __xlate_catch(|| { self.test_settings_accept_explicit_source_and_target(); }),
                         "test_kvstore_like_settings_are_read_from_load_local" => __xlate_catch(|| { self.test_kvstore_like_settings_are_read_from_load_local(); }),
-                        "test_update_settings_uses_user_id_as_storage_key" => __xlate_catch_future(async { (self.test_update_settings_uses_user_id_as_storage_key()).await; }).await,
-                        "test_translate_message_uses_source_and_target" => __xlate_catch_future(async { (self.test_translate_message_uses_source_and_target()).await; }).await,
-                        "test_same_explicit_source_and_target_skips_api" => __xlate_catch_future(async { (self.test_same_explicit_source_and_target_skips_api()).await; }).await,
+                        "test_update_settings_uses_user_id_as_storage_key" => __xlate_ut_catch_future(async { (self.test_update_settings_uses_user_id_as_storage_key()).await; }).await,
+                        "test_translate_message_uses_source_and_target" => __xlate_ut_catch_future(async { (self.test_translate_message_uses_source_and_target()).await; }).await,
+                        "test_same_explicit_source_and_target_skips_api" => __xlate_ut_catch_future(async { (self.test_same_explicit_source_and_target_skips_api()).await; }).await,
                         "test_supported_locales_are_valid_translation_targets" => __xlate_catch(|| { self.test_supported_locales_are_valid_translation_targets(); }),
                         _ => Ok(()),
                     };
@@ -4933,7 +4933,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_same_explicit_source_and_target_skips_api()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_same_explicit_source_and_target_skips_api()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5085,7 +5085,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_translate_message_uses_source_and_target()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_translate_message_uses_source_and_target()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5123,7 +5123,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_update_settings_uses_user_id_as_storage_key()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_update_settings_uses_user_id_as_storage_key()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

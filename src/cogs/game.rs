@@ -752,7 +752,7 @@ pub fn __getattr__(name: String) -> Value {
     let mut _module_path = _LAZY_FEATURE_MODULES.iter().find(|(__k, _)| *__k == name).map(|(_, __v)| *__v);
     if _module_path.is_some() {
         let mut _module = importlib.import_module(_module_path);
-        return getattr(_module, name);
+        return todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
     }
     __xlate_raise("AttributeError", format!("{}", format!("module {} has no attribute {}", __xlate_repr_str(&"cogs.game".to_string()), __xlate_repr_str(&name))));
 }

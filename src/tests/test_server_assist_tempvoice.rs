@@ -3936,7 +3936,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7558,17 +7558,17 @@ impl TempVoiceSettingsTest {
                         "test_channel_edit_claims_are_capped_per_window" => __xlate_catch(|| { self.test_channel_edit_claims_are_capped_per_window(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
                         "make_cog" => __xlate_catch(|| { self.make_cog(); }),
-                        "test_join_creates_temp_channel_and_panel" => __xlate_catch_future(async { (self.test_join_creates_temp_channel_and_panel()).await; }).await,
-                        "test_existing_owner_is_moved_without_new_channel" => __xlate_catch_future(async { (self.test_existing_owner_is_moved_without_new_channel()).await; }).await,
-                        "test_empty_temp_channel_is_deleted" => __xlate_catch_future(async { (self.test_empty_temp_channel_is_deleted()).await; }).await,
-                        "test_non_empty_temp_channel_is_kept" => __xlate_catch_future(async { (self.test_non_empty_temp_channel_is_kept()).await; }).await,
-                        "test_owner_can_lock" => __xlate_catch_future(async { (self.test_owner_can_lock()).await; }).await,
-                        "test_delete_failure_keeps_tracking_entry" => __xlate_catch_future(async { (self.test_delete_failure_keeps_tracking_entry()).await; }).await,
-                        "test_unlock_restores_original_connect_permission" => __xlate_catch_future(async { (self.test_unlock_restores_original_connect_permission()).await; }).await,
-                        "test_consecutive_locks_keep_first_original_permission" => __xlate_catch_future(async { (self.test_consecutive_locks_keep_first_original_permission()).await; }).await,
-                        "test_failed_unlock_keeps_original_permission_for_retry" => __xlate_catch_future(async { (self.test_failed_unlock_keeps_original_permission_for_retry()).await; }).await,
-                        "test_other_member_without_permission_is_denied" => __xlate_catch_future(async { (self.test_other_member_without_permission_is_denied()).await; }).await,
-                        "test_delete_action_removes_channel_and_entry" => __xlate_catch_future(async { (self.test_delete_action_removes_channel_and_entry()).await; }).await,
+                        "test_join_creates_temp_channel_and_panel" => __xlate_ut_catch_future(async { (self.test_join_creates_temp_channel_and_panel()).await; }).await,
+                        "test_existing_owner_is_moved_without_new_channel" => __xlate_ut_catch_future(async { (self.test_existing_owner_is_moved_without_new_channel()).await; }).await,
+                        "test_empty_temp_channel_is_deleted" => __xlate_ut_catch_future(async { (self.test_empty_temp_channel_is_deleted()).await; }).await,
+                        "test_non_empty_temp_channel_is_kept" => __xlate_ut_catch_future(async { (self.test_non_empty_temp_channel_is_kept()).await; }).await,
+                        "test_owner_can_lock" => __xlate_ut_catch_future(async { (self.test_owner_can_lock()).await; }).await,
+                        "test_delete_failure_keeps_tracking_entry" => __xlate_ut_catch_future(async { (self.test_delete_failure_keeps_tracking_entry()).await; }).await,
+                        "test_unlock_restores_original_connect_permission" => __xlate_ut_catch_future(async { (self.test_unlock_restores_original_connect_permission()).await; }).await,
+                        "test_consecutive_locks_keep_first_original_permission" => __xlate_ut_catch_future(async { (self.test_consecutive_locks_keep_first_original_permission()).await; }).await,
+                        "test_failed_unlock_keeps_original_permission_for_retry" => __xlate_ut_catch_future(async { (self.test_failed_unlock_keeps_original_permission_for_retry()).await; }).await,
+                        "test_other_member_without_permission_is_denied" => __xlate_ut_catch_future(async { (self.test_other_member_without_permission_is_denied()).await; }).await,
+                        "test_delete_action_removes_channel_and_entry" => __xlate_ut_catch_future(async { (self.test_delete_action_removes_channel_and_entry()).await; }).await,
                         "test_control_view_and_settings_view" => __xlate_catch(|| { self.test_control_view_and_settings_view(); }),
                         "test_register_views" => __xlate_catch(|| { self.test_register_views(); }),
                         _ => Ok(()),
@@ -7832,7 +7832,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_consecutive_locks_keep_first_original_permission()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_consecutive_locks_keep_first_original_permission()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7958,7 +7958,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_delete_action_removes_channel_and_entry()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_delete_action_removes_channel_and_entry()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8000,7 +8000,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_delete_failure_keeps_tracking_entry()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_delete_failure_keeps_tracking_entry()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8042,7 +8042,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_empty_temp_channel_is_deleted()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_empty_temp_channel_is_deleted()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8084,7 +8084,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_existing_owner_is_moved_without_new_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_existing_owner_is_moved_without_new_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8126,7 +8126,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_failed_unlock_keeps_original_permission_for_retry()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_failed_unlock_keeps_original_permission_for_retry()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8210,7 +8210,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_creates_temp_channel_and_panel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_creates_temp_channel_and_panel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8252,7 +8252,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_non_empty_temp_channel_is_kept()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_non_empty_temp_channel_is_kept()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8294,7 +8294,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_member_without_permission_is_denied()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_member_without_permission_is_denied()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8336,7 +8336,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_owner_can_lock()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_owner_can_lock()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8420,7 +8420,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unlock_restores_original_connect_permission()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unlock_restores_original_connect_permission()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

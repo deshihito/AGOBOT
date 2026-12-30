@@ -1215,7 +1215,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4736,11 +4736,11 @@ impl MonthlyRankingTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_record_win_counts_monthly_total_across_games" => __xlate_catch_future(async { (self.test_record_win_counts_monthly_total_across_games()).await; }).await,
-                        "test_monthly_is_per_guild" => __xlate_catch_future(async { (self.test_monthly_is_per_guild()).await; }).await,
-                        "test_other_month_is_empty" => __xlate_catch_future(async { (self.test_other_month_is_empty()).await; }).await,
-                        "test_unknown_game_not_counted" => __xlate_catch_future(async { (self.test_unknown_game_not_counted()).await; }).await,
-                        "test_limit" => __xlate_catch_future(async { (self.test_limit()).await; }).await,
+                        "test_record_win_counts_monthly_total_across_games" => __xlate_ut_catch_future(async { (self.test_record_win_counts_monthly_total_across_games()).await; }).await,
+                        "test_monthly_is_per_guild" => __xlate_ut_catch_future(async { (self.test_monthly_is_per_guild()).await; }).await,
+                        "test_other_month_is_empty" => __xlate_ut_catch_future(async { (self.test_other_month_is_empty()).await; }).await,
+                        "test_unknown_game_not_counted" => __xlate_ut_catch_future(async { (self.test_unknown_game_not_counted()).await; }).await,
+                        "test_limit" => __xlate_ut_catch_future(async { (self.test_limit()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4818,7 +4818,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_limit()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_limit()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -4860,7 +4860,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_monthly_is_per_guild()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_monthly_is_per_guild()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -4902,7 +4902,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_month_is_empty()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_month_is_empty()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -4944,7 +4944,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_record_win_counts_monthly_total_across_games()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_record_win_counts_monthly_total_across_games()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -4986,7 +4986,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unknown_game_not_counted()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unknown_game_not_counted()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

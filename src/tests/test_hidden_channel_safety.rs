@@ -3016,7 +3016,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6733,8 +6733,8 @@ impl ServerLogDisplayTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "test_hidden_channel_name_is_not_shown_raw" => __xlate_catch_future(async { (self.test_hidden_channel_name_is_not_shown_raw()).await; }).await,
+                        "asyncSetUp" => __xlate_ut_catch_future(async { (self.asyncSetUp()).await; }).await,
+                        "test_hidden_channel_name_is_not_shown_raw" => __xlate_ut_catch_future(async { (self.test_hidden_channel_name_is_not_shown_raw()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6805,7 +6805,7 @@ impl SyncCategoryPermsTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_one_failing_channel_does_not_stop_the_sync" => __xlate_catch_future(async { (self.test_one_failing_channel_does_not_stop_the_sync()).await; }).await,
+                        "test_one_failing_channel_does_not_stop_the_sync" => __xlate_ut_catch_future(async { (self.test_one_failing_channel_does_not_stop_the_sync()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6863,7 +6863,7 @@ impl MutedHideToggleTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_reference_channel_skips_hidden" => __xlate_catch_future(async { (self.test_reference_channel_skips_hidden()).await; }).await,
+                        "test_reference_channel_skips_hidden" => __xlate_ut_catch_future(async { (self.test_reference_channel_skips_hidden()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6886,9 +6886,9 @@ impl MutedHideToggleTest {
         let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(hidden)).unwrap(), serde_json::to_value(&(visible)).unwrap()]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(hidden)).unwrap(), serde_json::to_value(&(visible)).unwrap()]))).unwrap())]);
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut view = todo!("UNIMPLEMENTED: attribute `MuteSettingView` of class `Muted` is not a proven associated item (nested classes are not emitted as Rust types)");
-        let mut select = match view {}.next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        select._values = vec!["hide_toggle".to_string()];
-        (select.callback(interaction)).await;
+        let mut select = match view {};
+        let _ = match select {};
+        match select {};
         (visible.set_permissions).assert_awaited();
         let mut kwargs = ((visible.set_permissions).await_args()).kwargs_pyval();
         { let __a = __xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("view_channel").to_string())); let __b = __XlatePyVal::Bool((false)); if !(matches!(__a, __XlatePyVal::Bool(false))) { __xlate_assert_fail(self.__base.long_message, format!("{} is not {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)), None); } };
@@ -7007,7 +7007,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_reference_channel_skips_hidden()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_reference_channel_skips_hidden()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7046,14 +7046,14 @@ let mut __ut_setup_ok = true;
 let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.asyncSetUp()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_hidden_channel_name_is_not_shown_raw()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_hidden_channel_name_is_not_shown_raw()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7095,7 +7095,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_one_failing_channel_does_not_stop_the_sync()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_one_failing_channel_does_not_stop_the_sync()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

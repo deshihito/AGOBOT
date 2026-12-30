@@ -2072,7 +2072,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5816,9 +5816,9 @@ impl ChatRelayTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_message_forwarded_to_peer_channel" => __xlate_catch_future(async { (self.test_message_forwarded_to_peer_channel()).await; }).await,
-                        "test_bot_message_not_forwarded" => __xlate_catch_future(async { (self.test_bot_message_not_forwarded()).await; }).await,
-                        "test_unlinked_channel_not_forwarded" => __xlate_catch_future(async { (self.test_unlinked_channel_not_forwarded()).await; }).await,
+                        "test_message_forwarded_to_peer_channel" => __xlate_ut_catch_future(async { (self.test_message_forwarded_to_peer_channel()).await; }).await,
+                        "test_bot_message_not_forwarded" => __xlate_ut_catch_future(async { (self.test_bot_message_not_forwarded()).await; }).await,
+                        "test_unlinked_channel_not_forwarded" => __xlate_ut_catch_future(async { (self.test_unlinked_channel_not_forwarded()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5890,7 +5890,7 @@ impl MembersPngTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_members_png_and_call_end" => __xlate_catch_future(async { (self.test_members_png_and_call_end()).await; }).await,
+                        "test_members_png_and_call_end" => __xlate_ut_catch_future(async { (self.test_members_png_and_call_end()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6069,7 +6069,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_message_not_forwarded()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_message_not_forwarded()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6107,7 +6107,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_forwarded_to_peer_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_forwarded_to_peer_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6145,7 +6145,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unlinked_channel_not_forwarded()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unlinked_channel_not_forwarded()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6187,7 +6187,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_members_png_and_call_end()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_members_png_and_call_end()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

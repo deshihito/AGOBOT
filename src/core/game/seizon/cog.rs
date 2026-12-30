@@ -1547,8 +1547,8 @@ pub const FOOTER: &str = "fujo status";
 
 pub const USER_COLUMNS: &str = "user_id, streak_count, last_streak_date, is_frozen, last_pester_level, panic_days, panic_message, panic_channel_id, last_panic_at";
 
-pub fn __global__ACTIVITY_INSERT_SEM() -> &'static std::sync::Mutex<Option<Semaphore>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Semaphore>>> = std::sync::OnceLock::new();
+pub fn __global__ACTIVITY_INSERT_SEM() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1565,9 +1565,9 @@ pub fn __data__TRANSIENT_EXCEPTION_NAMES() -> &'static HashSet<String> {
     DATA.get_or_init(|| std::collections::HashSet::from(["ConnectionTerminated".to_string(), "ProtocolError".to_string(), "ConnectError".to_string(), "ConnectTimeout".to_string(), "ReadError".to_string(), "ReadTimeout".to_string(), "WriteError".to_string(), "WriteTimeout".to_string(), "PoolTimeout".to_string(), "RemoteProtocolError".to_string(), "LocalProtocolError".to_string(), "ConnectionResetError".to_string(), "ConnectionAbortedError".to_string(), "BrokenPipeError".to_string(), "ConnectionError".to_string(), "TimeoutError".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
-pub fn _get_insert_sem() -> Semaphore {
+pub fn _get_insert_sem() -> Value {
     if __global__ACTIVITY_INSERT_SEM().lock().unwrap().clone().is_none() {
-        *__global__ACTIVITY_INSERT_SEM().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
+        *__global__ACTIVITY_INSERT_SEM().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported");
     }
     (__global__ACTIVITY_INSERT_SEM().lock().unwrap().clone()).clone().unwrap()
 }
@@ -1578,22 +1578,24 @@ pub fn _is_gateway_html_error(exc: Exception) -> bool {
     if (low.contains("<html") && ((low.contains("cloudflare") || low.contains("400 bad request")))) {
         return true;
     }
-    let mut details = getattr(exc, "details", ());
-    if (({ let _ = &details; false }) && todo!("UNIMPLEMENTED: method `lower` has no rule")) {
+    let mut details = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && match details {}) {
         return true;
     }
     false
 }
 
 pub fn _is_transient_error(exc: Exception) -> bool {
-    if getattr(exc, "code", ()) == "API_UNAVAILABLE" {
+    if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
         return true;
     }
     if _is_gateway_html_error(exc) {
         return true;
     }
-    for cls in r#type(exc).__mro__ {
-        if __data__TRANSIENT_EXCEPTION_NAMES().contains(&cls.__name__) {
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent");
+        let mut cls = match __never_0 {};
+        if match cls {} {
             return true;
         }
     }

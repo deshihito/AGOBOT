@@ -4108,7 +4108,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7660,16 +7660,16 @@ impl ShortcutTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_custom_genre_and_two_step_builder" => __xlate_catch_future(async { (self.test_custom_genre_and_two_step_builder()).await; }).await,
-                        "test_general_custom_genre_keeps_components_v2_wrapper" => __xlate_catch_future(async { (self.test_general_custom_genre_keeps_components_v2_wrapper()).await; }).await,
-                        "test_shortcut_manager_register_button_opens_v2_root_panel" => __xlate_catch_future(async { (self.test_shortcut_manager_register_button_opens_v2_root_panel()).await; }).await,
-                        "test_game_selection_keeps_components_v2_wrapper" => __xlate_catch_future(async { (self.test_game_selection_keeps_components_v2_wrapper()).await; }).await,
-                        "test_game_detail_back_keeps_components_v2_wrapper" => __xlate_catch_future(async { (self.test_game_detail_back_keeps_components_v2_wrapper()).await; }).await,
-                        "test_limit_duplicate_and_remove" => __xlate_catch_future(async { (self.test_limit_duplicate_and_remove()).await; }).await,
-                        "test_matching_can_be_restricted_to_shortcut_owner" => __xlate_catch_future(async { (self.test_matching_can_be_restricted_to_shortcut_owner()).await; }).await,
-                        "test_message_shortcut_does_not_trigger_for_another_user" => __xlate_catch_future(async { (self.test_message_shortcut_does_not_trigger_for_another_user()).await; }).await,
-                        "test_execute_shortcut_rechecks_owner" => __xlate_catch_future(async { (self.test_execute_shortcut_rechecks_owner()).await; }).await,
-                        "test_shortcut_interaction_preserves_member_voice_state" => __xlate_catch_future(async { (self.test_shortcut_interaction_preserves_member_voice_state()).await; }).await,
+                        "test_custom_genre_and_two_step_builder" => __xlate_ut_catch_future(async { (self.test_custom_genre_and_two_step_builder()).await; }).await,
+                        "test_general_custom_genre_keeps_components_v2_wrapper" => __xlate_ut_catch_future(async { (self.test_general_custom_genre_keeps_components_v2_wrapper()).await; }).await,
+                        "test_shortcut_manager_register_button_opens_v2_root_panel" => __xlate_ut_catch_future(async { (self.test_shortcut_manager_register_button_opens_v2_root_panel()).await; }).await,
+                        "test_game_selection_keeps_components_v2_wrapper" => __xlate_ut_catch_future(async { (self.test_game_selection_keeps_components_v2_wrapper()).await; }).await,
+                        "test_game_detail_back_keeps_components_v2_wrapper" => __xlate_ut_catch_future(async { (self.test_game_detail_back_keeps_components_v2_wrapper()).await; }).await,
+                        "test_limit_duplicate_and_remove" => __xlate_ut_catch_future(async { (self.test_limit_duplicate_and_remove()).await; }).await,
+                        "test_matching_can_be_restricted_to_shortcut_owner" => __xlate_ut_catch_future(async { (self.test_matching_can_be_restricted_to_shortcut_owner()).await; }).await,
+                        "test_message_shortcut_does_not_trigger_for_another_user" => __xlate_ut_catch_future(async { (self.test_message_shortcut_does_not_trigger_for_another_user()).await; }).await,
+                        "test_execute_shortcut_rechecks_owner" => __xlate_ut_catch_future(async { (self.test_execute_shortcut_rechecks_owner()).await; }).await,
+                        "test_shortcut_interaction_preserves_member_voice_state" => __xlate_ut_catch_future(async { (self.test_shortcut_interaction_preserves_member_voice_state()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7735,7 +7735,7 @@ impl ShortcutTest {
     pub async fn test_game_detail_back_keeps_components_v2_wrapper(&mut self) {
         let mut panel = GameDetailView::new((), "othello", false, (), ());
         let mut wrapper = as_panel_v2(panel);
-        let mut back = { let mut __next = None; '__xlate_gen_10: { for row in __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children.into_iter() { for item in getattr(row, "children", vec![]).iter() { if { let _ = &(*item); () } == "戻る" { __next = Some(((*item)).clone()); break '__xlate_gen_10; }}} } __next }.unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut back = { let mut __next = None; '__xlate_gen_10: { for row in __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children.into_iter() { for item in todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") { if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") { __next = Some(match item {}); break '__xlate_gen_10; }}} } __next }.unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         todo!("UNIMPLEMENTED: method `callback` has no rule");
         let mut next_view = (interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
@@ -7746,11 +7746,11 @@ impl ShortcutTest {
         for index in 0..crate::core::general::shortcut_settings::MAX_SHORTCUTS {
             (crate::core::general::shortcut_settings::add(store, 1, 2, format!("t{}", index), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         }
-        let __ut_res_11 = __xlate_catch_future(async {
+        let __ut_res_11 = __xlate_ut_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "overflow".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_11, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_12 = __xlate_catch_future(async {
+        let __ut_res_12 = __xlate_ut_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "t1".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_12, "ValueError", "ValueError", None, self.__base.long_message, None);
@@ -7820,7 +7820,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_custom_genre_and_two_step_builder()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_custom_genre_and_two_step_builder()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7858,7 +7858,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_execute_shortcut_rechecks_owner()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_execute_shortcut_rechecks_owner()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7896,7 +7896,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_game_detail_back_keeps_components_v2_wrapper()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_game_detail_back_keeps_components_v2_wrapper()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7934,7 +7934,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_game_selection_keeps_components_v2_wrapper()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_game_selection_keeps_components_v2_wrapper()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7972,7 +7972,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_general_custom_genre_keeps_components_v2_wrapper()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_general_custom_genre_keeps_components_v2_wrapper()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8010,7 +8010,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_limit_duplicate_and_remove()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_limit_duplicate_and_remove()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8048,7 +8048,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_matching_can_be_restricted_to_shortcut_owner()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_matching_can_be_restricted_to_shortcut_owner()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8086,7 +8086,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_shortcut_does_not_trigger_for_another_user()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_shortcut_does_not_trigger_for_another_user()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8124,7 +8124,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_shortcut_interaction_preserves_member_voice_state()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_shortcut_interaction_preserves_member_voice_state()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8162,7 +8162,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_shortcut_manager_register_button_opens_v2_root_panel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_shortcut_manager_register_button_opens_v2_root_panel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

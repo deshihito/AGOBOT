@@ -2354,7 +2354,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5892,17 +5892,17 @@ impl AiProviderRouterTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "asyncTearDown" => __xlate_catch_future(async { (self.asyncTearDown()).await; }).await,
-                        "test_rate_limit_switches_to_same_model_and_cools_down" => __xlate_catch_future(async { (self.test_rate_limit_switches_to_same_model_and_cools_down()).await; }).await,
-                        "test_removed_provider_in_order_is_ignored" => __xlate_catch_future(async { (self.test_removed_provider_in_order_is_ignored()).await; }).await,
-                        "test_provider_http_error_logs_status_without_request_data" => __xlate_catch_future(async { (self.test_provider_http_error_logs_status_without_request_data()).await; }).await,
-                        "test_kiosapi_catalog_and_selected_model" => __xlate_catch_future(async { (self.test_kiosapi_catalog_and_selected_model()).await; }).await,
-                        "test_apinex_free_catalog_and_reasoning_filter" => __xlate_catch_future(async { (self.test_apinex_free_catalog_and_reasoning_filter()).await; }).await,
-                        "test_numes_catalog_and_selected_model" => __xlate_catch_future(async { (self.test_numes_catalog_and_selected_model()).await; }).await,
+                        "asyncSetUp" => __xlate_ut_catch_future(async { (self.asyncSetUp()).await; }).await,
+                        "asyncTearDown" => __xlate_ut_catch_future(async { (self.asyncTearDown()).await; }).await,
+                        "test_rate_limit_switches_to_same_model_and_cools_down" => __xlate_ut_catch_future(async { (self.test_rate_limit_switches_to_same_model_and_cools_down()).await; }).await,
+                        "test_removed_provider_in_order_is_ignored" => __xlate_ut_catch_future(async { (self.test_removed_provider_in_order_is_ignored()).await; }).await,
+                        "test_provider_http_error_logs_status_without_request_data" => __xlate_ut_catch_future(async { (self.test_provider_http_error_logs_status_without_request_data()).await; }).await,
+                        "test_kiosapi_catalog_and_selected_model" => __xlate_ut_catch_future(async { (self.test_kiosapi_catalog_and_selected_model()).await; }).await,
+                        "test_apinex_free_catalog_and_reasoning_filter" => __xlate_ut_catch_future(async { (self.test_apinex_free_catalog_and_reasoning_filter()).await; }).await,
+                        "test_numes_catalog_and_selected_model" => __xlate_ut_catch_future(async { (self.test_numes_catalog_and_selected_model()).await; }).await,
                         "test_numes_is_free_judgement" => __xlate_catch(|| { self.test_numes_is_free_judgement(); }),
-                        "test_numes_paid_model_is_blocked_at_execution" => __xlate_catch_future(async { (self.test_numes_paid_model_is_blocked_at_execution()).await; }).await,
-                        "test_apinex_non_free_model_is_blocked_at_execution" => __xlate_catch_future(async { (self.test_apinex_non_free_model_is_blocked_at_execution()).await; }).await,
+                        "test_numes_paid_model_is_blocked_at_execution" => __xlate_ut_catch_future(async { (self.test_numes_paid_model_is_blocked_at_execution()).await; }).await,
+                        "test_apinex_non_free_model_is_blocked_at_execution" => __xlate_ut_catch_future(async { (self.test_apinex_non_free_model_is_blocked_at_execution()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6046,7 +6046,7 @@ impl AiProviderRouterTest {
         let __patcher_70 = __XlateMockPatcher::for_env(vec![("AI_NUMES_BASE_URL".to_string(), base), ("NUMES_API_KEY".to_string(), "numes-secret".to_string())], false);
         let _ = __patcher_70.start();
         let __patchguard_71 = __XlatePatchGuard { patcher: __patcher_70 };
-        let __ut_res_72 = __xlate_catch_future(async {
+        let __ut_res_72 = __xlate_ut_catch_future(async {
             (crate::core::general::ai::ai_provider_router::chat_with_model("numes".to_string(), "zeta/example-chat".to_string(), vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&("質問")).unwrap())].into_iter().collect())], 1200, { None })).await;
         }).await;
         let raised = __xlate_check_raises(__ut_res_72, "ModelNotAllowedError", "ModelNotAllowedError", None, self.__base.long_message, None);
@@ -6059,7 +6059,7 @@ impl AiProviderRouterTest {
         let __patcher_75 = __XlateMockPatcher::for_env(vec![("AI_APINEX_BASE_URL".to_string(), base), ("AI_APINEX_API_KEY".to_string(), "apinex-secret".to_string())], false);
         let _ = __patcher_75.start();
         let __patchguard_76 = __XlatePatchGuard { patcher: __patcher_75 };
-        let __ut_res_77 = __xlate_catch_future(async {
+        let __ut_res_77 = __xlate_ut_catch_future(async {
             (crate::core::general::ai::ai_provider_router::chat_with_model("apinex".to_string(), "gpt-6-sol".to_string(), vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&("質問")).unwrap())].into_iter().collect())], 1200, { None })).await;
         }).await;
         let raised = __xlate_check_raises(__ut_res_77, "ModelNotAllowedError", "ModelNotAllowedError", None, self.__base.long_message, None);

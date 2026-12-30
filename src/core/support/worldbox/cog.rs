@@ -3278,6 +3278,7 @@ impl WorldBoxStateView {
     pub fn get_id(&self) -> String { self.__base.get_id() }
 }
 
+#[derive(Clone)]
 pub struct WorldBoxStateCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,

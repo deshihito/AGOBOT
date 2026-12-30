@@ -3353,7 +3353,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6889,14 +6889,14 @@ impl PanelV2StateTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_wrapped_refresh_forwards_notice_arguments" => __xlate_catch_future(async { (self.test_wrapped_refresh_forwards_notice_arguments()).await; }).await,
-                        "test_v2_edit_payload_is_accepted_by_discord_py_serializer" => __xlate_catch_future(async { (self.test_v2_edit_payload_is_accepted_by_discord_py_serializer()).await; }).await,
-                        "test_normal_message_v2_edit_clears_legacy_payloads" => __xlate_catch_future(async { (self.test_normal_message_v2_edit_clears_legacy_payloads()).await; }).await,
-                        "test_game_selection_writes_through_to_wrapped_panel" => __xlate_catch_future(async { (self.test_game_selection_writes_through_to_wrapped_panel()).await; }).await,
-                        "test_voice_genre_dropdown_keeps_v2_wrapper" => __xlate_catch_future(async { (self.test_voice_genre_dropdown_keeps_v2_wrapper()).await; }).await,
-                        "test_voice_genre_dropdown_wraps_legacy_owner_fallback" => __xlate_catch_future(async { (self.test_voice_genre_dropdown_wraps_legacy_owner_fallback()).await; }).await,
-                        "test_voice_action_dropdown_keeps_shortcut_builder_open" => __xlate_catch_future(async { (self.test_voice_action_dropdown_keeps_shortcut_builder_open()).await; }).await,
-                        "test_support_action_dropdown_keeps_shortcut_builder_open" => __xlate_catch_future(async { (self.test_support_action_dropdown_keeps_shortcut_builder_open()).await; }).await,
+                        "test_wrapped_refresh_forwards_notice_arguments" => __xlate_ut_catch_future(async { (self.test_wrapped_refresh_forwards_notice_arguments()).await; }).await,
+                        "test_v2_edit_payload_is_accepted_by_discord_py_serializer" => __xlate_ut_catch_future(async { (self.test_v2_edit_payload_is_accepted_by_discord_py_serializer()).await; }).await,
+                        "test_normal_message_v2_edit_clears_legacy_payloads" => __xlate_ut_catch_future(async { (self.test_normal_message_v2_edit_clears_legacy_payloads()).await; }).await,
+                        "test_game_selection_writes_through_to_wrapped_panel" => __xlate_ut_catch_future(async { (self.test_game_selection_writes_through_to_wrapped_panel()).await; }).await,
+                        "test_voice_genre_dropdown_keeps_v2_wrapper" => __xlate_ut_catch_future(async { (self.test_voice_genre_dropdown_keeps_v2_wrapper()).await; }).await,
+                        "test_voice_genre_dropdown_wraps_legacy_owner_fallback" => __xlate_ut_catch_future(async { (self.test_voice_genre_dropdown_wraps_legacy_owner_fallback()).await; }).await,
+                        "test_voice_action_dropdown_keeps_shortcut_builder_open" => __xlate_ut_catch_future(async { (self.test_voice_action_dropdown_keeps_shortcut_builder_open()).await; }).await,
+                        "test_support_action_dropdown_keeps_shortcut_builder_open" => __xlate_ut_catch_future(async { (self.test_support_action_dropdown_keeps_shortcut_builder_open()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7035,8 +7035,8 @@ impl PanelV2MediaAndTruncationTest {
                         "test_no_gallery_without_images" => __xlate_catch(|| { self.test_no_gallery_without_images(); }),
                         "test_long_embed_is_truncated_with_marker_and_warning" => __xlate_catch(|| { self.test_long_embed_is_truncated_with_marker_and_warning(); }),
                         "test_short_embed_has_no_truncation_marker" => __xlate_catch(|| { self.test_short_embed_has_no_truncation_marker(); }),
-                        "test_edit_panel_v2_passes_files_instead_of_clearing" => __xlate_catch_future(async { (self.test_edit_panel_v2_passes_files_instead_of_clearing()).await; }).await,
-                        "test_edit_message_v2_passes_files" => __xlate_catch_future(async { (self.test_edit_message_v2_passes_files()).await; }).await,
+                        "test_edit_panel_v2_passes_files_instead_of_clearing" => __xlate_ut_catch_future(async { (self.test_edit_panel_v2_passes_files_instead_of_clearing()).await; }).await,
+                        "test_edit_message_v2_passes_files" => __xlate_ut_catch_future(async { (self.test_edit_message_v2_passes_files()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7071,14 +7071,14 @@ impl PanelV2MediaAndTruncationTest {
         embed.set_image("https://example.com/result.png".to_string());
         let mut view = as_embed_v2(Some(embed));
         let mut container = __xlate_index(&(view.clone().get_children()), 0 as i64);
-        let mut kinds = container.children.into_iter().map(|c| r#type(c).__name__).collect::<Vec<_>>();
+        let mut kinds = container.children.into_iter().map(|c| todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((kinds).iter().map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("TextDisplay").to_string()), __XlatePyVal::Str(("MediaGallery").to_string())]), self.__base.long_message, None);
     }
     pub fn test_no_gallery_without_images(&mut self) {
         use crate::core::support::panel_v2::as_embed_v2;
         let mut view = as_embed_v2(Some(__XlateEmbed::new(Some("題のみ".to_string()), None, None, None, None)));
         let mut container = __xlate_index(&(view.clone().get_children()), 0 as i64);
-        __xlate_assert_eq(__XlatePyVal::List((container.children.into_iter().map(|c| r#type(c).__name__).collect::<Vec<_>>()).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("TextDisplay").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((container.children.into_iter().map(|c| todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).collect::<Vec<_>>()).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("TextDisplay").to_string())]), self.__base.long_message, None);
     }
     pub fn test_long_embed_is_truncated_with_marker_and_warning(&mut self) {
         // project import `core.support` resolved via crate::
@@ -7144,7 +7144,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_edit_message_v2_passes_files()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_edit_message_v2_passes_files()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7182,7 +7182,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_edit_panel_v2_passes_files_instead_of_clearing()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_edit_panel_v2_passes_files_instead_of_clearing()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7414,7 +7414,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_game_selection_writes_through_to_wrapped_panel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_game_selection_writes_through_to_wrapped_panel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7452,7 +7452,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_message_v2_edit_clears_legacy_payloads()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_message_v2_edit_clears_legacy_payloads()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7490,7 +7490,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_support_action_dropdown_keeps_shortcut_builder_open()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_support_action_dropdown_keeps_shortcut_builder_open()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7528,7 +7528,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_v2_edit_payload_is_accepted_by_discord_py_serializer()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_v2_edit_payload_is_accepted_by_discord_py_serializer()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7566,7 +7566,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_voice_action_dropdown_keeps_shortcut_builder_open()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_voice_action_dropdown_keeps_shortcut_builder_open()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7604,7 +7604,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_voice_genre_dropdown_keeps_v2_wrapper()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_voice_genre_dropdown_keeps_v2_wrapper()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7642,7 +7642,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_voice_genre_dropdown_wraps_legacy_owner_fallback()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_voice_genre_dropdown_wraps_legacy_owner_fallback()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7680,7 +7680,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_wrapped_refresh_forwards_notice_arguments()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_wrapped_refresh_forwards_notice_arguments()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

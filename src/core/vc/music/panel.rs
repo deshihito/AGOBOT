@@ -2930,7 +2930,7 @@ impl PanelMixin {
         if queue_items {
             let mut requesters = (state.get("queue_requesters") || !(vec![]).is_empty());
             // UNIMPLEMENTED: function `_queue_line` has unannotated parameter(s): i, item (core/vc/music/panel.py:277:12)
-            let mut q_desc = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>();
+            let mut q_desc = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             if ((queue_items).len() as i64) > 10 {
                 let _ = match q_desc {};
             }

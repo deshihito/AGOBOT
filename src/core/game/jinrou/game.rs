@@ -869,10 +869,10 @@ impl JinrouGame {
         DATA.get_or_init(|| ("is_global".to_string(), "channels".to_string(), "_original_channel".to_string(), "game_channel".to_string())).clone()
     }
     pub fn reset_for_new_game(&mut self) {
-        let mut kept = serde_json::Value::Object({ let __t = (JinrouGame::__classvar__KEEP_ON_RESET()); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.map(|name| (name, (getattr(self, name)).clone())).collect::<serde_json::Map<_, _>>());
+        let mut kept = serde_json::Value::Object({ let __t = (JinrouGame::__classvar__KEEP_ON_RESET()); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.map(|name| (name, (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone())).collect::<serde_json::Map<_, _>>());
         self.__init__();
         for (name, value) in kept.as_object().unwrap().iter() {
-            setattr(self, name, value);
+            todo!("UNIMPLEMENTED: dynamic `setattr` target/attribute is not statically known");
         }
     }
     pub fn is_dead_player<__T0>(&self, __arg0: __T0) -> bool {

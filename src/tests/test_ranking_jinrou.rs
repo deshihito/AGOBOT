@@ -1291,7 +1291,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -2651,11 +2651,11 @@ impl JinrouRankingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "asyncTearDown" => __xlate_catch_future(async { (self.asyncTearDown()).await; }).await,
-                        "test_village_win_whole_team" => __xlate_catch_future(async { (self.test_village_win_whole_team()).await; }).await,
-                        "test_wolf_win_whole_team" => __xlate_catch_future(async { (self.test_wolf_win_whole_team()).await; }).await,
-                        "test_hage_win" => __xlate_catch_future(async { (self.test_hage_win()).await; }).await,
+                        "asyncSetUp" => __xlate_ut_catch_future(async { (self.asyncSetUp()).await; }).await,
+                        "asyncTearDown" => __xlate_ut_catch_future(async { (self.asyncTearDown()).await; }).await,
+                        "test_village_win_whole_team" => __xlate_ut_catch_future(async { (self.test_village_win_whole_team()).await; }).await,
+                        "test_wolf_win_whole_team" => __xlate_ut_catch_future(async { (self.test_wolf_win_whole_team()).await; }).await,
+                        "test_hage_win" => __xlate_ut_catch_future(async { (self.test_hage_win()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -2668,8 +2668,8 @@ impl JinrouRankingTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.saved = Some(serde_json::to_value(&(crate::core::game::hub::party_ranking::__global__shared().lock().unwrap().clone())).unwrap());
-        { let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
+        self.saved = crate::core::game::hub::party_ranking::__global__shared().lock().unwrap().clone();
+        { let __v = Some(serde_json::to_value(&(crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0))).unwrap()); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
         let mut guild = FakeGuild::new(8);
         let mut roles = HashMap::from([(1, ("村人").to_string()), (2, ("占い師").to_string()), (3, ("人狼").to_string()), (4, ("狂人").to_string()), (5, ("ハゲ").to_string()), (6, ("コウモリむに").to_string()), (7, ("ワンころ").to_string())]);
         self.game = __XlateNamespace::new(vec![("game_channel".to_string(), serde_json::to_value(&(FakeChannel::new(serde_json::to_value(&(240)).unwrap(), guild, "game".to_string()))).unwrap()), ("roles".to_string(), serde_json::to_value(&(roles)).unwrap()), ("wan_owner".to_string(), serde_json::to_value(&(serde_json::Value::Object(vec![((7).to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect()))).unwrap()), ("players".to_string(), serde_json::to_value(&((roles).keys().cloned().collect::<Vec<_>>().into_iter().map(|i| player(i)).collect::<Vec<_>>())).unwrap()), ("alive_players".to_string(), serde_json::to_value(&({ let __t = ((1, 3, 6, 7)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.map(|i| player(i)).collect::<Vec<_>>())).unwrap())]);

@@ -2464,20 +2464,20 @@ pub const _SCENE_INSTRUCTIONS: &[(&str, &str)] = &[("discussion", "昼の議論�
 
 // UNIMPLEMENTED: function `build_messages` has unannotated parameter(s): game, player_id (core/game/jinrou/ai_fill.py:235:0)
 
-pub fn __global__semaphore() -> &'static std::sync::Mutex<Option<Semaphore>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Semaphore>>> = std::sync::OnceLock::new();
+pub fn __global__semaphore() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__semaphore_loop() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__semaphore_loop() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn _global_semaphore() -> Semaphore {
+pub fn _global_semaphore() -> Value {
     let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
     if (__global__semaphore().lock().unwrap().clone().is_none() || match r#loop {}) {
-        *__global__semaphore().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
+        *__global__semaphore().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported");
         *__global__semaphore_loop().lock().unwrap() = match r#loop {};
     }
     (__global__semaphore().lock().unwrap().clone()).clone().unwrap()

@@ -3098,7 +3098,7 @@ pub fn reset_cache() {
 
 pub fn _entry_store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__entries().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }

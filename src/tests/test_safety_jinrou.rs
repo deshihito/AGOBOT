@@ -5184,7 +5184,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8823,9 +8823,9 @@ impl RecruitCapTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "make_game" => __xlate_catch(|| { self.make_game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_max_players_is_24_for_vote_select" => __xlate_catch_future(async { (self.test_max_players_is_24_for_vote_select()).await; }).await,
-                        "test_25th_join_is_rejected" => __xlate_catch_future(async { (self.test_25th_join_is_rejected()).await; }).await,
-                        "test_24th_join_is_accepted" => __xlate_catch_future(async { (self.test_24th_join_is_accepted()).await; }).await,
+                        "test_max_players_is_24_for_vote_select" => __xlate_ut_catch_future(async { (self.test_max_players_is_24_for_vote_select()).await; }).await,
+                        "test_25th_join_is_rejected" => __xlate_ut_catch_future(async { (self.test_25th_join_is_rejected()).await; }).await,
+                        "test_24th_join_is_accepted" => __xlate_ut_catch_future(async { (self.test_24th_join_is_accepted()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8912,7 +8912,7 @@ impl SetupRolesTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_all_roles_reachable_in_exclude_selects" => __xlate_catch(|| { self.test_all_roles_reachable_in_exclude_selects(); }),
-                        "test_yandere_selectable_via_second_exclude_select" => __xlate_catch_future(async { (self.test_yandere_selectable_via_second_exclude_select()).await; }).await,
+                        "test_yandere_selectable_via_second_exclude_select" => __xlate_ut_catch_future(async { (self.test_yandere_selectable_via_second_exclude_select()).await; }).await,
                         "test_adv_roles_include_netmin_and_fit_select" => __xlate_catch(|| { self.test_adv_roles_include_netmin_and_fit_select(); }),
                         _ => Ok(()),
                     };
@@ -8936,10 +8936,10 @@ impl SetupRolesTest {
         {
             let __never_36 = match selects {};
             let mut sel = match __never_36 {};
-            __xlate_assert_cmp(__XlatePyVal::Int(((match sel {})) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
+            __xlate_assert_cmp(match sel {}, __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
         }
         let mut exc_selects = match selects {};
-        __xlate_assert_eq(__XlatePyVal::Int(((match exc_selects {})) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match exc_selects {}, __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in match exc_selects {} { for opt in match s {} { __out.push(match opt {}); }} __out };
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::game::jinrou::views::SetupView::__classvar_ALL_ROLES()).len() as i64))) as i128), __XlatePyVal::Int(((26)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -8958,7 +8958,7 @@ impl SetupRolesTest {
         self.game.required_roles = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         let mut view = AdvancedSetupView::new(self.game, (), self.channel);
         let mut selects = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
-        __xlate_assert_eq(__XlatePyVal::Int(((match selects {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match selects {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -9011,13 +9011,13 @@ impl NightActionGuardTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "make_game" => __xlate_catch(|| { self.make_game(); }),
                         "make_view" => __xlate_catch(|| { self.make_view(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "act" => __xlate_catch_future(async { (self.act(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_valid_seer_action_is_recorded" => __xlate_catch_future(async { (self.test_valid_seer_action_is_recorded()).await; }).await,
-                        "test_dead_player_is_rejected" => __xlate_catch_future(async { (self.test_dead_player_is_rejected()).await; }).await,
-                        "test_wrong_role_is_rejected_and_no_divine_leak" => __xlate_catch_future(async { (self.test_wrong_role_is_rejected_and_no_divine_leak()).await; }).await,
-                        "test_other_users_view_is_rejected" => __xlate_catch_future(async { (self.test_other_users_view_is_rejected()).await; }).await,
-                        "test_not_night_phase_is_rejected" => __xlate_catch_future(async { (self.test_not_night_phase_is_rejected()).await; }).await,
-                        "test_already_acted_is_rejected" => __xlate_catch_future(async { (self.test_already_acted_is_rejected()).await; }).await,
+                        "act" => __xlate_ut_catch_future(async { (self.act(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_valid_seer_action_is_recorded" => __xlate_ut_catch_future(async { (self.test_valid_seer_action_is_recorded()).await; }).await,
+                        "test_dead_player_is_rejected" => __xlate_ut_catch_future(async { (self.test_dead_player_is_rejected()).await; }).await,
+                        "test_wrong_role_is_rejected_and_no_divine_leak" => __xlate_ut_catch_future(async { (self.test_wrong_role_is_rejected_and_no_divine_leak()).await; }).await,
+                        "test_other_users_view_is_rejected" => __xlate_ut_catch_future(async { (self.test_other_users_view_is_rejected()).await; }).await,
+                        "test_not_night_phase_is_rejected" => __xlate_ut_catch_future(async { (self.test_not_night_phase_is_rejected()).await; }).await,
+                        "test_already_acted_is_rejected" => __xlate_ut_catch_future(async { (self.test_already_acted_is_rejected()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9231,7 +9231,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_already_acted_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_already_acted_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9273,7 +9273,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_dead_player_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_dead_player_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9315,7 +9315,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_not_night_phase_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_not_night_phase_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9357,7 +9357,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_users_view_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_users_view_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9399,7 +9399,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_valid_seer_action_is_recorded()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_valid_seer_action_is_recorded()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9441,7 +9441,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_wrong_role_is_rejected_and_no_divine_leak()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_wrong_role_is_rejected_and_no_divine_leak()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9487,7 +9487,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_24th_join_is_accepted()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_24th_join_is_accepted()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9529,7 +9529,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_25th_join_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_25th_join_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9571,7 +9571,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_max_players_is_24_for_vote_select()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_max_players_is_24_for_vote_select()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9701,7 +9701,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_yandere_selectable_via_second_exclude_select()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_yandere_selectable_via_second_exclude_select()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

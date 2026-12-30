@@ -4899,7 +4899,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6293,7 +6293,7 @@ impl WordWolfSession {
             { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(if __xlate_value_compare("==", &p, &(self.wolf).clone().unwrap_or(serde_json::Value::Null)) { wolf_word } else { common_word })).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => self.player_words[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self.player_words[__ki as usize] = __vv_1; } else { self.player_words[__kn.to_string().as_str()] = __vv_1; }, __other => { self.player_words[__other.to_string().as_str()] = __vv_1; } } }
         }
         let mut check_view = CheckWordPanel::new(self);
-        let mut body = format!("参加者: {}\nリスト: **{}** / 各自ボタンでワードを確認してください。\n**【ルール】メンションで判定（全体で残り {} 回まで）**", { let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("display_name").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>().join(", "), self.list_name(), self.remaining_challenges);
+        let mut body = format!("参加者: {}\nリスト: **{}** / 各自ボタンでワードを確認してください。\n**【ルール】メンションで判定（全体で残り {} 回まで）**", ({ let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("display_name").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(", "), self.list_name(), self.remaining_challenges);
         check_view.__base.set_content(Some("ゲーム開始！".to_string()), Some(body));
         (crate::core::game::hub::game_panels::replace(self.channel, "party".to_string(), Vec::<serde_json::Value>::new(), HashMap::from([("view".to_string(), check_view)]))).await;
         self.game_running = true;
@@ -6306,7 +6306,7 @@ impl WordWolfSession {
                 return;
             }
             let mut alive_names = { let __v = &((self.alive_players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("display_name").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
-            (self.notice("経過報告".to_string(), format!("**残り {} 分** / **チャレンジ残り: {}回**\n生存者: {}", i, self.remaining_challenges, alive_names.join(", ")))).await;
+            (self.notice("経過報告".to_string(), format!("**残り {} 分** / **チャレンジ残り: {}回**\n生存者: {}", i, self.remaining_challenges, (alive_names).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(", ")))).await;
         }
         todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         if self.game_running {
@@ -6358,7 +6358,7 @@ impl CustomWordWolf {
         }
     }
     pub fn _session_for(&self, channel: FakeChannel) -> Option<WordWolfSession> {
-        let mut session = self.sessions.get(&getattr(channel, "id", ())).cloned();
+        let mut session = self.sessions.get(&todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).cloned();
         if session.is_some() {
             return Some(session.clone().unwrap());
         }
@@ -6395,8 +6395,8 @@ impl CustomWordWolf {
         }
         session.game_running = false;
         self._discard(session);
-        let mut guild = getattr(channel, "guild", ());
-        if { let _ = (guild); false } {
+        let mut guild = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match guild {} {
             let mut winners: Vec<Option<Value>> = Vec::new();
             if result.as_str() == "villager_win" {
                 winners = { let __src: Vec<Value> = ({ let __v = &((session.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|p| __xlate_value_compare("!=", &p, &(session.wolf).clone().unwrap_or(serde_json::Value::Null))).map(|p| p).collect::<Vec<_>>()); __src.into_iter().map(|__x| Some(__x)).collect::<Vec<Option<Value>>>() };
@@ -6404,7 +6404,7 @@ impl CustomWordWolf {
                 winners = if session.wolf.is_some() { vec![session.wolf] } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| Some(serde_json::to_value(&(__x)).unwrap())).collect::<Vec<Option<Value>>>() } };
             }
             for p in winners.iter().cloned() {
-                (crate::core::game::hub::party_ranking::shared().record_win(guild.id, (p).as_ref().and_then(|__v| __v.get("id")).cloned().unwrap_or(serde_json::Value::Null), "wordwolf".to_string())).await;
+                (crate::core::game::hub::party_ranking::shared().record_win(match guild {}, (p).as_ref().and_then(|__v| __v.get("id")).cloned().unwrap_or(serde_json::Value::Null), "wordwolf".to_string())).await;
             }
         }
         let mut msg: String = String::new();

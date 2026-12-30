@@ -262,7 +262,7 @@ pub fn __global_CHANNEL_TO_ROOM() -> &'static std::sync::Mutex<HashMap<i64, Stri
 pub fn _text_link_to_dict(link: TextLink) -> Value {
     let mut webhook = link.webhook;
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (webhook_url) escape into enclosing scope (core/vc/globalvc/textlink.py:50:4)
-    serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(link.guild_id)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(link.channel_id)).unwrap()), (("webhook_id").to_string(), serde_json::to_value(&(getattr(webhook, "id", ()))).unwrap()), (("webhook_url").to_string(), serde_json::to_value(&(webhook_url)).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(link.guild_id)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(link.channel_id)).unwrap()), (("webhook_id").to_string(), { let _ = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")); serde_json::Value::Null }), (("webhook_url").to_string(), serde_json::to_value(&(webhook_url)).unwrap())].into_iter().collect())
 }
 
 pub fn _persist_text_links() {

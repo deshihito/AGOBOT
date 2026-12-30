@@ -1331,7 +1331,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4890,11 +4890,11 @@ impl ReloadTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_store" => __xlate_catch(|| { self.make_store(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_first_load_reads_remote" => __xlate_catch_future(async { (self.test_first_load_reads_remote()).await; }).await,
-                        "test_within_interval_does_not_reload" => __xlate_catch_future(async { (self.test_within_interval_does_not_reload()).await; }).await,
-                        "test_reload_picks_up_external_change" => __xlate_catch_future(async { (self.test_reload_picks_up_external_change()).await; }).await,
-                        "test_failed_reload_keeps_existing_data" => __xlate_catch_future(async { (self.test_failed_reload_keeps_existing_data()).await; }).await,
-                        "test_update_still_saves_after_change" => __xlate_catch_future(async { (self.test_update_still_saves_after_change()).await; }).await,
+                        "test_first_load_reads_remote" => __xlate_ut_catch_future(async { (self.test_first_load_reads_remote()).await; }).await,
+                        "test_within_interval_does_not_reload" => __xlate_ut_catch_future(async { (self.test_within_interval_does_not_reload()).await; }).await,
+                        "test_reload_picks_up_external_change" => __xlate_ut_catch_future(async { (self.test_reload_picks_up_external_change()).await; }).await,
+                        "test_failed_reload_keeps_existing_data" => __xlate_ut_catch_future(async { (self.test_failed_reload_keeps_existing_data()).await; }).await,
+                        "test_update_still_saves_after_change" => __xlate_ut_catch_future(async { (self.test_update_still_saves_after_change()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4981,7 +4981,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_failed_reload_keeps_existing_data()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_failed_reload_keeps_existing_data()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5019,7 +5019,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_first_load_reads_remote()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_first_load_reads_remote()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5057,7 +5057,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_reload_picks_up_external_change()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_reload_picks_up_external_change()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5095,7 +5095,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_update_still_saves_after_change()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_update_still_saves_after_change()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5133,7 +5133,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_within_interval_does_not_reload()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_within_interval_does_not_reload()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

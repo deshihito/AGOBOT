@@ -1299,7 +1299,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4932,7 +4932,7 @@ impl ExecuteShortcutGuardTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_execute_shortcut_refuses_blocked_action" => __xlate_catch_future(async { (self.test_execute_shortcut_refuses_blocked_action()).await; }).await,
+                        "test_execute_shortcut_refuses_blocked_action" => __xlate_ut_catch_future(async { (self.test_execute_shortcut_refuses_blocked_action()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4952,7 +4952,7 @@ impl ExecuteShortcutGuardTest {
         let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("status")).unwrap())]);
         let mut item = serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(42)).unwrap()), (("action").to_string(), (serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())).clone())].into_iter().collect());
         let mut result = match cog {};
-        todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(match result {}, self.__base.long_message, None);
         match cog {};
     }
 }
@@ -4985,7 +4985,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_execute_shortcut_refuses_blocked_action()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_execute_shortcut_refuses_blocked_action()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

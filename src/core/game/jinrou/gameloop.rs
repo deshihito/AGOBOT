@@ -1961,7 +1961,7 @@ impl GameLoopMixin {
         game.started = true;
         self.assign_roles(game);
         crate::core::game::jinrou::jinrou_snapshot::save_boundary_safely(game, "roles_assigned".to_string());
-        let mut mentions = game.players.iter().map(|p| ((*p).get("mention").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>().join(" ");
+        let mut mentions = (game.players.iter().map(|p| ((*p).get("mention").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(" ");
         let mut is_mokumoku_active = (game.alive_players.iter().any(|p| __xlate_value_compare("==", &(__get(&game.roles, ((*p).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or(""))).clone(), &serde_json::to_value(&("もくもく")).unwrap())) && game.mokumoku_turns < 3);
         let mut roles_list: String = String::new();
         if is_mokumoku_active {

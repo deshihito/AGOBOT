@@ -1743,7 +1743,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3149,10 +3149,10 @@ impl TranslationPanelV2Test {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_panel_is_sent_as_components_v2" => __xlate_catch_future(async { (self.test_panel_is_sent_as_components_v2()).await; }).await,
-                        "test_target_locale_select_edit_is_v2_clean" => __xlate_catch_future(async { (self.test_target_locale_select_edit_is_v2_clean()).await; }).await,
-                        "test_source_locale_select_edit_is_v2_clean" => __xlate_catch_future(async { (self.test_source_locale_select_edit_is_v2_clean()).await; }).await,
-                        "test_toggle_edit_is_v2_clean" => __xlate_catch_future(async { (self.test_toggle_edit_is_v2_clean()).await; }).await,
+                        "test_panel_is_sent_as_components_v2" => __xlate_ut_catch_future(async { (self.test_panel_is_sent_as_components_v2()).await; }).await,
+                        "test_target_locale_select_edit_is_v2_clean" => __xlate_ut_catch_future(async { (self.test_target_locale_select_edit_is_v2_clean()).await; }).await,
+                        "test_source_locale_select_edit_is_v2_clean" => __xlate_ut_catch_future(async { (self.test_source_locale_select_edit_is_v2_clean()).await; }).await,
+                        "test_toggle_edit_is_v2_clean" => __xlate_ut_catch_future(async { (self.test_toggle_edit_is_v2_clean()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -3194,7 +3194,7 @@ impl TranslationPanelV2Test {
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("target_locale".to_string(), __XlatePyVal::Str(("en").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         let mut edited = match kwargs {};
-        todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+        __xlate_assert_is_instance(match edited {}, &["LayoutView"], false, self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("翻訳後: **English**").to_string()), __XlatePyVal::Str((rendered_text(match edited {})).to_string()), self.__base.long_message, None);
         let mut select = walk(match edited {}).iter().cloned().filter(|i| (({ let _ = &i; false }) && !(i.source))).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut default = select.options.into_iter().filter(|o| o.default).map(|o| o).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
@@ -3252,7 +3252,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_panel_is_sent_as_components_v2()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_panel_is_sent_as_components_v2()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3294,7 +3294,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_source_locale_select_edit_is_v2_clean()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_source_locale_select_edit_is_v2_clean()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3336,7 +3336,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_target_locale_select_edit_is_v2_clean()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_target_locale_select_edit_is_v2_clean()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3378,7 +3378,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_toggle_edit_is_v2_clean()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_toggle_edit_is_v2_clean()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

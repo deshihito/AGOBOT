@@ -1096,8 +1096,8 @@ pub const VOICE_TRIGGER_SAMPLE_RATE: i64 = 24000;
 
 pub const VOICE_TRIGGER_BANDWIDTH: f64 = 6.0;
 
-pub fn __global__ENCODEC_MODEL() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__ENCODEC_MODEL() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -1113,17 +1113,17 @@ impl std::fmt::Display for VoiceTriggerError {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
 }
 
-pub fn _get_encodec_model() {
-    if { let _ = (__global__ENCODEC_MODEL().lock().unwrap().clone()); true } {
+pub fn _get_encodec_model() -> Option<Value> {
+    if __global__ENCODEC_MODEL().lock().unwrap().clone().is_none() {
         if !(VOICE_TRIGGER_AVAILABLE) {
             __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "EnCodec が利用できません。"));
         }
         let mut model = encodec.EncodecModel.encodec_model_24khz();
         model.set_target_bandwidth(VOICE_TRIGGER_BANDWIDTH);
         model.eval();
-        *__global__ENCODEC_MODEL().lock().unwrap() = model;
+        *__global__ENCODEC_MODEL().lock().unwrap() = Some(serde_json::to_value(&(model)).unwrap());
     }
-    let _ = __global__ENCODEC_MODEL().lock().unwrap().clone();
+    __global__ENCODEC_MODEL().lock().unwrap().clone()
 }
 
 pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {

@@ -1708,7 +1708,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3155,9 +3155,9 @@ impl BumpRtaCogTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_notifications_default_to_on" => __xlate_catch_future(async { (self.test_notifications_default_to_on()).await; }).await,
-                        "test_disabled_cache_is_respected" => __xlate_catch_future(async { (self.test_disabled_cache_is_respected()).await; }).await,
-                        "test_disboard_and_disoku_responses_schedule_separate_types" => __xlate_catch_future(async { (self.test_disboard_and_disoku_responses_schedule_separate_types()).await; }).await,
+                        "test_notifications_default_to_on" => __xlate_ut_catch_future(async { (self.test_notifications_default_to_on()).await; }).await,
+                        "test_disabled_cache_is_respected" => __xlate_ut_catch_future(async { (self.test_disabled_cache_is_respected()).await; }).await,
+                        "test_disboard_and_disoku_responses_schedule_separate_types" => __xlate_ut_catch_future(async { (self.test_disboard_and_disoku_responses_schedule_separate_types()).await; }).await,
                         "test_support_is_the_single_app_command" => __xlate_catch(|| { self.test_support_is_the_single_app_command(); }),
                         _ => Ok(()),
                     };
@@ -3193,7 +3193,7 @@ impl BumpRtaCogTest {
     pub fn test_support_is_the_single_app_command(&mut self) {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut names = todo!("UNIMPLEMENTED: attribute `__cog_app_commands__` of class `SupportCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match names {}, __XlatePyVal::List(vec![__XlatePyVal::Str(("support").to_string())]), self.__base.long_message, None);
     }
 }
 
@@ -3226,7 +3226,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disabled_cache_is_respected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disabled_cache_is_respected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3264,7 +3264,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disboard_and_disoku_responses_schedule_separate_types()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disboard_and_disoku_responses_schedule_separate_types()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -3302,7 +3302,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_notifications_default_to_on()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_notifications_default_to_on()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

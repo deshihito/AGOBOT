@@ -1732,7 +1732,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3145,7 +3145,10 @@ impl CogLoadingTest {
                     if __try_jump_0 == 1 { break; } else if __try_jump_0 == 2 { continue; }
                 }
                 let mut module = sys.modules.get(ext);
-                for (label, error) in getattr(module, "FAILED_FEATURES", serde_json::Value::Object(vec![].into_iter().collect())).as_object().unwrap().iter() {
+                {
+                    let __never_5 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known").as_object().unwrap().iter();
+                    let mut label = match __never_5 {};
+                    let mut error = match __never_5 {};
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_cog_loading.py:61:20)
                 }
             }
@@ -3153,16 +3156,16 @@ impl CogLoadingTest {
             for ext in bot.extensions.into_iter().collect::<Vec<_>>() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_6: Option<()> = None;
-                    let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_7: Option<()> = None;
+                    let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
                         todo!("UNIMPLEMENTED: discord transport method .unload_extension() is unsupported");
                         None
                     })()).await;
-                    match __try_res_5 {
+                    match __try_res_6 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_6 = __r;
+                                __try_ret_7 = __r;
                             } else {
                             }
                         }
@@ -3170,25 +3173,25 @@ impl CogLoadingTest {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         None
                                     }));
-                                    match __h_res_8 {
-                                        Ok(__hr) => { __try_ret_6 = __hr; }
-                                        Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                    match __h_res_9 {
+                                        Ok(__hr) => { __try_ret_7 = __hr; }
+                                        Err(__hp) => { __try_pend_8 = Some(__hp); }
                                     }
                                 } else {
-                                    __try_pend_7 = Some(__payload);
+                                    __try_pend_8 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_7 = Some(__payload);
+                                __try_pend_8 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_7 {
+                    if let Some(__p) = __try_pend_8 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_6 {
+                    if let Some(__v) = __try_ret_7 {
                         return;
                     }
                 }

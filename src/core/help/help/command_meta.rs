@@ -1320,7 +1320,7 @@ pub fn game_guides() -> Value {
             return __v;
         }
     }
-    { let __v = (getattr(module, "GAME_GUIDES", serde_json::Value::Object(vec![].into_iter().collect()))).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } }
+    { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } }
 }
 
 pub fn resolve_guide(meta: &Value) -> Option<String> {

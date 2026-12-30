@@ -484,7 +484,7 @@ impl ShogiGame {
         }
         true
     }
-    pub fn make_move(&self, from_pos: Option<(i64, i64)>, to_pos: (i64, i64), promote: bool, drop_type: Option<PieceType>) -> bool {
+    pub fn make_move(&mut self, from_pos: Option<(i64, i64)>, to_pos: (i64, i64), promote: bool, drop_type: Option<PieceType>) -> bool {
         if !(self._move_is_legal(from_pos, to_pos, promote, drop_type, true)) {
             return false;
         }
@@ -562,7 +562,7 @@ impl ShogiGame {
         }
         unreachable!();
     }
-    pub fn is_checkmate(&self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
+    pub fn is_checkmate(&mut self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
         color = Some({ let __v = (color.clone().unwrap()).clone(); if { let _ = &(__v); true } { __v } else { self.turn } });
         (self.is_in_check(color.clone().unwrap()) && !(self.has_legal_move(Some(color.clone().unwrap()), validate_uchifuzume)))
     }

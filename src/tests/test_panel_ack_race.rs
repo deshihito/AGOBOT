@@ -2938,7 +2938,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6506,9 +6506,9 @@ impl PanelLayoutViewOnErrorTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_interaction_responded_is_never_shown" => __xlate_catch_future(async { (self.test_interaction_responded_is_never_shown()).await; }).await,
-                        "test_normal_error_is_shown_via_followup_when_done" => __xlate_catch_future(async { (self.test_normal_error_is_shown_via_followup_when_done()).await; }).await,
-                        "test_normal_error_is_shown_via_response_when_not_done" => __xlate_catch_future(async { (self.test_normal_error_is_shown_via_response_when_not_done()).await; }).await,
+                        "test_interaction_responded_is_never_shown" => __xlate_ut_catch_future(async { (self.test_interaction_responded_is_never_shown()).await; }).await,
+                        "test_normal_error_is_shown_via_followup_when_done" => __xlate_ut_catch_future(async { (self.test_normal_error_is_shown_via_followup_when_done()).await; }).await,
+                        "test_normal_error_is_shown_via_response_when_not_done" => __xlate_ut_catch_future(async { (self.test_normal_error_is_shown_via_response_when_not_done()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6526,7 +6526,7 @@ impl PanelLayoutViewOnErrorTest {
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         for done in { let __t = ((true, false)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let __ut_label_2 = vec![format!("done={}", __xlate_py_repr(&__XlatePyVal::Bool((done))))].join(", ");
-            let __ut_res_1 = __xlate_catch_future(async {
+            let __ut_res_1 = __xlate_ut_catch_future(async {
                 let mut interaction = fake_interaction(done);
                 let mut error = discord.InteractionResponded(interaction);
                 (self.view.on_error(interaction, error, ())).await;
@@ -6588,8 +6588,8 @@ impl ReportCallbackErrorTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_interaction_responded_is_never_shown" => __xlate_catch_future(async { (self.test_interaction_responded_is_never_shown()).await; }).await,
-                        "test_normal_error_still_notifies" => __xlate_catch_future(async { (self.test_normal_error_still_notifies()).await; }).await,
+                        "test_interaction_responded_is_never_shown" => __xlate_ut_catch_future(async { (self.test_interaction_responded_is_never_shown()).await; }).await,
+                        "test_normal_error_still_notifies" => __xlate_ut_catch_future(async { (self.test_normal_error_still_notifies()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6605,7 +6605,7 @@ impl ReportCallbackErrorTest {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:95:8)
         for done in { let __t = ((true, false)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let __ut_label_4 = vec![format!("done={}", __xlate_py_repr(&__XlatePyVal::Bool((done))))].join(", ");
-            let __ut_res_3 = __xlate_catch_future(async {
+            let __ut_res_3 = __xlate_ut_catch_future(async {
                 let mut interaction = fake_interaction(done);
                 let mut error = discord.InteractionResponded(interaction);
                 (report_callback_error(interaction, "テスト用", error)).await;
@@ -6660,8 +6660,8 @@ impl BackgroundRecordTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_background_record_eventually_writes" => __xlate_catch_future(async { (self.test_background_record_eventually_writes()).await; }).await,
-                        "test_background_record_swallows_store_errors" => __xlate_catch_future(async { (self.test_background_record_swallows_store_errors()).await; }).await,
+                        "test_background_record_eventually_writes" => __xlate_ut_catch_future(async { (self.test_background_record_eventually_writes()).await; }).await,
+                        "test_background_record_swallows_store_errors" => __xlate_ut_catch_future(async { (self.test_background_record_swallows_store_errors()).await; }).await,
                         "test_background_record_without_loop_returns_none" => __xlate_catch(|| { self.test_background_record_without_loop_returns_none(); }),
                         _ => Ok(()),
                     };
@@ -6678,7 +6678,7 @@ impl BackgroundRecordTest {
         use crate::tests::test_action_usage::MemoryStore;
         let mut store = MemoryStore::new();
         let mut task = crate::core::general::action_usage::record_safely_in_background(Some(111), Some(222), "general:status".to_string(), &(serde_json::to_value(&(store)).unwrap()));
-        { let __v = &(task); if __v.is_none() { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(task) { Some(__pyv_6) => __xlate_py_from_json((__pyv_6)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         (task).await;
         __xlate_assert_eq(__XlatePyVal::List((crate::core::general::action_usage::recent_for(store, 111, 222)).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("general:status").to_string())]), self.__base.long_message, None);
     }
@@ -6686,11 +6686,11 @@ impl BackgroundRecordTest {
         use crate::tests::test_action_usage::MemoryStore;
         // UNIMPLEMENTED: class BrokenStore: inheritance from MemoryStore is not supported in v1 (tests/test_panel_ack_race.py:133:8)
         let mut task = crate::core::general::action_usage::record_safely_in_background(Some(111), Some(222), "general:status".to_string(), BrokenStore());
-        { let __v = &(task); if __v.is_none() { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(task) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         (task).await;
     }
     pub fn test_background_record_without_loop_returns_none(&mut self) {
-        { let __v = &(crate::core::general::action_usage::record_safely_in_background(Some(111), Some(222), "general:status".to_string(), { let _ = (()); &serde_json::Value::Null })); if __v.is_some() { __xlate_assert_fail(self.__base.long_message, "value is not None".to_string(), None); } };
+        { let __v = match &(crate::core::general::action_usage::record_safely_in_background(Some(111), Some(222), "general:status".to_string(), { let _ = (()); &serde_json::Value::Null })) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
 }
 
@@ -6731,9 +6731,9 @@ impl ExpAckOrderTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cog_and_interaction" => __xlate_catch(|| { self.make_cog_and_interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "run_dispatch" => __xlate_catch_future(async { (self.run_dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_exp_status_defers_before_loading" => __xlate_catch_future(async { (self.test_exp_status_defers_before_loading()).await; }).await,
-                        "test_exp_ranking_defers_before_loading" => __xlate_catch_future(async { (self.test_exp_ranking_defers_before_loading()).await; }).await,
+                        "run_dispatch" => __xlate_ut_catch_future(async { (self.run_dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_exp_status_defers_before_loading" => __xlate_ut_catch_future(async { (self.test_exp_status_defers_before_loading()).await; }).await,
+                        "test_exp_ranking_defers_before_loading" => __xlate_ut_catch_future(async { (self.test_exp_ranking_defers_before_loading()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6763,9 +6763,9 @@ impl ExpAckOrderTest {
         let mut events: Vec<String> = Vec::new();
         // UNIMPLEMENTED: function `slow_load` has unannotated parameter(s): self (tests/test_panel_ack_race.py:180:8)
         let (mut cog, mut interaction) = self.make_cog_and_interaction(events);
-        let mut view_class = getattr(general_module, view_class_name);
+        let mut view_class = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:185:8)
-        __xlate_assert_eq(__XlatePyVal::List((events).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("load").to_string()), __XlatePyVal::Str(("followup").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((events).iter().map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("load").to_string()), __XlatePyVal::Str(("followup").to_string())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_exp_status_defers_before_loading(&mut self) {
@@ -6809,7 +6809,7 @@ impl LotteryAckOrderTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_show_lottery_defers_before_settling" => __xlate_catch_future(async { (self.test_show_lottery_defers_before_settling()).await; }).await,
+                        "test_show_lottery_defers_before_settling" => __xlate_ut_catch_future(async { (self.test_show_lottery_defers_before_settling()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6834,7 +6834,7 @@ impl LotteryAckOrderTest {
         }
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:225:8)
-        __xlate_assert_eq(__XlatePyVal::List((events).iter().map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("settle").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((events).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("settle").to_string())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
 }
@@ -6921,7 +6921,7 @@ impl SlowCallbackRaceTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_slow_exp_ranking_beats_recovery_without_error" => __xlate_catch_future(async { (self.test_slow_exp_ranking_beats_recovery_without_error()).await; }).await,
+                        "test_slow_exp_ranking_beats_recovery_without_error" => __xlate_ut_catch_future(async { (self.test_slow_exp_ranking_beats_recovery_without_error()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6947,16 +6947,16 @@ impl SlowCallbackRaceTest {
         let mut callback = || async {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_16: Option<()> = None;
-                let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_18: Option<()> = None;
+                let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_17 = __xlate_catch_future((async || -> Option<()> {
                     match cog {};
                     None
                 })()).await;
-                match __try_res_15 {
+                match __try_res_17 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_16 = __r;
+                            __try_ret_18 = __r;
                         } else {
                         }
                     }
@@ -6964,27 +6964,27 @@ impl SlowCallbackRaceTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_18 = __xlate_catch_future((async || -> Option<()> {
+                                let __h_res_20 = __xlate_catch_future((async || -> Option<()> {
                                     let error: String = __exc.msg.clone();
                                     (layout_view.on_error(interaction, error, ())).await;
                                     None
                                 })()).await;
-                                match __h_res_18 {
-                                    Ok(__hr) => { __try_ret_16 = __hr; }
-                                    Err(__hp) => { __try_pend_17 = Some(__hp); }
+                                match __h_res_20 {
+                                    Ok(__hr) => { __try_ret_18 = __hr; }
+                                    Err(__hp) => { __try_pend_19 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_17 = Some(__payload);
+                                __try_pend_19 = Some(__payload);
                             }
                         } else {
-                            __try_pend_17 = Some(__payload);
+                            __try_pend_19 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_17 {
+                if let Some(__p) = __try_pend_19 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_16 {
+                if let Some(__v) = __try_ret_18 {
                     return;
                 }
             }
@@ -6995,8 +6995,8 @@ impl SlowCallbackRaceTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let (mut _args, mut kwargs) = { let __seq = &({ let __v = &(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         __xlate_assert_in(__XlatePyVal::Str(("view").to_string()), __xlate_py_from_json(&(kwargs)), self.__base.long_message, None);
-        for __row_19 in { let __v = &(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            let (args, kwargs) = (__row_19.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_19.get(1).cloned().unwrap_or(serde_json::Value::Null));
+        for __row_21 in { let __v = &(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            let (args, kwargs) = (__row_21.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_21.get(1).cloned().unwrap_or(serde_json::Value::Null));
             __xlate_assert_not_in(__XlatePyVal::Str(("内部エラー").to_string()), __xlate_py_binop("+", __xlate_py_builtin("str", vec![__xlate_py_from_json(&(args))]), __xlate_py_builtin("str", vec![__xlate_py_from_json(&(kwargs))])), self.__base.long_message, None);
         }
     }
@@ -7063,7 +7063,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_background_record_eventually_writes()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_background_record_eventually_writes()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7101,7 +7101,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_background_record_swallows_store_errors()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_background_record_swallows_store_errors()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7181,7 +7181,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exp_ranking_defers_before_loading()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exp_ranking_defers_before_loading()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7219,7 +7219,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exp_status_defers_before_loading()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exp_status_defers_before_loading()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7261,7 +7261,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_show_lottery_defers_before_settling()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_show_lottery_defers_before_settling()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7307,7 +7307,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_interaction_responded_is_never_shown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_interaction_responded_is_never_shown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7349,7 +7349,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_error_is_shown_via_followup_when_done()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_error_is_shown_via_followup_when_done()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7391,7 +7391,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_error_is_shown_via_response_when_not_done()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_error_is_shown_via_response_when_not_done()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7475,7 +7475,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_interaction_responded_is_never_shown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_interaction_responded_is_never_shown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7513,7 +7513,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_error_still_notifies()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_error_still_notifies()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7555,7 +7555,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_slow_exp_ranking_beats_recovery_without_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_slow_exp_ranking_beats_recovery_without_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

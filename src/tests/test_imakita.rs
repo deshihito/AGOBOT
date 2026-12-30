@@ -1287,7 +1287,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4852,13 +4852,13 @@ impl ImakitaSummaryTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "completion" => __xlate_catch(|| { self.completion(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_trigger_summarizes_recent_non_bot_chat_in_chronological_order" => __xlate_catch_future(async { (self.test_trigger_summarizes_recent_non_bot_chat_in_chronological_order()).await; }).await,
-                        "test_api_error_details_are_not_sent_to_the_channel" => __xlate_catch_future(async { (self.test_api_error_details_are_not_sent_to_the_channel()).await; }).await,
-                        "test_groq_404_and_429_use_generic_user_message" => __xlate_catch_future(async { (self.test_groq_404_and_429_use_generic_user_message()).await; }).await,
-                        "test_messages_without_trigger_are_ignored" => __xlate_catch_future(async { (self.test_messages_without_trigger_are_ignored()).await; }).await,
-                        "test_missing_api_key_uses_generic_message" => __xlate_catch_future(async { (self.test_missing_api_key_uses_generic_message()).await; }).await,
-                        "test_english_server_does_not_run_japanese_summary" => __xlate_catch_future(async { (self.test_english_server_does_not_run_japanese_summary()).await; }).await,
-                        "test_bot_fixer_blocked_guild_does_not_summarize" => __xlate_catch_future(async { (self.test_bot_fixer_blocked_guild_does_not_summarize()).await; }).await,
+                        "test_trigger_summarizes_recent_non_bot_chat_in_chronological_order" => __xlate_ut_catch_future(async { (self.test_trigger_summarizes_recent_non_bot_chat_in_chronological_order()).await; }).await,
+                        "test_api_error_details_are_not_sent_to_the_channel" => __xlate_ut_catch_future(async { (self.test_api_error_details_are_not_sent_to_the_channel()).await; }).await,
+                        "test_groq_404_and_429_use_generic_user_message" => __xlate_ut_catch_future(async { (self.test_groq_404_and_429_use_generic_user_message()).await; }).await,
+                        "test_messages_without_trigger_are_ignored" => __xlate_ut_catch_future(async { (self.test_messages_without_trigger_are_ignored()).await; }).await,
+                        "test_missing_api_key_uses_generic_message" => __xlate_ut_catch_future(async { (self.test_missing_api_key_uses_generic_message()).await; }).await,
+                        "test_english_server_does_not_run_japanese_summary" => __xlate_ut_catch_future(async { (self.test_english_server_does_not_run_japanese_summary()).await; }).await,
+                        "test_bot_fixer_blocked_guild_does_not_summarize" => __xlate_ut_catch_future(async { (self.test_bot_fixer_blocked_guild_does_not_summarize()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4895,23 +4895,23 @@ impl ImakitaSummaryTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut prompt = match kwargs {};
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_not_in(__XlatePyVal::Str(("今北産業").to_string()), match prompt {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("bot output").to_string()), match prompt {}, self.__base.long_message, None);
         (trigger.reply).assert_awaited_once();
         __xlate_assert_in(__XlatePyVal::Str(("・話題は最初").to_string()), __xlate_py_subscript(((((trigger.reply).await_args()).args_pyval())).clone(), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_api_error_details_are_not_sent_to_the_channel(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話".to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
-        let __never_2 = self.make_client({ None }, RuntimeError("HTTP 429 rate limit details"));
-        let mut client = match __never_2 {};
+        let __never_1 = self.make_client({ None }, RuntimeError("HTTP 429 rate limit details"));
+        let mut client = match __never_1 {};
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         __xlate_log_capture_begin(Some("cogs.imakita".to_string()), 40i64);
-        let __ut_res_3 = __xlate_catch_future(async {
+        let __ut_res_2 = __xlate_ut_catch_future(async {
             (cog.on_message(trigger)).await;
         }).await;
-        let __ut_records_4 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_3, __ut_records_4, "cogs.imakita".to_string(), 40i64, false, self.__base.long_message);
+        let __ut_records_3 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_2, __ut_records_3, "cogs.imakita".to_string(), 40i64, false, self.__base.long_message);
         (trigger.reply).assert_awaited_once_with(vec![__XlatePyVal::Str((FAILURE_MESSAGE).to_string())], vec![("mention_author".to_string(), __XlatePyVal::Bool((false)))]);
         __xlate_assert_not_in(__XlatePyVal::Str(("429").to_string()), __xlate_py_subscript(((((trigger.reply).await_args()).args_pyval())).clone(), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
@@ -4923,9 +4923,9 @@ impl ImakitaSummaryTest {
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
         let mut message = FakeMessage::new(5, "普通のメッセージ".to_string(), "user".to_string(), false);
         message.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
-        let __never_6 = self.make_client(Some(self.completion("unused".to_string())), ());
-        let mut client = match __never_6 {};
-        let mut create = match __never_6 {};
+        let __never_5 = self.make_client(Some(self.completion("unused".to_string())), ());
+        let mut client = match __never_5 {};
+        let mut create = match __never_5 {};
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         (cog.on_message(message)).await;
         match create {};
@@ -4943,9 +4943,9 @@ impl ImakitaSummaryTest {
         let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, ("recent English chat").to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]);
-        let __never_7 = self.make_client(Some(self.completion(("should not be used").to_string())), ());
-        let mut client = match __never_7 {};
-        let mut create = match __never_7 {};
+        let __never_6 = self.make_client(Some(self.completion(("should not be used").to_string())), ());
+        let mut client = match __never_6 {};
+        let mut create = match __never_6 {};
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_imakita.py:125:8)
         match create {};
@@ -4955,9 +4955,9 @@ impl ImakitaSummaryTest {
         let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話".to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]);
-        let __never_8 = self.make_client(Some(self.completion("要約".to_string())), ());
-        let mut client = match __never_8 {};
-        let mut create = match __never_8 {};
+        let __never_7 = self.make_client(Some(self.completion("要約".to_string())), ());
+        let mut client = match __never_7 {};
+        let mut create = match __never_7 {};
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_imakita.py:138:8)
         guard.assert_awaited_once();
@@ -4995,7 +4995,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_api_error_details_are_not_sent_to_the_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_api_error_details_are_not_sent_to_the_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5033,7 +5033,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_fixer_blocked_guild_does_not_summarize()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_fixer_blocked_guild_does_not_summarize()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5071,7 +5071,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_english_server_does_not_run_japanese_summary()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_english_server_does_not_run_japanese_summary()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5109,7 +5109,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_groq_404_and_429_use_generic_user_message()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_groq_404_and_429_use_generic_user_message()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5147,7 +5147,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_messages_without_trigger_are_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_messages_without_trigger_are_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5185,7 +5185,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_missing_api_key_uses_generic_message()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_missing_api_key_uses_generic_message()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5223,7 +5223,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_trigger_summarizes_recent_non_bot_chat_in_chronological_order()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_trigger_summarizes_recent_non_bot_chat_in_chronological_order()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

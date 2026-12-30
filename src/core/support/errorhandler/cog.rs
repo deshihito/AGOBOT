@@ -2247,16 +2247,16 @@ pub fn _cog_overrides(cog: (), name: String) -> bool {
     if { let _ = (cog); true } {
         return false;
     }
-    let mut method = getattr(r#type(cog), name, ());
-    ({ let _ = (method); false } && method != getattr(commands.Cog, name, ()))
+    let mut method = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    (match method {} && match method {})
 }
 
 pub fn prefix_has_local_handler(ctx: __XlateContext) -> bool {
-    let mut command = getattr(ctx, "command", ());
-    if ({ let _ = (command); false } && todo!("UNIMPLEMENTED: method `has_error_handler` has no rule")) {
+    let mut command = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    if (match command {} && match command {}) {
         return true;
     }
-    _cog_overrides(getattr(ctx, "cog", ()), "cog_command_error".to_string())
+    _cog_overrides(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), "cog_command_error".to_string())
 }
 
 // UNIMPLEMENTED: function `app_has_local_handler` has unannotated parameter(s): interaction (core/support/errorhandler/cog.py:150:0)
@@ -2272,10 +2272,10 @@ impl ErrorHandler {
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
-        let mut tree = getattr(bot, "tree", ());
-        __this._previous_tree_error = if { let _ = (tree); false } { { let _ = &tree; () } } else { () };
-        if { let _ = (tree); false } {
-            tree.on_error = __this.on_app_command_error;
+        let mut tree = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        __this._previous_tree_error = if match tree {} { todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") } else { () };
+        if match tree {} {
+            let _ = match tree {};
         }
         __this
     }
@@ -2283,21 +2283,21 @@ impl ErrorHandler {
     pub fn get_qualified_name(&self) -> String { "ErrorHandler".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn cog_unload(&self) {
-        let mut tree = getattr(self.bot, "tree", ());
-        if ({ let _ = (tree); false } && { let _ = (self._previous_tree_error); false }) {
-            tree.on_error = self._previous_tree_error;
+        let mut tree = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if (match tree {} && { let _ = (self._previous_tree_error); false }) {
+            let _ = match tree {};
         }
     }
     pub async fn on_command_error(&self, ctx: __XlateContext, error: CommandError) {
         if prefix_has_local_handler(ctx) {
             return;
         }
-        let mut usage = prefix_usage({ let _ = (getattr(ctx, "command", ())); None }, { let __v = (getattr(ctx, "clean_prefix", ())).clone(); if { let _ = (__v); false } { __v } else { "!" } }.to_string());
+        let mut usage = prefix_usage(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "!" } }.to_string());
         let (mut message, mut unexpected) = classify(error, usage);
         if unexpected {
             let mut error_id = new_error_id();
-            let mut original = getattr(error, "original", error);
-            __data_logger().error("[%s] コマンド %s でエラー（ユーザー %s）", error_id, { let _ = &getattr(ctx, "command", ()); "?" }, { let _ = &getattr(ctx, "author", ()); "?" });
+            let mut original = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            __data_logger().error("[%s] コマンド %s でエラー（ユーザー %s）", error_id, { let _ = &todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"); "?" }, { let _ = &todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"); "?" });
             message = Some(unexpected_message(error_id));
         }
         if message.is_none() {

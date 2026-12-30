@@ -3180,7 +3180,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
             continue;
         }
         let mut name = format!("{}: {}", __str_of(&label), (counts).get(key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone());
-        if getattr(channel, "name", ()) == name {
+        if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
             continue;
         }
         if (!(force) && now - renames.get(channel_id, 0.0) < MIN_RENAME_INTERVAL_SECONDS) {

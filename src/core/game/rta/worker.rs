@@ -600,7 +600,7 @@ pub struct WorkerMixin {
 impl WorkerMixin {
     pub fn __xlate_placeholder() -> Self { Self {  } }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=RECONCILE_SECONDS)` is unsupported by default (core/game/rta/worker.py:29:4)
-    pub async fn reminder_worker(&self) {
+    pub async fn reminder_worker(&mut self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

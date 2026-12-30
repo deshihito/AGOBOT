@@ -3499,7 +3499,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7131,16 +7131,16 @@ impl AutoReactTest {
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
                         "test_parse_emojis" => __xlate_catch(|| { self.test_parse_emojis(); }),
-                        "test_message_gets_each_reaction" => __xlate_catch_future(async { (self.test_message_gets_each_reaction()).await; }).await,
-                        "test_bot_message_is_ignored" => __xlate_catch_future(async { (self.test_bot_message_is_ignored()).await; }).await,
-                        "test_other_channel_and_disabled_are_ignored" => __xlate_catch_future(async { (self.test_other_channel_and_disabled_are_ignored()).await; }).await,
-                        "test_failure_is_logged_not_raised" => __xlate_catch_future(async { (self.test_failure_is_logged_not_raised()).await; }).await,
-                        "test_same_message_is_only_processed_once" => __xlate_catch_future(async { (self.test_same_message_is_only_processed_once()).await; }).await,
-                        "test_missing_permissions_skip_reactions" => __xlate_catch_future(async { (self.test_missing_permissions_skip_reactions()).await; }).await,
-                        "test_modal_saves_emojis" => __xlate_catch_future(async { (self.test_modal_saves_emojis()).await; }).await,
-                        "test_settings_view_controls" => __xlate_catch_future(async { (self.test_settings_view_controls()).await; }).await,
-                        "test_pending_task_cap_and_shutdown" => __xlate_catch_future(async { (self.test_pending_task_cap_and_shutdown()).await; }).await,
-                        "test_cog_unload_cancels_reaction_tasks" => __xlate_catch_future(async { (self.test_cog_unload_cancels_reaction_tasks()).await; }).await,
+                        "test_message_gets_each_reaction" => __xlate_ut_catch_future(async { (self.test_message_gets_each_reaction()).await; }).await,
+                        "test_bot_message_is_ignored" => __xlate_ut_catch_future(async { (self.test_bot_message_is_ignored()).await; }).await,
+                        "test_other_channel_and_disabled_are_ignored" => __xlate_ut_catch_future(async { (self.test_other_channel_and_disabled_are_ignored()).await; }).await,
+                        "test_failure_is_logged_not_raised" => __xlate_ut_catch_future(async { (self.test_failure_is_logged_not_raised()).await; }).await,
+                        "test_same_message_is_only_processed_once" => __xlate_ut_catch_future(async { (self.test_same_message_is_only_processed_once()).await; }).await,
+                        "test_missing_permissions_skip_reactions" => __xlate_ut_catch_future(async { (self.test_missing_permissions_skip_reactions()).await; }).await,
+                        "test_modal_saves_emojis" => __xlate_ut_catch_future(async { (self.test_modal_saves_emojis()).await; }).await,
+                        "test_settings_view_controls" => __xlate_ut_catch_future(async { (self.test_settings_view_controls()).await; }).await,
+                        "test_pending_task_cap_and_shutdown" => __xlate_ut_catch_future(async { (self.test_pending_task_cap_and_shutdown()).await; }).await,
+                        "test_cog_unload_cancels_reaction_tasks" => __xlate_ut_catch_future(async { (self.test_cog_unload_cancels_reaction_tasks()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7205,7 +7205,7 @@ impl AutoReactTest {
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 500);
         { let __mock = (message.add_reaction).clone(); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); }
         __xlate_log_capture_begin(Some("core.support.server_assist.features.autoreact".to_string()), 40i64);
-        let __ut_res_7 = __xlate_catch_future(async {
+        let __ut_res_7 = __xlate_ut_catch_future(async {
             (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
             (crate::core::support::server_assist::features::autoreact::drain()).await;
         }).await;
@@ -7248,7 +7248,7 @@ impl AutoReactTest {
         let mut labels = view.children.into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| item.label).collect::<std::collections::HashSet<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut emoji_button = view.children.into_iter().filter(|item| getattr(item, "label", ()) == "リアクションを設定").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut emoji_button = view.children.into_iter().filter(|item| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(FakeUser::new(1, false))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (emoji_button.callback(interaction)).await;
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
@@ -7268,7 +7268,7 @@ impl AutoReactTest {
         __xlate_assert_eq(__XlatePyVal::Int((((first.add_reaction).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (second.add_reaction).assert_not_awaited();
         (crate::core::support::server_assist::features::autoreact::shutdown({ let _ = (()); &serde_json::Value::Null })).await;
-        { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
+        __xlate_assert_false(__XlatePyVal::Set((crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()).iter().map(|__pyv_10| __xlate_py_from_json((__pyv_10))).collect()), self.__base.long_message, None);
     }
     pub async fn test_cog_unload_cancels_reaction_tasks(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
@@ -7278,11 +7278,11 @@ impl AutoReactTest {
         message.add_reaction = __XlateMock::new("AsyncMock");
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
-        { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if __v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set() is not true".to_string(), None); } };
+        __xlate_assert_true(__XlatePyVal::Set((crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()).iter().map(|__pyv_12| __xlate_py_from_json((__pyv_12))).collect()), self.__base.long_message, None);
         let mut cog = ServerAssistCog(__XlateNamespace::new(vec![]));
         cog.modules = serde_json::Value::Object(vec![(("autoreact").to_string(), serde_json::to_value(&(autoreact)).unwrap())].into_iter().collect());
         (cog.cog_unload()).await;
-        { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
+        __xlate_assert_false(__XlatePyVal::Set((crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect()), self.__base.long_message, None);
     }
 }
 
@@ -7322,7 +7322,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_message_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_message_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7364,7 +7364,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cog_unload_cancels_reaction_tasks()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cog_unload_cancels_reaction_tasks()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7448,7 +7448,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_failure_is_logged_not_raised()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_failure_is_logged_not_raised()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7532,7 +7532,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_gets_each_reaction()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_gets_each_reaction()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7574,7 +7574,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_missing_permissions_skip_reactions()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_missing_permissions_skip_reactions()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7616,7 +7616,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_modal_saves_emojis()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_modal_saves_emojis()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7658,7 +7658,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_channel_and_disabled_are_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_channel_and_disabled_are_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7742,7 +7742,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_pending_task_cap_and_shutdown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_pending_task_cap_and_shutdown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7784,7 +7784,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_same_message_is_only_processed_once()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_same_message_is_only_processed_once()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7826,7 +7826,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_settings_view_controls()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_settings_view_controls()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

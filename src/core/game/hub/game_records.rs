@@ -1622,7 +1622,7 @@ impl GameRecordsStore {
         { let __s = &serde_json::to_string(&payload).unwrap(); std::fs::write(&tmp, __s).unwrap(); __s.chars().count() as i64 };
         std::fs::rename(&tmp, &self._path).unwrap();
     }
-    pub fn _maybe_flush(&self) {
+    pub fn _maybe_flush(&mut self) {
         if (self._dirty >= self._flush_every || ((self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval))) {
             {
                 __xlate_install_exc_hook();

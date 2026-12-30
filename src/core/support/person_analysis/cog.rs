@@ -4367,7 +4367,7 @@ impl PersonAnalysisView {
         if (user_obj.is_none() && bot.is_some()) {
             user_obj = todo!("UNIMPLEMENTED: discord transport method .get_user() is unsupported");
         }
-        if (user_obj.is_none() && bot.is_some() && hasattr(bot, "fetch_user")) {
+        if (user_obj.is_none() && bot.is_some() && todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known")) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_14: Option<(String, String)> = None;
@@ -4418,7 +4418,7 @@ impl PersonAnalysisView {
         } else {
             let mut display = crate::core::general::user_names::fallback_name(self.center_id);
         }
-        let mut username = { let __v = (getattr(user_obj, "name", "")).clone(); if !(__v).is_empty() { __v } else { "" } };
+        let mut username = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if !(__v).is_empty() { __v } else { "" } };
         (display, username.to_string())
     }
     pub fn embed(&self) -> __XlateEmbed {

@@ -1297,7 +1297,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4880,8 +4880,8 @@ impl SokuNukeRtaFixTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_disconnected_voice_client_does_not_block_auto_join" => __xlate_catch_future(async { (self.test_disconnected_voice_client_does_not_block_auto_join()).await; }).await,
-                        "test_leaderboard_disables_mentions" => __xlate_catch_future(async { (self.test_leaderboard_disables_mentions()).await; }).await,
+                        "test_disconnected_voice_client_does_not_block_auto_join" => __xlate_ut_catch_future(async { (self.test_disconnected_voice_client_does_not_block_auto_join()).await; }).await,
+                        "test_leaderboard_disables_mentions" => __xlate_ut_catch_future(async { (self.test_leaderboard_disables_mentions()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4957,7 +4957,7 @@ impl RolePanelMentionFixTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_panel_send_disables_role_mentions" => __xlate_catch_future(async { (self.test_panel_send_disables_role_mentions()).await; }).await,
+                        "test_panel_send_disables_role_mentions" => __xlate_ut_catch_future(async { (self.test_panel_send_disables_role_mentions()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }

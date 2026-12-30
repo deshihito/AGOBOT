@@ -18,7 +18,7 @@ pub fn __data_TRANSIENT_CODES() -> &'static HashSet<String> {
 pub const DEFAULT_DELAYS: (f64, f64, f64) = (0.5, 1.0, 2.0);
 
 pub fn is_transient_error(exc: BaseException) -> bool {
-    __data_TRANSIENT_CODES().contains(&getattr(exc, "code", ()))
+    todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")
 }
 
 // UNIMPLEMENTED: function `run_with_retry` has unannotated parameter(s): operation (core/support/api_retry.py:18:0)

@@ -1310,7 +1310,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4859,11 +4859,11 @@ impl AiInputTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_image_is_encoded_as_data_uri_for_supported_models" => __xlate_catch_future(async { (self.test_image_is_encoded_as_data_uri_for_supported_models()).await; }).await,
-                        "test_image_is_rejected_for_unsupported_models" => __xlate_catch_future(async { (self.test_image_is_rejected_for_unsupported_models()).await; }).await,
-                        "test_text_file_is_included_for_text_models" => __xlate_catch_future(async { (self.test_text_file_is_included_for_text_models()).await; }).await,
-                        "test_docx_text_is_extracted_locally" => __xlate_catch_future(async { (self.test_docx_text_is_extracted_locally()).await; }).await,
-                        "test_unsupported_binary_is_rejected" => __xlate_catch_future(async { (self.test_unsupported_binary_is_rejected()).await; }).await,
+                        "test_image_is_encoded_as_data_uri_for_supported_models" => __xlate_ut_catch_future(async { (self.test_image_is_encoded_as_data_uri_for_supported_models()).await; }).await,
+                        "test_image_is_rejected_for_unsupported_models" => __xlate_ut_catch_future(async { (self.test_image_is_rejected_for_unsupported_models()).await; }).await,
+                        "test_text_file_is_included_for_text_models" => __xlate_ut_catch_future(async { (self.test_text_file_is_included_for_text_models()).await; }).await,
+                        "test_docx_text_is_extracted_locally" => __xlate_ut_catch_future(async { (self.test_docx_text_is_extracted_locally()).await; }).await,
+                        "test_unsupported_binary_is_rejected" => __xlate_ut_catch_future(async { (self.test_unsupported_binary_is_rejected()).await; }).await,
                         "test_image_capability_requires_provider_evidence" => __xlate_catch(|| { self.test_image_capability_requires_provider_evidence(); }),
                         _ => Ok(()),
                     };
@@ -4886,7 +4886,7 @@ impl AiInputTest {
     pub async fn test_image_is_rejected_for_unsupported_models(&mut self) {
         let mut image = FakeAttachment::new(serde_json::to_value(&("picture.png")).unwrap(), serde_json::to_value(&("image/png")).unwrap(), serde_json::to_value(&(vec![112u8, 110u8, 103u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8])).unwrap());
         __xlate_assert_true(__XlatePyVal::Bool((has_image_attachment(vec![serde_json::to_value(&(image)).unwrap()]))), self.__base.long_message, None);
-        let __ut_res_0 = __xlate_catch_future(async {
+        let __ut_res_0 = __xlate_ut_catch_future(async {
             (build_user_content("説明して".to_string(), vec![serde_json::to_value(&(image)).unwrap()], false)).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_0, "AttachmentInputError", "AttachmentInputError", None, self.__base.long_message, None);
@@ -4906,7 +4906,7 @@ impl AiInputTest {
     }
     pub async fn test_unsupported_binary_is_rejected(&mut self) {
         let mut attachment = FakeAttachment::new(serde_json::to_value(&("archive.zip")).unwrap(), serde_json::to_value(&("application/zip")).unwrap(), serde_json::to_value(&(vec![122u8, 105u8, 112u8])).unwrap());
-        let __ut_res_1 = __xlate_catch_future(async {
+        let __ut_res_1 = __xlate_ut_catch_future(async {
             (build_user_content("見て".to_string(), vec![serde_json::to_value(&(attachment)).unwrap()], false)).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_1, "AttachmentInputError", "AttachmentInputError", None, self.__base.long_message, None);
@@ -4947,7 +4947,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_docx_text_is_extracted_locally()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_docx_text_is_extracted_locally()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5023,7 +5023,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_image_is_encoded_as_data_uri_for_supported_models()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_image_is_encoded_as_data_uri_for_supported_models()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5061,7 +5061,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_image_is_rejected_for_unsupported_models()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_image_is_rejected_for_unsupported_models()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5099,7 +5099,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_text_file_is_included_for_text_models()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_text_file_is_included_for_text_models()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5137,7 +5137,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_unsupported_binary_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_unsupported_binary_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

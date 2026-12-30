@@ -2278,6 +2278,7 @@ pub fn shop_embed(snapshot: &Value, image: bool) -> __XlateEmbed {
 
 // UNIMPLEMENTED: class RoleShopManageView: inheritance from discord.ui.View is not supported in v1 (core/general/role_shop/cog.py:307:0)
 
+#[derive(Clone)]
 pub struct RoleShopCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
@@ -2290,13 +2291,13 @@ impl RoleShopCog {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         __this.store = Some(if store.is_some() { store.clone().unwrap() } else { crate::core::general::role_shop::role_shop::RoleShopStore::new((), 20, 60.0) });
-        __this._settings = settings;
+        __this._settings = settings.clone();
         __this
     }
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "RoleShopCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub async fn cog_load(&self) {
+    pub async fn cog_load(&mut self) {
         if !(self.sweep_loop.is_running()) {
             self.sweep_loop.start();
         }
@@ -2308,7 +2309,7 @@ impl RoleShopCog {
         }
         (self.store).as_ref().expect("NoneType has no attribute").flush();
     }
-    pub async fn _startup_sweep(&self) {
+    pub async fn _startup_sweep(&mut self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -2380,7 +2381,7 @@ impl RoleShopCog {
     }
     // UNIMPLEMENTED: function `buy` has unannotated parameter(s): guild, member (core/general/role_shop/cog.py:505:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(minutes=10)` is unsupported by default (core/general/role_shop/cog.py:549:4)
-    pub async fn sweep_loop(&self) {
+    pub async fn sweep_loop(&mut self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<()> = None;

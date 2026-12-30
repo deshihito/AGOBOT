@@ -1952,14 +1952,14 @@ pub async fn save_radio_settings(guild_id: i64, values: HashMap<String, Value>) 
 
 // UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:95:0)
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct RadioState {
     pub guild_id: i64,
     pub station_id: String,
     pub channel_id: Option<i64>,
     pub desired: bool,
     pub backoff: f64,
-    pub restart_task: Option<Task>,
+    pub restart_task: Option<Value>,
 }
 impl std::fmt::Display for RadioState {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1980,7 +1980,7 @@ impl std::fmt::Display for RadioState {
 }
 impl RadioState {
     pub fn __xlate_placeholder() -> Self { Self { guild_id: 0i64, station_id: String::new(), channel_id: None, desired: false, backoff: 0.0f64, restart_task: None } }
-    pub fn new(guild_id: i64, station_id: String, channel_id: Option<i64>, desired: bool, backoff: f64, restart_task: Option<Task>) -> Self {
+    pub fn new(guild_id: i64, station_id: String, channel_id: Option<i64>, desired: bool, backoff: f64, restart_task: Option<Value>) -> Self {
         Self { guild_id, station_id, channel_id, desired, backoff, restart_task }
     }
 }
@@ -2017,9 +2017,12 @@ impl RadioCog {
     pub fn _state(&mut self, guild_id: i64) -> RadioState {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_none() {
-            // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/vc/radio.py:133:12)
+            let __chain_0 = RadioState::new(guild_id, "groovesalad".to_string(), { None }, false, 5.0, { None });
+            let __chain_1 = __chain_0.clone();
+            state = Some(__chain_1);
+            self._states.insert(guild_id, __chain_0);
         }
-        (state).clone().unwrap()
+        state.clone().unwrap()
     }
     pub fn session_has_radio(&self, guild_id: i64) -> bool {
         let mut session = self.manager.get(guild_id);
@@ -2027,7 +2030,7 @@ impl RadioCog {
     }
     // UNIMPLEMENTED: function `start_radio` has unannotated parameter(s): guild, channel, user, text_channel (core/vc/radio.py:143:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
-    pub fn _schedule_restart(&self, guild_id: i64) {
+    pub fn _schedule_restart(&mut self, guild_id: i64) {
         let mut state = self._state(guild_id);
         if (state.restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
             return;
@@ -2035,7 +2038,7 @@ impl RadioCog {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/vc/radio.py:185:8)
         state.restart_task = r#loop.create_task(self._restart_job(guild_id));
     }
-    pub async fn _restart_job(&self, guild_id: i64) {
+    pub async fn _restart_job(&mut self, guild_id: i64) {
         let mut state = self._state(guild_id);
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/vc/radio.py:193:8)
         state.backoff = f64::min(((RESTART_BACKOFF_MAX) as f64), ((state.backoff * 2.0) as f64));
@@ -2043,7 +2046,7 @@ impl RadioCog {
             return;
         }
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        let mut vc = if match guild {} { getattr(match guild {}, "voice_client", ()) } else { () };
+        let mut vc = if match guild {} { todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") } else { () };
         if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || todo!("UNIMPLEMENTED: method `is_connected` has no rule")) {
             return;
         }
@@ -2055,8 +2058,8 @@ impl RadioCog {
     pub async fn stop_radio(&self, guild_id: i64) -> bool {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
-            state.desired = false;
-            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
+            state.as_mut().unwrap().desired = false;
+            if (state.clone().unwrap().restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
                 todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
         }
@@ -2066,20 +2069,20 @@ impl RadioCog {
     }
     pub fn _on_session_cleanup(&self, guild_id: i64, reason: String) {
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        let mut vc = if match guild {} { getattr(match guild {}, "voice_client", ()) } else { () };
+        let mut vc = if match guild {} { todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") } else { () };
         if { let _ = (vc); false } {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_1: Option<()> = None;
-                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_3: Option<()> = None;
+                let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_2 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     remove_audio_source(vc, SOURCE_KEY, (), false);
                     None
                 }));
-                match __try_res_0 {
+                match __try_res_2 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_1 = __r;
+                            __try_ret_3 = __r;
                         } else {
                         }
                     }
@@ -2087,55 +2090,55 @@ impl RadioCog {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().debug(&format!("guild {}: ラジオ音源の除去に失敗しました", guild_id));
                                     None
                                 }));
-                                match __h_res_3 {
-                                    Ok(__hr) => { __try_ret_1 = __hr; }
-                                    Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                match __h_res_5 {
+                                    Ok(__hr) => { __try_ret_3 = __hr; }
+                                    Err(__hp) => { __try_pend_4 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_2 = Some(__payload);
+                                __try_pend_4 = Some(__payload);
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_4 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_2 {
+                if let Some(__p) = __try_pend_4 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_1 {
+                if let Some(__v) = __try_ret_3 {
                     return;
                 }
             }
         }
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
-            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
+            if (state.clone().unwrap().restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
                 todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
             if !(__truthy(&((radio_settings(guild_id)).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone()))) {
-                state.desired = false;
+                state.as_mut().unwrap().desired = false;
             }
         }
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=60)` is unsupported by default (core/vc/radio.py:240:4)
-    pub async fn _supervisor(&self) {
+    pub async fn _supervisor(&mut self) {
         let mut store = get_store();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_7: Option<()> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
                 (store.ensure_loaded()).await;
                 None
             })()).await;
-            match __try_res_4 {
+            match __try_res_6 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_7 = __r;
                     } else {
                     }
                 }
@@ -2143,43 +2146,43 @@ impl RadioCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().exception(&format!("{}", "ラジオの監視に失敗しました（設定の読み込み）"));
                                 return Some(());
                                 None
                             }));
-                            match __h_res_7 {
-                                Ok(__hr) => { __try_ret_5 = __hr; }
-                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                            match __h_res_9 {
+                                Ok(__hr) => { __try_ret_7 = __hr; }
+                                Err(__hp) => { __try_pend_8 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_8 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_8 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_7 {
                 return;
             }
         }
         for (guild_key, raw) in store.all_sections(SECTION.to_string()).as_object().unwrap().iter() {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_9: Option<()> = None;
-                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_11: Option<()> = None;
+                let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_10 = __xlate_catch_future((async || -> Option<()> {
                     (self._supervise_guild(&(serde_json::Value::String((guild_key).to_string())), raw)).await;
                     None
                 })()).await;
-                match __try_res_8 {
+                match __try_res_10 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_9 = __r;
+                            __try_ret_11 = __r;
                         } else {
                         }
                     }
@@ -2187,32 +2190,32 @@ impl RadioCog {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!("guild {}: ラジオの監視に失敗しました", guild_key));
                                     None
                                 }));
-                                match __h_res_11 {
-                                    Ok(__hr) => { __try_ret_9 = __hr; }
-                                    Err(__hp) => { __try_pend_10 = Some(__hp); }
+                                match __h_res_13 {
+                                    Ok(__hr) => { __try_ret_11 = __hr; }
+                                    Err(__hp) => { __try_pend_12 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_12 = Some(__payload);
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_12 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_10 {
+                if let Some(__p) = __try_pend_12 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_9 {
+                if let Some(__v) = __try_ret_11 {
                     return;
                 }
             }
         }
     }
-    pub async fn _supervise_guild(&self, guild_key: &Value, raw: &Value) {
+    pub async fn _supervise_guild(&mut self, guild_key: &Value, raw: &Value) {
         let mut cfg = clean_radio_settings(raw);
         if !((__truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) && __truthy(&((cfg).get("playing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing"))).clone())))) {
             return;
@@ -2220,16 +2223,16 @@ impl RadioCog {
         let mut guild_id: i64 = 0i64;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_13: Option<()> = None;
-            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_15: Option<()> = None;
+            let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 guild_id = __xlate_val_to_i64(guild_key);
                 None
             }));
-            match __try_res_12 {
+            match __try_res_14 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_13 = __r;
+                        __try_ret_15 = __r;
                     } else {
                     }
                 }
@@ -2237,26 +2240,26 @@ impl RadioCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                            let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 return Some(());
                                 None
                             }));
-                            match __h_res_15 {
-                                Ok(__hr) => { __try_ret_13 = __hr; }
-                                Err(__hp) => { __try_pend_14 = Some(__hp); }
+                            match __h_res_17 {
+                                Ok(__hr) => { __try_ret_15 = __hr; }
+                                Err(__hp) => { __try_pend_16 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_16 = Some(__payload);
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_16 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_14 {
+            if let Some(__p) = __try_pend_16 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_13 {
+            if let Some(__v) = __try_ret_15 {
                 return;
             }
         }
@@ -2264,10 +2267,10 @@ impl RadioCog {
         if (match guild {} || __xlate_value_compare("is", &(cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone(), &{ let _ = (()); serde_json::Value::Null })) {
             return;
         }
-        let mut vc = getattr(match guild {}, "voice_client", ());
-        if (self.session_has_radio(guild_id) && { let _ = (vc); false } && todo!("UNIMPLEMENTED: method `is_connected` has no rule")) {
-            if !(has_audio_source(vc, SOURCE_KEY)) {
-                self._play(guild_id, vc, (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone());
+        let mut vc = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if (self.session_has_radio(guild_id) && match vc {} && match vc {}) {
+            if !(has_audio_source(match vc {}, SOURCE_KEY)) {
+                self._play(guild_id, match vc {}, (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone());
             }
             return;
         }
@@ -2277,16 +2280,16 @@ impl RadioCog {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_17: Option<()> = None;
-            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_19: Option<()> = None;
+            let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_18 = __xlate_catch_future((async || -> Option<()> {
                 (self.start_radio(match guild {}, match channel {}, self.bot.user, __str_of(&((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone())), ())).await;
                 None
             })()).await;
-            match __try_res_16 {
+            match __try_res_18 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_17 = __r;
+                        __try_ret_19 = __r;
                     } else {
                     }
                 }
@@ -2294,35 +2297,35 @@ impl RadioCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "VoiceBusy") {
-                            let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().debug(&format!("guild {}: 他の機能が VC 使用中のためラジオ復帰を次周期に回します", guild_id));
                                 None
                             }));
-                            match __h_res_19 {
-                                Ok(__hr) => { __try_ret_17 = __hr; }
-                                Err(__hp) => { __try_pend_18 = Some(__hp); }
+                            match __h_res_21 {
+                                Ok(__hr) => { __try_ret_19 = __hr; }
+                                Err(__hp) => { __try_pend_20 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().exception(&format!("guild {}: ラジオの自動復帰に失敗しました", guild_id));
                                 None
                             }));
-                            match __h_res_20 {
-                                Ok(__hr) => { __try_ret_17 = __hr; }
-                                Err(__hp) => { __try_pend_18 = Some(__hp); }
+                            match __h_res_22 {
+                                Ok(__hr) => { __try_ret_19 = __hr; }
+                                Err(__hp) => { __try_pend_20 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_18 = Some(__payload);
+                            __try_pend_20 = Some(__payload);
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_20 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_18 {
+            if let Some(__p) = __try_pend_20 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_17 {
+            if let Some(__v) = __try_ret_19 {
                 return;
             }
         }
@@ -2336,7 +2339,7 @@ impl RadioCog {
         let mut station = (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone();
         let mut channel = if __truthy(&((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
         let mut embed = __XlateEmbed::new(Some("📻 ラジオ".to_string()), None, None, Some(3520242), None);
-        embed.add_field("状態".to_string(), format!("再生中: **{}**\n局: **{}**（{}）\nチャンネル: {}\n24/7: **{}**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）", if playing { "はい" } else { "いいえ" }, station.name, station.desc, { let __v = (getattr(channel, "mention", ())).clone(); if { let _ = (__v); false } { __v } else { "未設定" } }, if __truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) { "ON" } else { "OFF" }), false);
+        embed.add_field("状態".to_string(), format!("再生中: **{}**\n局: **{}**（{}）\nチャンネル: {}\n24/7: **{}**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）", if playing { "はい" } else { "いいえ" }, station.name, station.desc, { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "未設定" } }, if __truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) { "ON" } else { "OFF" }), false);
         embed.add_field("使い方".to_string(), "1. ボイスチャンネルに入る\n2. 下のメニューで局を選ぶ（選ばなければ現在の局）\n3. 「再生開始」を押す\n24/7 の ON/OFF はサーバー管理権限がある人だけが切り替えられます。".to_string(), false);
         embed.set_footer(Some("流れるのは各局が公式に公開しているストリームの再生だけです（再配信・録音はしません）。".to_string()), None);
         embed

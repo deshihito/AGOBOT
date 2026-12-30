@@ -6,6 +6,18 @@
 //! None を返し、呼び出し側が従来の簡易モデルへフォールバックする
 //! （このモジュールは numpy 以外に依存しない）。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -196,17 +208,17 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const _SPEAKER_KEYS: (&str, &str, &str, &str) = ("studio", "theater", "pa", "small");
 
-pub fn __global__speaker_cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__speaker_cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn load_speakers() {
-    if { let _ = (__global__speaker_cache().lock().unwrap().clone()); false } {
-        { let _ = { let __v = (__global__speaker_cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }; return; }
+pub fn load_speakers() -> Option<Value> {
+    if __global__speaker_cache().lock().unwrap().clone().is_some() {
+        return { let __v = (__global__speaker_cache().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
-    let _ = { let __v = (__global__speaker_cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } };
+    { let __v = (__global__speaker_cache().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } }
 }
 
 pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {

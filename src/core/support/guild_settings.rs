@@ -1381,25 +1381,26 @@ pub const NAMESPACE: &str = "guild_settings";
 
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GuildSettings {
     pub kv: crate::core::support::storage::KVStore,
     pub _data: Value,
     pub _loaded: bool,
     pub _loaded_at: Option<f64>,
-    pub _lock: Option<Lock>,
-    pub _update_locks: HashMap<String, Lock>,
+    pub _lock: Option<Value>,
+    pub _update_locks: Value,
     pub reload_interval: f64,
 }
 impl GuildSettings {
-    pub fn __xlate_placeholder() -> Self { Self { kv: KVStore::__xlate_placeholder(), _data: serde_json::Value::Null, _loaded: false, _loaded_at: None, _lock: None, _update_locks: std::collections::HashMap::new(), reload_interval: 0.0f64 } }
+    pub fn __xlate_placeholder() -> Self { Self { kv: KVStore::__xlate_placeholder(), _data: serde_json::Value::Null, _loaded: false, _loaded_at: None, _lock: None, _update_locks: serde_json::Value::Null, reload_interval: 0.0f64 } }
     pub fn new(kv: Option<KVStore>) -> Self {
-        let mut __this = Self { kv: KVStore::__xlate_placeholder(), _data: serde_json::Value::Null, _loaded: false, _loaded_at: None, _lock: None, _update_locks: std::collections::HashMap::new(), reload_interval: 0.0f64 };
+        let mut __this = Self { kv: KVStore::__xlate_placeholder(), _data: serde_json::Value::Null, _loaded: false, _loaded_at: None, _lock: None, _update_locks: serde_json::Value::Null, reload_interval: 0.0f64 };
         __this.kv = { let __v = (kv).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") } };
         __this._data = ({ let _ = &__this; GuildSettings::_clean(&(__this.kv.load_local())) });
         __this._loaded = false;
         __this._loaded_at = None;
         __this._lock = None;
-        __this._update_locks = HashMap::new();
+        __this._update_locks = serde_json::Value::Object(vec![].into_iter().collect());
         __this.reload_interval = RELOAD_INTERVAL;
         __this
     }
@@ -1417,7 +1418,7 @@ impl GuildSettings {
             return;
         }
         if self._lock.is_none() {
-            self._lock = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
+            self._lock = Some({ let _ = (todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/guild_settings.py:65:8)
     }
@@ -1438,8 +1439,8 @@ impl GuildSettings {
     pub async fn update(&mut self, guild_id: i64, section: String, background: bool, values: HashMap<String, Value>) -> Value {
         (self.ensure_loaded()).await;
         let mut key = format!("{}", guild_id);
-        let mut lock = self._update_locks.get(&key).cloned();
-        if lock.is_none() {
+        let mut lock = (__get(&self._update_locks, &key)).clone();
+        if __xlate_value_compare("is", &lock, &{ let _ = (()); serde_json::Value::Null }) {
             // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/support/guild_settings.py:121:12)
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/guild_settings.py:122:8)

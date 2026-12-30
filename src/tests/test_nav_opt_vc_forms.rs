@@ -2848,7 +2848,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6438,8 +6438,8 @@ impl HistoryExpansionTest {
     }
     pub fn test_voice_panel_with_history(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): VoiceHistorySelect, VoicePanelView (tests/test_nav_opt_vc_forms.py:59:8)
-        let mut specs = vec![(r#type("S", (), serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("VC参加")).unwrap()), (("value").to_string(), serde_json::to_value(&("join")).unwrap())].into_iter().collect())))()];
-        let mut view = VoicePanelView::new((), (), false, (), (), specs);
+        let mut specs = (todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))();
+        let mut view = VoicePanelView::new((), (), false, (), (), match specs {});
         let mut history = view.clone().get_children().iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| ((*c)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((history).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(match &(__xlate_index(&(history), 0 as i64).get_custom_id()) { Some(__pyv_197) => __XlatePyVal::Str((__pyv_197).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("panel:vc:history").to_string()), self.__base.long_message, None);
@@ -6452,8 +6452,8 @@ impl HistoryExpansionTest {
     pub fn test_game_hub_with_history(&mut self) {
         use crate::core::game::hub::cog::GameHubView;
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameHistorySelect (tests/test_nav_opt_vc_forms.py:74:8)
-        let mut specs = vec![(r#type("S", (), serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("ゲーム開始: 人狼")).unwrap()), (("value").to_string(), serde_json::to_value(&("game:jinrou")).unwrap())].into_iter().collect())))()];
-        let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, specs, 0);
+        let mut specs = (todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))();
+        let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, match specs {}, 0);
         let mut history = view.clone().get_children().iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| ((*c)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((history).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

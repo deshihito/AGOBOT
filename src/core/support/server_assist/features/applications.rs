@@ -3095,18 +3095,18 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__review_locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+pub fn __global__review_locks() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
-pub fn __global__dm_locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+pub fn __global__dm_locks() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
-pub fn __global__apply_locks() -> &'static std::sync::Mutex<HashMap<(i64, i64), Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), Lock>>> = std::sync::OnceLock::new();
+pub fn __global__apply_locks() -> &'static std::sync::Mutex<HashMap<(i64, i64), Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
@@ -3118,27 +3118,27 @@ pub fn __global__last_apply() -> &'static std::sync::Mutex<HashMap<(i64, i64), f
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
-    { let mut __g = __global__review_locks().lock().unwrap(); __g.clear() };
-    { let mut __g = __global__dm_locks().lock().unwrap(); __g.clear() };
+    { (__global__review_locks().lock().unwrap().clone()).as_object_mut().unwrap().clear(); };
+    { (__global__dm_locks().lock().unwrap().clone()).as_object_mut().unwrap().clear(); };
     { let mut __g = __global__apply_locks().lock().unwrap(); __g.clear() };
     { let mut __g = __global__last_apply().lock().unwrap(); __g.clear() };
 }
 
-pub fn _review_lock(message_id: i64) -> Lock {
-    { let __ga0 = format!("{}", message_id); let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"); let mut __g = __global__review_locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() }
+pub fn _review_lock(message_id: i64) -> Value {
+    (__global__review_locks().lock().unwrap().clone()).as_object_mut().unwrap().entry(format!("{}", message_id)).or_insert({ let _ = (todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null }).clone()
 }
 
-pub fn _dm_lock(message_id: i64) -> Lock {
-    { let __ga0 = format!("{}", message_id); let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"); let mut __g = __global__dm_locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() }
+pub fn _dm_lock(message_id: i64) -> Value {
+    (__global__dm_locks().lock().unwrap().clone()).as_object_mut().unwrap().entry(format!("{}", message_id)).or_insert({ let _ = (todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null }).clone()
 }
 
-pub fn _apply_lock(guild_id: i64, user_id: i64) -> Lock {
+pub fn _apply_lock(guild_id: i64, user_id: i64) -> Value {
     { let __ga0 = (guild_id, user_id); let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"); let mut __g = __global__apply_locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() }
 }
 
 pub fn _store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__entries().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }

@@ -1517,8 +1517,8 @@ pub fn __data__seen() -> &'static OrderedDict {
     DATA.get_or_init(|| Vec::new())
 }
 
-pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Task>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Task>>> = std::sync::OnceLock::new();
+pub fn __global__tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
@@ -1564,7 +1564,7 @@ pub async fn drain() {
 pub async fn shutdown(cog: &Value) {
     let mut tasks = __global__tasks().lock().unwrap().clone().iter().cloned().collect::<Vec<_>>();
     for task in tasks.iter().cloned() {
-        task.cancel();
+        todo!("UNIMPLEMENTED: method `cancel` has no rule");
     }
     if !(tasks).is_empty() {
         todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
@@ -1640,7 +1640,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                if !(getattr(todo!("UNIMPLEMENTED: method `permissions_for` has no rule"), "create_public_threads", false)) {
+                if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
                     return Some(());
                 }
                 None

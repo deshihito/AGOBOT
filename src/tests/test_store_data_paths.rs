@@ -1720,7 +1720,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5317,10 +5317,12 @@ impl _MigrationBase {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_0 = match patchers {};
+            let mut patcher = match __never_0 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5368,56 +5370,56 @@ impl DataPathsHelperTest {
         __errs
     }
     pub fn test_load_migrated_without_stray_reads_canonical(&mut self) {
-        let __td_0 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_0.name();
+        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_1.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         { let __s = &"{\"x\": 1}"; std::fs::write(&canon, __s).unwrap(); __s.chars().count() as i64 };
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) { Some(__pyv_2) => __xlate_py_from_json((__pyv_2)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_4) => __xlate_py_from_json((__pyv_4)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __td_0.exit();
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __td_1.exit();
     }
     pub fn test_load_migrated_both_missing_returns_none(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
-        { let __v = match &(crate::core::support::data_paths::load_migrated(&(std::path::PathBuf::from(tmp).join("a.json")), &(std::path::PathBuf::from(tmp).join("b.json")), true)) { Some(__pyv_7) => __xlate_py_from_json((__pyv_7)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_5.exit();
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
+        { let __v = match &(crate::core::support::data_paths::load_migrated(&(std::path::PathBuf::from(tmp).join("a.json")), &(std::path::PathBuf::from(tmp).join("b.json")), true)) { Some(__pyv_8) => __xlate_py_from_json((__pyv_8)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_6.exit();
     }
     pub fn test_load_migrated_stray_only_reads_stray(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_9.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         { let __s = &"{\"x\": 2}"; std::fs::write(&stray, __s).unwrap(); __s.chars().count() as i64 };
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((2)) as i128))]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((2)) as i128))]), self.__base.long_message, None);
-        __td_8.exit();
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((2)) as i128))]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_13) => __xlate_py_from_json((__pyv_13)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((2)) as i128))]), self.__base.long_message, None);
+        __td_9.exit();
     }
     pub fn test_load_migrated_both_present_returns_canonical(&mut self) {
-        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_13.name();
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         { let __s = &"{\"x\": 1}"; std::fs::write(&canon, __s).unwrap(); __s.chars().count() as i64 };
         { let __s = &"{\"x\": 2}"; std::fs::write(&stray, __s).unwrap(); __s.chars().count() as i64 };
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_17) => __xlate_py_from_json((__pyv_17)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __td_13.exit();
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __td_14.exit();
     }
     pub fn test_economy_reset_not_rolled_back_by_frozen_stray(&mut self) {
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut canon = std::path::PathBuf::from(tmp).join("economy_pool.json");
         let mut stray = std::path::PathBuf::from(tmp).join("core_data").join("economy_pool.json");
         { let __r = if true { std::fs::create_dir_all(&stray.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&stray.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if false && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
         { let __s = &"{\"pool\": 100000, \"treasury\": 50000}"; std::fs::write(&stray, __s).unwrap(); __s.chars().count() as i64 };
         { let __s = &"{\"pool\": 5000, \"treasury\": 1200}"; std::fs::write(&canon, __s).unwrap(); __s.chars().count() as i64 };
-        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_20) => __xlate_py_from_json((__pyv_20)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("pool").to_string()), __XlatePyVal::Int(((5000)) as i128)), (__XlatePyVal::Str(("treasury").to_string()), __XlatePyVal::Int(((1200)) as i128))]), self.__base.long_message, None);
-        __td_18.exit();
+        __xlate_assert_eq(match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("pool").to_string()), __XlatePyVal::Int(((5000)) as i128)), (__XlatePyVal::Str(("treasury").to_string()), __XlatePyVal::Int(((1200)) as i128))]), self.__base.long_message, None);
+        __td_19.exit();
     }
     pub fn test_load_migrated_warns_once_per_stray(&mut self) {
-        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_21.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         { let __s = &"{\"x\": 1}"; std::fs::write(&canon, __s).unwrap(); __s.chars().count() as i64 };
@@ -5425,46 +5427,46 @@ impl DataPathsHelperTest {
         let mut warned_before = crate::core::support::data_paths::__global__warned_strays().lock().unwrap().clone().iter().cloned().collect::<std::collections::HashSet<_>>();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_23: Option<()> = None;
-            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_24: Option<()> = None;
+            let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 __xlate_log_capture_begin(Some(crate::core::support::data_paths::__data_logger().name.clone()), 30i64);
-                let __ut_res_25 = __xlate_catch(|| {
+                let __ut_res_26 = __xlate_catch(|| {
                     crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                     crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                 });
-                let __ut_records_26 = __xlate_log_capture_end();
-                let logs = __xlate_check_logs(__ut_res_25, __ut_records_26, crate::core::support::data_paths::__data_logger().name.clone(), 30i64, false, self.__base.long_message);
+                let __ut_records_27 = __xlate_log_capture_end();
+                let logs = __xlate_check_logs(__ut_res_26, __ut_records_27, crate::core::support::data_paths::__data_logger().name.clone(), 30i64, false, self.__base.long_message);
                 __xlate_assert_eq(__XlatePyVal::Int(((((logs.records).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
                 __xlate_log_capture_begin(Some(crate::core::support::data_paths::__data_logger().name.clone()), 30i64);
-                let __ut_res_27 = __xlate_catch(|| {
+                let __ut_res_28 = __xlate_catch(|| {
                     crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                 });
-                let __ut_records_28 = __xlate_log_capture_end();
-                let _ = __xlate_check_logs(__ut_res_27, __ut_records_28, crate::core::support::data_paths::__data_logger().name.clone(), 30i64, true, self.__base.long_message);
+                let __ut_records_29 = __xlate_log_capture_end();
+                let _ = __xlate_check_logs(__ut_res_28, __ut_records_29, crate::core::support::data_paths::__data_logger().name.clone(), 30i64, true, self.__base.long_message);
                 None
             }));
-            match __try_res_22 {
+            match __try_res_23 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_23 = __r;
+                        __try_ret_24 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_24 = Some(__payload);
+                    __try_pend_25 = Some(__payload);
                 }
             }
             { let mut __g = crate::core::support::data_paths::__global__warned_strays().lock().unwrap(); __g.clear() };
             crate::core::support::data_paths::__global__warned_strays().lock().unwrap().clone().extend(warned_before.iter().cloned());
-            if let Some(__p) = __try_pend_24 {
+            if let Some(__p) = __try_pend_25 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_23 {
+            if let Some(__v) = __try_ret_24 {
                 return;
             }
         }
-        __td_21.exit();
+        __td_22.exit();
     }
     pub fn test_fill_merge_two_levels(&mut self) {
         let mut canon = serde_json::Value::Object(vec![(("s").to_string(), (serde_json::Value::Object(vec![(("u1").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("u2").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("t").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect());
@@ -5526,11 +5528,11 @@ impl ItemsMigrationTest {
         let mut env_path = std::path::PathBuf::from(self.tmp.name()).join("env").join("items.json");
         self.write(&(env_path), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("999").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(4)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
-        let __patcher_29 = __XlateMockPatcher::for_env(vec![("ITEMS_DATA_PATH".to_string(), env_path.to_string_lossy().into_owned())], false);
-        let _ = __patcher_29.start();
-        let __patchguard_30 = __XlatePatchGuard { patcher: __patcher_29 };
+        let __patcher_30 = __XlateMockPatcher::for_env(vec![("ITEMS_DATA_PATH".to_string(), env_path.to_string_lossy().into_owned())], false);
+        let _ = __patcher_30.start();
+        let __patchguard_31 = __XlatePatchGuard { patcher: __patcher_30 };
         let mut store = crate::core::general::items::items::ItemStore::new((), { None }, 20, 60.0);
-        drop(__patchguard_30);
+        drop(__patchguard_31);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("999".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("111".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
@@ -5540,10 +5542,12 @@ impl ItemsMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_32 = match patchers {};
+            let mut patcher = match __never_32 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5600,10 +5604,12 @@ impl MarketMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_33 = match patchers {};
+            let mut patcher = match __never_33 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5665,10 +5671,12 @@ impl EconomyPoolMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_34 = match patchers {};
+            let mut patcher = match __never_34 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5715,8 +5723,8 @@ impl GamblingMigrationTest {
         self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("slot")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(5)).unwrap()), (("total").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("duels").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         self.write(&(self.canon), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("slot")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(3)).unwrap()), (("total").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("duels").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new((), { None }, 20, 60.0);
-        { let __v = match &(store.session("222".to_string())) { Some(__pyv_32) => __xlate_py_from_json((__pyv_32)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        { let __v = match &(store.session("111".to_string())) { Some(__pyv_34) => __xlate_py_from_json((__pyv_34)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.session("222".to_string())) { Some(__pyv_36) => __xlate_py_from_json((__pyv_36)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(store.session("111".to_string())) { Some(__pyv_38) => __xlate_py_from_json((__pyv_38)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
@@ -5724,10 +5732,12 @@ impl GamblingMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_39 = match patchers {};
+            let mut patcher = match __never_39 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5783,10 +5793,12 @@ impl EloMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_40 = match patchers {};
+            let mut patcher = match __never_40 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5843,10 +5855,12 @@ impl GameRecordsMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_41 = match patchers {};
+            let mut patcher = match __never_41 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5903,10 +5917,12 @@ impl GameRestoreMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_42 = match patchers {};
+            let mut patcher = match __never_42 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -5960,7 +5976,7 @@ impl LotteryMigrationTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("round").to_string())), __XlatePyVal::Str(("id").to_string())), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("round").to_string())), __XlatePyVal::Str(("pool").to_string())), __XlatePyVal::Int(((999)) as i128), self.__base.long_message, None);
         let mut history = (store._state).get("history").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "history"))).clone();
-        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &(history); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|h| (h).get("round_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "round_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_36| __xlate_py_from_json((__pyv_36))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &(history); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|h| (h).get("round_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "round_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_44| __xlate_py_from_json((__pyv_44))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(history)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("pool").to_string())), __XlatePyVal::Int(((70)) as i128), self.__base.long_message, None);
     }
     pub fn test_stray_only_is_loaded(&mut self) {
@@ -5975,10 +5991,12 @@ impl LotteryMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_45 = match patchers {};
+            let mut patcher = match __never_45 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -6034,10 +6052,12 @@ impl MiningMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_46 = match patchers {};
+            let mut patcher = match __never_46 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -6094,10 +6114,12 @@ impl PrisonMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_47 = match patchers {};
+            let mut patcher = match __never_47 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -6166,10 +6188,12 @@ impl UsageStatsMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_48 = match patchers {};
+            let mut patcher = match __never_48 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -6226,10 +6250,12 @@ impl VoiceRestoreMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_49 = match patchers {};
+            let mut patcher = match __never_49 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -6279,10 +6305,12 @@ impl ZetaMigrationTest {
         let mut root = std::path::PathBuf::from(self.tmp.name());
         self.canon = root.join("data").join("zetamodoki_custom.json");
         self.stray = root.join("stray").join("zetamodoki_custom.json");
-        let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers.iter().cloned() {
-            (patcher).start();
-            { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        let mut patchers = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        {
+            let __never_50 = match patchers {};
+            let mut patcher = match __never_50 {};
+            match patcher {};
+            todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
@@ -6296,13 +6324,13 @@ impl ZetaMigrationTest {
         self.write(&((self.stray).clone()), &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string()) }]))).unwrap())].into_iter().collect())));
         self.write(&((self.canon).clone()), &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("bbb".to_string(), "Canon".to_string()) }]))).unwrap()), (("222").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("ccc".to_string(), "Canon2".to_string()) }]))).unwrap())].into_iter().collect())));
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(&(self.canon));
-        __xlate_assert_eq(__XlatePyVal::List((store.list(111).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("bbb").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((store.list(222).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_40| __xlate_py_from_json((__pyv_40))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("ccc").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((store.list(111).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_52| __xlate_py_from_json((__pyv_52))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("bbb").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((store.list(222).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_54| __xlate_py_from_json((__pyv_54))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("ccc").to_string())]), self.__base.long_message, None);
     }
     pub fn test_stray_only_is_loaded(&mut self) {
         self.write(&((self.stray).clone()), &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string()) }]))).unwrap())].into_iter().collect())));
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(&(self.canon));
-        __xlate_assert_eq(__XlatePyVal::List((store.list(111).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("aaa").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((store.list(111).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_56| __xlate_py_from_json((__pyv_56))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("aaa").to_string())]), self.__base.long_message, None);
     }
 }
 

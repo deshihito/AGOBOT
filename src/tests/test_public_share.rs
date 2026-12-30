@@ -2915,7 +2915,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6446,9 +6446,9 @@ impl PublicShareViewTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_only_owner_can_operate" => __xlate_catch_future(async { (self.test_only_owner_can_operate()).await; }).await,
-                        "test_share_posts_embed_to_channel_and_acks_ephemerally" => __xlate_catch_future(async { (self.test_share_posts_embed_to_channel_and_acks_ephemerally()).await; }).await,
-                        "test_share_supports_callable_factory" => __xlate_catch_future(async { (self.test_share_supports_callable_factory()).await; }).await,
+                        "test_only_owner_can_operate" => __xlate_ut_catch_future(async { (self.test_only_owner_can_operate()).await; }).await,
+                        "test_share_posts_embed_to_channel_and_acks_ephemerally" => __xlate_ut_catch_future(async { (self.test_share_posts_embed_to_channel_and_acks_ephemerally()).await; }).await,
+                        "test_share_supports_callable_factory" => __xlate_ut_catch_future(async { (self.test_share_supports_callable_factory()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6517,7 +6517,7 @@ impl RatingShareWiringTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_rating_response_is_public_with_share_view" => __xlate_catch_future(async { (self.test_rating_response_is_public_with_share_view()).await; }).await,
+                        "test_rating_response_is_public_with_share_view" => __xlate_ut_catch_future(async { (self.test_rating_response_is_public_with_share_view()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6538,7 +6538,7 @@ impl RatingShareWiringTest {
         let (mut interaction, mut sent, mut _channel_sent) = fake_interaction(456, true);
         // UNIMPLEMENTED: function `followup_send` has unannotated parameter(s): content (tests/test_public_share.py:79:8)
         interaction.get_attr("followup").send = serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap();
-        let mut button = view.children.into_iter().filter(|item| getattr(item, "custom_id", ()) == "panel:game:rating").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut button = view.children.into_iter().filter(|item| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (button.callback(interaction)).await;
         __xlate_assert_ne(__xlate_py_method(__xlate_py_from_json(&(sent)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), __XlatePyVal::Bool((true)), self.__base.long_message, None);
         __xlate_assert_is_instance(__xlate_py_method(__xlate_py_from_json(&(sent)), "get", vec![__XlatePyVal::Str(("view").to_string())]), &["PublicShareView"], false, self.__base.long_message, None);
@@ -6582,8 +6582,8 @@ impl ExpStatusShareTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_view" => __xlate_catch(|| { self.make_view(); }),
-                        "test_interaction_check_restricts_to_author" => __xlate_catch_future(async { (self.test_interaction_check_restricts_to_author()).await; }).await,
-                        "test_share_button_posts_status_embed_publicly" => __xlate_catch_future(async { (self.test_share_button_posts_status_embed_publicly()).await; }).await,
+                        "test_interaction_check_restricts_to_author" => __xlate_ut_catch_future(async { (self.test_interaction_check_restricts_to_author()).await; }).await,
+                        "test_share_button_posts_status_embed_publicly" => __xlate_ut_catch_future(async { (self.test_share_button_posts_status_embed_publicly()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6650,7 +6650,7 @@ impl PublicRankingRefreshTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_any_user_can_refresh_public_exp_ranking" => __xlate_catch_future(async { (self.test_any_user_can_refresh_public_exp_ranking()).await; }).await,
+                        "test_any_user_can_refresh_public_exp_ranking" => __xlate_ut_catch_future(async { (self.test_any_user_can_refresh_public_exp_ranking()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6703,7 +6703,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_interaction_check_restricts_to_author()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_interaction_check_restricts_to_author()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6741,7 +6741,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_share_button_posts_status_embed_publicly()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_share_button_posts_status_embed_publicly()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6783,7 +6783,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_any_user_can_refresh_public_exp_ranking()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_any_user_can_refresh_public_exp_ranking()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6825,7 +6825,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_only_owner_can_operate()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_only_owner_can_operate()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6863,7 +6863,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_share_posts_embed_to_channel_and_acks_ephemerally()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_share_posts_embed_to_channel_and_acks_ephemerally()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6901,7 +6901,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_share_supports_callable_factory()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_share_supports_callable_factory()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6943,7 +6943,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_rating_response_is_public_with_share_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_rating_response_is_public_with_share_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

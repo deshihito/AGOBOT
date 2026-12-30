@@ -1680,7 +1680,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3130,8 +3130,8 @@ impl MusicActivityApiTest {
         let mut data = match response {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_not_in(__XlatePyVal::Str(("stream_url").to_string()), match data {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("headers").to_string()), match data {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_unsigned_or_wrong_path_requests_are_rejected(&mut self) {
@@ -3176,30 +3176,30 @@ pub fn main() {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<()> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut keep_alive = importlib.import_module("keep_alive");
                 None
             }));
-            match __try_res_1 {
+            match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_2 = __r;
+                        __try_ret_1 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_3 = Some(__payload);
+                    __try_pend_2 = Some(__payload);
                 }
             }
             if _previous_coder_service.is_none() {
                 sys.modules.pop("core.general.ai.coder_service", ());
             }
-            if let Some(__p) = __try_pend_3 {
+            if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_2 {
+            if let Some(__v) = __try_ret_1 {
                 return;
             }
         }

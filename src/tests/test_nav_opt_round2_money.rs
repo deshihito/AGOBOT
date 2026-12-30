@@ -1217,7 +1217,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -2609,7 +2609,7 @@ impl MoneyPanelCleanupTest {
         // import discord (subset mapped)
         discord.ui.View.__init__(view);
         view.refresh();
-        view.children.into_iter().map(|child| getattr(child, "label", ())).collect::<Vec<_>>()
+        view.children.into_iter().map(|child| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).collect::<Vec<_>>()
     }
     pub fn test_no_refresh_only_button(&mut self) {
         for category in { let __t = (("home".to_string(), "market".to_string(), "items".to_string(), "craft".to_string(), "play".to_string(), "more".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() } {

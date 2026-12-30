@@ -2982,7 +2982,7 @@ impl AssistChannelSelect {
             let mut current = (__get(&parent.get("settings").cloned().unwrap_or(serde_json::Value::Null), &field)).clone();
             kwargs["min_values"] = serde_json::to_value(&(0)).unwrap();
             kwargs["max_values"] = serde_json::to_value(&(1)).unwrap();
-            kwargs["default_values"] = serde_json::to_value(&(if __xlate_value_compare("is-not", &current, &{ let _ = (()); serde_json::Value::Null }) { vec![todo!("UNIMPLEMENTED: discord.ui.SelectDefaultValue keyword 'id' type is not provable")] } else { vec![] })).unwrap();
+            kwargs["default_values"] = serde_json::to_value(&(if __xlate_value_compare("is-not", &current, &{ let _ = (()); serde_json::Value::Null }) { todo!("UNIMPLEMENTED: discord.ui.SelectDefaultValue keyword 'id' type is not provable") } else { vec![] })).unwrap();
         }
         __this.__base = todo!("UNIMPLEMENTED: discord.ui.ChannelSelect got an unexpected keyword argument '**'");
         __this

@@ -3489,7 +3489,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7110,14 +7110,14 @@ impl LevelingRewardsTest {
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
                         "test_reward_parser" => __xlate_catch(|| { self.test_reward_parser(); }),
-                        "test_disabled_does_nothing" => __xlate_catch_future(async { (self.test_disabled_does_nothing()).await; }).await,
-                        "test_level_up_grants_highest_reward" => __xlate_catch_future(async { (self.test_level_up_grants_highest_reward()).await; }).await,
-                        "test_already_has_reward_role" => __xlate_catch_future(async { (self.test_already_has_reward_role()).await; }).await,
-                        "test_reward_above_bot_role_is_skipped" => __xlate_catch_future(async { (self.test_reward_above_bot_role_is_skipped()).await; }).await,
-                        "test_same_level_does_nothing" => __xlate_catch_future(async { (self.test_same_level_does_nothing()).await; }).await,
+                        "test_disabled_does_nothing" => __xlate_ut_catch_future(async { (self.test_disabled_does_nothing()).await; }).await,
+                        "test_level_up_grants_highest_reward" => __xlate_ut_catch_future(async { (self.test_level_up_grants_highest_reward()).await; }).await,
+                        "test_already_has_reward_role" => __xlate_ut_catch_future(async { (self.test_already_has_reward_role()).await; }).await,
+                        "test_reward_above_bot_role_is_skipped" => __xlate_ut_catch_future(async { (self.test_reward_above_bot_role_is_skipped()).await; }).await,
+                        "test_same_level_does_nothing" => __xlate_ut_catch_future(async { (self.test_same_level_does_nothing()).await; }).await,
                         "test_settings_view_controls" => __xlate_catch(|| { self.test_settings_view_controls(); }),
-                        "test_toggle_rejects_missing_manage_roles" => __xlate_catch_future(async { (self.test_toggle_rejects_missing_manage_roles()).await; }).await,
-                        "test_toggle_rejects_role_above_actor" => __xlate_catch_future(async { (self.test_toggle_rejects_role_above_actor()).await; }).await,
+                        "test_toggle_rejects_missing_manage_roles" => __xlate_ut_catch_future(async { (self.test_toggle_rejects_missing_manage_roles()).await; }).await,
+                        "test_toggle_rejects_role_above_actor" => __xlate_ut_catch_future(async { (self.test_toggle_rejects_role_above_actor()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7264,9 +7264,9 @@ impl LevelingGeneralIntegrationTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_general_on_message_notifies_rewards" => __xlate_catch_future(async { (self.test_general_on_message_notifies_rewards()).await; }).await,
-                        "test_general_calls_server_assist_reward_handler" => __xlate_catch_future(async { (self.test_general_calls_server_assist_reward_handler()).await; }).await,
-                        "test_general_ignores_missing_assist_cog" => __xlate_catch_future(async { (self.test_general_ignores_missing_assist_cog()).await; }).await,
+                        "test_general_on_message_notifies_rewards" => __xlate_ut_catch_future(async { (self.test_general_on_message_notifies_rewards()).await; }).await,
+                        "test_general_calls_server_assist_reward_handler" => __xlate_ut_catch_future(async { (self.test_general_calls_server_assist_reward_handler()).await; }).await,
+                        "test_general_ignores_missing_assist_cog" => __xlate_ut_catch_future(async { (self.test_general_ignores_missing_assist_cog()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7341,7 +7341,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_general_calls_server_assist_reward_handler()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_general_calls_server_assist_reward_handler()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7379,7 +7379,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_general_ignores_missing_assist_cog()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_general_ignores_missing_assist_cog()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7417,7 +7417,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_general_on_message_notifies_rewards()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_general_on_message_notifies_rewards()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7463,7 +7463,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_already_has_reward_role()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_already_has_reward_role()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7547,7 +7547,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disabled_does_nothing()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disabled_does_nothing()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7631,7 +7631,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_level_up_grants_highest_reward()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_level_up_grants_highest_reward()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7673,7 +7673,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_reward_above_bot_role_is_skipped()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_reward_above_bot_role_is_skipped()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7757,7 +7757,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_same_level_does_nothing()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_same_level_does_nothing()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7841,7 +7841,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_toggle_rejects_missing_manage_roles()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_toggle_rejects_missing_manage_roles()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7883,7 +7883,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_toggle_rejects_role_above_actor()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_toggle_rejects_role_above_actor()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

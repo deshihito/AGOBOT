@@ -1285,10 +1285,10 @@ impl StateMixin {
         }
     }
     // UNIMPLEMENTED: return type of `get_state` cannot be determined uniquely from its return statements (core/vc/music/state.py:50:4)
-    pub fn activity_snapshot(&self, guild_id: i64, is_playing: bool, now: Option<f64>) -> Value {
+    pub fn activity_snapshot(&mut self, guild_id: i64, is_playing: bool, now: Option<f64>) -> Value {
         build_music_activity_snapshot(self.get_state(guild_id), is_playing, now)
     }
-    pub fn _reset_playback(&self, guild_id: i64) {
+    pub fn _reset_playback(&mut self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         for task_name in { let __t = (("playlist_load_task".to_string(), "progress_task".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut task = state.get(task_name);
@@ -1317,7 +1317,7 @@ impl StateMixin {
     // UNIMPLEMENTED: return type of `_music_cleanup` cannot be determined uniquely from its return statements (core/vc/music/state.py:134:4)
     // UNIMPLEMENTED: function `_busy_message` has unannotated parameter(s): guild (core/vc/music/state.py:140:4)
     // UNIMPLEMENTED: function `_acquire_music` has unannotated parameter(s): guild, channel, user, text_channel (core/vc/music/state.py:148:4)
-    pub fn _start_progress_task(&self, guild_id: i64) {
+    pub fn _start_progress_task(&mut self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         let mut task = state.get("progress_task");
         if (task && !(task.done())) {
@@ -1325,7 +1325,7 @@ impl StateMixin {
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:161:8)
     }
-    pub async fn _progress_loop(&self, guild_id: i64) {
+    pub async fn _progress_loop(&mut self, guild_id: i64) {
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/vc/music/state.py:165:8)
     }
 }

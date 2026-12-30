@@ -3984,7 +3984,7 @@ impl HelpCog {
         }
         self._cache[((1) as i64) as usize]
     }
-    pub async fn help(&self, interaction: __XlateInteraction, command: Option<String>) {
+    pub async fn help(&mut self, interaction: __XlateInteraction, command: Option<String>) {
         // project import `core.support` resolved via crate::
         if !((crate::core::support::command_control::guard(interaction, "help:overview".to_string())).await) {
             return;

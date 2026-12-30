@@ -2081,7 +2081,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5665,20 +5665,20 @@ impl PyFileTreeTests {
         { let __s = &"x"; std::fs::write(&root.join("__pycache__").join("cached.py"), __s).unwrap(); __s.chars().count() as i64 };
         let mut tree = self._tree(root);
         __td_0.exit();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("main.py").to_string()), match tree {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("pkg/").to_string()), match tree {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("mod.py").to_string()), match tree {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("note.txt").to_string()), match tree {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("empty").to_string()), match tree {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("__pycache__").to_string()), match tree {}, self.__base.long_message, None);
     }
     pub fn test_no_py_files(&mut self) {
-        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_2.name();
+        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_1.name();
         { let __s = &"x"; std::fs::write(&std::path::PathBuf::from(tmp).join("a.txt"), __s).unwrap(); __s.chars().count() as i64 };
         let mut tree = self._tree(tmp);
-        __td_2.exit();
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __td_1.exit();
+        __xlate_assert_eq(match tree {}, __XlatePyVal::Str(("`.py` ファイルが見つかりません").to_string()), self.__base.long_message, None);
     }
 }
 
@@ -5773,9 +5773,9 @@ impl AllStatsEmbedTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_run_all_stats" => __xlate_catch_future(async { (self._run_all_stats(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_many_cogs_fields_within_limit_and_remainder_shown" => __xlate_catch_future(async { (self.test_many_cogs_fields_within_limit_and_remainder_shown()).await; }).await,
-                        "test_few_cogs_all_listed" => __xlate_catch_future(async { (self.test_few_cogs_all_listed()).await; }).await,
+                        "_run_all_stats" => __xlate_ut_catch_future(async { (self._run_all_stats(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_many_cogs_fields_within_limit_and_remainder_shown" => __xlate_ut_catch_future(async { (self.test_many_cogs_fields_within_limit_and_remainder_shown()).await; }).await,
+                        "test_few_cogs_all_listed" => __xlate_ut_catch_future(async { (self.test_few_cogs_all_listed()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5849,7 +5849,7 @@ impl GgrksTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_keyword_is_url_encoded" => __xlate_catch_future(async { (self.test_keyword_is_url_encoded()).await; }).await,
+                        "test_keyword_is_url_encoded" => __xlate_ut_catch_future(async { (self.test_keyword_is_url_encoded()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5899,7 +5899,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_few_cogs_all_listed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_few_cogs_all_listed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5937,7 +5937,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_many_cogs_fields_within_limit_and_remainder_shown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_many_cogs_fields_within_limit_and_remainder_shown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5979,7 +5979,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_keyword_is_url_encoded()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_keyword_is_url_encoded()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

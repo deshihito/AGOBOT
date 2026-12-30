@@ -1688,7 +1688,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3065,7 +3065,7 @@ impl JudgeCogCollisionTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_load_both" => __xlate_catch_future(async { (self._load_both(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "_load_both" => __xlate_ut_catch_future(async { (self._load_both(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_cog_names_are_distinct" => __xlate_catch(|| { self.test_cog_names_are_distinct(); }),
                         "test_both_extensions_load_judgement_first" => __xlate_catch(|| { self.test_both_extensions_load_judgement_first(); }),
                         "test_both_extensions_load_judge_comment_first" => __xlate_catch(|| { self.test_both_extensions_load_judge_comment_first(); }),
@@ -3166,7 +3166,7 @@ impl JudgeCogCollisionTest {
                     __xlate_assert_is_instance(match &(judge) { Some(__pyv_8) => __xlate_py_from_json((__pyv_8)), None => __XlatePyVal::Null }, &["JudgeCog"], false, self.__base.long_message, None);
                     __xlate_assert_is_instance(match &(comment) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }, &["JudgeCommentCog"], false, self.__base.long_message, None);
                     let mut listener_names = todo!("UNIMPLEMENTED: method `get_listeners` has no rule");
-                    todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_in(__XlatePyVal::Str(("on_message").to_string()), match listener_names {}, self.__base.long_message, None);
                     None
                 }));
                 match __try_res_4 {
@@ -3196,31 +3196,31 @@ impl JudgeCogCollisionTest {
             let mut bot = (self._load_both(vec!["cogs.judge_comment".to_string(), "cogs.judgement".to_string()])).await;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_13: Option<()> = None;
-                let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_12: Option<()> = None;
+                let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // project import `core.general.judge_comment` resolved via crate::
                     // project import `core.general.judgement` resolved via crate::
-                    __xlate_assert_is_instance(match &(bot.get_cog_meta("JudgeCog")) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, &["JudgeCog"], false, self.__base.long_message, None);
-                    __xlate_assert_is_instance(match &(bot.get_cog_meta("JudgeCommentCog")) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }, &["JudgeCommentCog"], false, self.__base.long_message, None);
+                    __xlate_assert_is_instance(match &(bot.get_cog_meta("JudgeCog")) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, &["JudgeCog"], false, self.__base.long_message, None);
+                    __xlate_assert_is_instance(match &(bot.get_cog_meta("JudgeCommentCog")) { Some(__pyv_17) => __xlate_py_from_json((__pyv_17)), None => __XlatePyVal::Null }, &["JudgeCommentCog"], false, self.__base.long_message, None);
                     None
                 }));
-                match __try_res_12 {
+                match __try_res_11 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_13 = __r;
+                            __try_ret_12 = __r;
                         } else {
                         }
                     }
                     Err(__payload) => {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_13 = Some(__payload);
                     }
                 }
                 todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
-                if let Some(__p) = __try_pend_14 {
+                if let Some(__p) = __try_pend_13 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_13 {
+                if let Some(__v) = __try_ret_12 {
                     return;
                 }
             }

@@ -2626,13 +2626,13 @@ impl RestoreMixin {
         let mut session = self.voice_sessions.get(guild_id);
         let mut panel = state.get("panel_message");
         let mut panel_ref: Option<Value> = None;
-        if (panel.is_some() && { let _ = (getattr(panel, "id", ())); false }) {
-            let mut panel_channel = getattr(panel, "channel", ());
-            if { let _ = (panel_channel); false } {
-                panel_ref = Some(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&({ let _ = &panel_channel; () })).unwrap()), (("message_id").to_string(), serde_json::to_value(&(panel.id)).unwrap())].into_iter().collect()));
+        if (panel.is_some() && todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")) {
+            let mut panel_channel = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if match panel_channel {} {
+                panel_ref = Some(serde_json::Value::Object(vec![(("channel_id").to_string(), { let _ = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")); serde_json::Value::Null }), (("message_id").to_string(), serde_json::to_value(&(panel.id)).unwrap())].into_iter().collect()));
             }
         }
-        Some(serde_json::Value::Object(vec![(("voice_channel_id").to_string(), serde_json::to_value(&(if session { session.channel_id } else { () })).unwrap()), (("text_channel_id").to_string(), serde_json::to_value(&(if session { { let _ = (getattr(session.text_channel, "id", ())); serde_json::Value::Null } } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("user_id").to_string(), serde_json::to_value(&(if session { session.user_id } else { () })).unwrap()), (("user_name").to_string(), serde_json::to_value(&(if session { session.user_name } else { () })).unwrap()), (("queue").to_string(), serde_json::to_value(&(queue_items)).unwrap()), (("current").to_string(), serde_json::to_value(&(current)).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(state.get("is_paused"))).unwrap()), (("volume").to_string(), serde_json::to_value(&(state.get("volume", self.default_volume))).unwrap()), (("speed").to_string(), serde_json::to_value(&(state.get("speed", self.default_speed))).unwrap()), (("eq").to_string(), serde_json::to_value(&(state.get("eq", self.default_eq))).unwrap()), (("custom_eq_filter").to_string(), serde_json::to_value(&(state.get("custom_eq_filter"))).unwrap()), (("loop_mode").to_string(), serde_json::to_value(&(state.get("loop_mode", "off"))).unwrap()), (("shuffle_enabled").to_string(), serde_json::to_value(&(state.get("shuffle_enabled"))).unwrap()), (("autoplay_enabled").to_string(), serde_json::to_value(&(state.get("autoplay_enabled"))).unwrap()), (("panel").to_string(), serde_json::to_value(&(panel_ref)).unwrap()), (("saved_at").to_string(), serde_json::to_value(&(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())).unwrap())].into_iter().collect()))
+        Some(serde_json::Value::Object(vec![(("voice_channel_id").to_string(), serde_json::to_value(&(if session { session.channel_id } else { () })).unwrap()), (("text_channel_id").to_string(), serde_json::to_value(&(if session { todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("user_id").to_string(), serde_json::to_value(&(if session { session.user_id } else { () })).unwrap()), (("user_name").to_string(), serde_json::to_value(&(if session { session.user_name } else { () })).unwrap()), (("queue").to_string(), serde_json::to_value(&(queue_items)).unwrap()), (("current").to_string(), serde_json::to_value(&(current)).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(state.get("is_paused"))).unwrap()), (("volume").to_string(), serde_json::to_value(&(state.get("volume", self.default_volume))).unwrap()), (("speed").to_string(), serde_json::to_value(&(state.get("speed", self.default_speed))).unwrap()), (("eq").to_string(), serde_json::to_value(&(state.get("eq", self.default_eq))).unwrap()), (("custom_eq_filter").to_string(), serde_json::to_value(&(state.get("custom_eq_filter"))).unwrap()), (("loop_mode").to_string(), serde_json::to_value(&(state.get("loop_mode", "off"))).unwrap()), (("shuffle_enabled").to_string(), serde_json::to_value(&(state.get("shuffle_enabled"))).unwrap()), (("autoplay_enabled").to_string(), serde_json::to_value(&(state.get("autoplay_enabled"))).unwrap()), (("panel").to_string(), serde_json::to_value(&(panel_ref)).unwrap()), (("saved_at").to_string(), serde_json::to_value(&(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())).unwrap())].into_iter().collect()))
     }
     pub fn _save_music_snapshot(&self, guild_id: i64) {
         {
@@ -2919,7 +2919,7 @@ impl RestoreMixin {
             __data_logger().info(&format!("guild {}: 復旧先の VC が見つからないため音楽を復旧しません", guild_id));
             return false;
         }
-        let mut members = { let __v = (getattr(channel, "members", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } };
+        let mut members = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } };
         if !(members.iter().any(|m| !({ let _ = &(*m); false }))) {
             __data_logger().info(&format!("guild {}: VC に人がいないため音楽を復旧しません", guild_id));
             return false;
@@ -2931,8 +2931,8 @@ impl RestoreMixin {
         let mut user: Option<__XlateNamespace> = None;
         let mut user_id = (__get(&snapshot, "user_id")).clone();
         if __truthy(&(user_id)) {
-            let mut get_member = getattr(guild, "get_member", ());
-            user = if { let _ = &get_member; false } { get_member(user_id) } else { () };
+            let mut get_member = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            user = if callable(match get_member {}) { get_member(user_id) } else { () };
         }
         if user.is_none() {
             user = Some(__XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]));

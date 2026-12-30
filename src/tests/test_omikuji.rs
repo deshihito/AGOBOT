@@ -3038,7 +3038,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6960,15 +6960,15 @@ impl TriggerTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "test_ja_guild_trigger_posts_result" => __xlate_catch_future(async { (self.test_ja_guild_trigger_posts_result()).await; }).await,
-                        "test_bot_fixer_blocked_guild_does_not_trigger" => __xlate_catch_future(async { (self.test_bot_fixer_blocked_guild_does_not_trigger()).await; }).await,
-                        "test_non_ja_guild_does_not_trigger" => __xlate_catch_future(async { (self.test_non_ja_guild_does_not_trigger()).await; }).await,
-                        "test_bot_author_does_not_trigger" => __xlate_catch_future(async { (self.test_bot_author_does_not_trigger()).await; }).await,
-                        "test_webhook_does_not_trigger" => __xlate_catch_future(async { (self.test_webhook_does_not_trigger()).await; }).await,
-                        "test_dm_does_not_trigger" => __xlate_catch_future(async { (self.test_dm_does_not_trigger()).await; }).await,
-                        "test_no_trigger_phrase_no_post" => __xlate_catch_future(async { (self.test_no_trigger_phrase_no_post()).await; }).await,
-                        "test_exempt_user_can_trigger_repeatedly" => __xlate_catch_future(async { (self.test_exempt_user_can_trigger_repeatedly()).await; }).await,
-                        "test_cooldown_blocks_repeat_and_same_image_after" => __xlate_catch_future(async { (self.test_cooldown_blocks_repeat_and_same_image_after()).await; }).await,
+                        "test_ja_guild_trigger_posts_result" => __xlate_ut_catch_future(async { (self.test_ja_guild_trigger_posts_result()).await; }).await,
+                        "test_bot_fixer_blocked_guild_does_not_trigger" => __xlate_ut_catch_future(async { (self.test_bot_fixer_blocked_guild_does_not_trigger()).await; }).await,
+                        "test_non_ja_guild_does_not_trigger" => __xlate_ut_catch_future(async { (self.test_non_ja_guild_does_not_trigger()).await; }).await,
+                        "test_bot_author_does_not_trigger" => __xlate_ut_catch_future(async { (self.test_bot_author_does_not_trigger()).await; }).await,
+                        "test_webhook_does_not_trigger" => __xlate_ut_catch_future(async { (self.test_webhook_does_not_trigger()).await; }).await,
+                        "test_dm_does_not_trigger" => __xlate_ut_catch_future(async { (self.test_dm_does_not_trigger()).await; }).await,
+                        "test_no_trigger_phrase_no_post" => __xlate_ut_catch_future(async { (self.test_no_trigger_phrase_no_post()).await; }).await,
+                        "test_exempt_user_can_trigger_repeatedly" => __xlate_ut_catch_future(async { (self.test_exempt_user_can_trigger_repeatedly()).await; }).await,
+                        "test_cooldown_blocks_repeat_and_same_image_after" => __xlate_ut_catch_future(async { (self.test_cooldown_blocks_repeat_and_same_image_after()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7084,8 +7084,8 @@ impl PanelTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_panel_posts_publicly_then_cooldown_is_ephemeral" => __xlate_catch_future(async { (self.test_panel_posts_publicly_then_cooldown_is_ephemeral()).await; }).await,
-                        "test_exempt_user_panel_is_not_cooldowned" => __xlate_catch_future(async { (self.test_exempt_user_panel_is_not_cooldowned()).await; }).await,
+                        "test_panel_posts_publicly_then_cooldown_is_ephemeral" => __xlate_ut_catch_future(async { (self.test_panel_posts_publicly_then_cooldown_is_ephemeral()).await; }).await,
+                        "test_exempt_user_panel_is_not_cooldowned" => __xlate_ut_catch_future(async { (self.test_exempt_user_panel_is_not_cooldowned()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7477,19 +7477,19 @@ impl RenderGamingTest {
         let mut first = match img {};
         match img {};
         let mut middle = match img {};
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(match first {}, match middle {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
     }
     pub fn test_other_formats_stay_png(&mut self) {
         for fmt in { let __t = (("normal".to_string(), "luxury".to_string(), "spicy".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let (mut data, mut filename) = crate::core::general::omikuji::render::render_omikuji_image(self._fortune(fmt, "大吉".to_string()));
-            let __ut_label_269 = vec![format!("format={}", __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string())))].join(", ");
-            let __ut_res_268 = __xlate_catch(|| {
+            let __ut_label_268 = vec![format!("format={}", __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string())))].join(", ");
+            let __ut_res_267 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((filename).to_string()), __XlatePyVal::Str(("omikuji.png").to_string()), self.__base.long_message, None);
                 __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((data).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
             });
-            if let Err((__kind, __msg)) = __ut_res_268 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_269, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_267 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_268, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
     }
 }
@@ -7525,9 +7525,9 @@ impl RegistryTest {
     pub fn test_omikuji_is_registered_in_fortune_genre(&mut self) {
         // project import `core.general` resolved via crate::
         use crate::core::general::common::GENERAL_GENRES;
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::Dict(GENERAL_GENRES.iter().map(|__pyv_272| (__XlatePyVal::Str((&__pyv_272.0).to_string()), { let __pyt_273 = (&__pyv_272.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_273.0).to_string()), __XlatePyVal::Str((&__pyt_273.1).to_string())]) })).collect()), __XlatePyVal::Str(("fortune").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("占い").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::Dict(GENERAL_GENRES.iter().map(|__pyv_271| (__XlatePyVal::Str((&__pyv_271.0).to_string()), { let __pyt_272 = (&__pyv_271.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_272.0).to_string()), __XlatePyVal::Str((&__pyt_272.1).to_string())]) })).collect()), __XlatePyVal::Str(("fortune").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("占い").to_string()), self.__base.long_message, None);
         let mut spec = crate::core::general::action_registry::default_registry().get("general:omikuji".to_string(), { None });
-        { let __v = match &(spec) { Some(__pyv_282) => { let __pyo_283 = (__pyv_282); __XlatePyVal::Object(format!("{:?}", __pyo_283), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_283.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_283.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_283.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_283.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_283.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_283.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_283.description).to_string())), ("params".to_string(), __XlatePyVal::List((&__pyo_283.params).iter().map(|__pyv_284| { let __pyo_285 = (__pyv_284); __XlatePyVal::Object(format!("{:?}", __pyo_285), "ParamSpec".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_285.name).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_285.label).to_string())), ("type".to_string(), __XlatePyVal::Str((&__pyo_285.r#type).to_string())), ("required".to_string(), __XlatePyVal::Bool(*(&__pyo_285.required))), ("default".to_string(), __xlate_py_from_json((&__pyo_285.default))), ("min_value".to_string(), match (&__pyo_285.min_value) { Some(__pyv_286) => __XlatePyVal::Float(*(__pyv_286)), None => __XlatePyVal::Null }), ("max_value".to_string(), match (&__pyo_285.max_value) { Some(__pyv_287) => __XlatePyVal::Float(*(__pyv_287)), None => __XlatePyVal::Null }), ("help".to_string(), __XlatePyVal::Str((&__pyo_285.help).to_string()))], vec!["ParamSpec".to_string()]) }).collect())), ("permission".to_string(), match (&__pyo_283.permission) { Some(__pyv_288) => __XlatePyVal::Str((__pyv_288).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_283.risk).to_string())), ("surfaces".to_string(), __XlatePyVal::Set((&__pyo_283.surfaces).iter().map(|__pyv_289| __XlatePyVal::Str((__pyv_289).to_string())).collect())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_283.executor).to_string()))], vec!["ActionSpec".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(spec) { Some(__pyv_281) => { let __pyo_282 = (__pyv_281); __XlatePyVal::Object(format!("{:?}", __pyo_282), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_282.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_282.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_282.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_282.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_282.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_282.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_282.description).to_string())), ("params".to_string(), __XlatePyVal::List((&__pyo_282.params).iter().map(|__pyv_283| { let __pyo_284 = (__pyv_283); __XlatePyVal::Object(format!("{:?}", __pyo_284), "ParamSpec".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_284.name).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_284.label).to_string())), ("type".to_string(), __XlatePyVal::Str((&__pyo_284.r#type).to_string())), ("required".to_string(), __XlatePyVal::Bool(*(&__pyo_284.required))), ("default".to_string(), __xlate_py_from_json((&__pyo_284.default))), ("min_value".to_string(), match (&__pyo_284.min_value) { Some(__pyv_285) => __XlatePyVal::Float(*(__pyv_285)), None => __XlatePyVal::Null }), ("max_value".to_string(), match (&__pyo_284.max_value) { Some(__pyv_286) => __XlatePyVal::Float(*(__pyv_286)), None => __XlatePyVal::Null }), ("help".to_string(), __XlatePyVal::Str((&__pyo_284.help).to_string()))], vec!["ParamSpec".to_string()]) }).collect())), ("permission".to_string(), match (&__pyo_282.permission) { Some(__pyv_287) => __XlatePyVal::Str((__pyv_287).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_282.risk).to_string())), ("surfaces".to_string(), __XlatePyVal::Set((&__pyo_282.surfaces).iter().map(|__pyv_288| __XlatePyVal::Str((__pyv_288).to_string())).collect())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_282.executor).to_string()))], vec!["ActionSpec".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__XlatePyVal::Str(((spec).as_ref().expect("NoneType has no attribute").genre.clone()).to_string()), __XlatePyVal::Str(("fortune").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str(((spec).as_ref().expect("NoneType has no attribute").label.clone()).to_string()), __XlatePyVal::Str(("おみくじ").to_string()), self.__base.long_message, None);
     }
@@ -8402,7 +8402,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exempt_user_panel_is_not_cooldowned()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exempt_user_panel_is_not_cooldowned()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8440,7 +8440,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_panel_posts_publicly_then_cooldown_is_ephemeral()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_panel_posts_publicly_then_cooldown_is_ephemeral()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9080,7 +9080,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_author_does_not_trigger()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_author_does_not_trigger()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9126,7 +9126,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_fixer_blocked_guild_does_not_trigger()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_fixer_blocked_guild_does_not_trigger()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9172,7 +9172,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cooldown_blocks_repeat_and_same_image_after()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cooldown_blocks_repeat_and_same_image_after()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9218,7 +9218,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_dm_does_not_trigger()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_dm_does_not_trigger()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9264,7 +9264,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exempt_user_can_trigger_repeatedly()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exempt_user_can_trigger_repeatedly()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9310,7 +9310,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_ja_guild_trigger_posts_result()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_ja_guild_trigger_posts_result()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9356,7 +9356,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_no_trigger_phrase_no_post()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_no_trigger_phrase_no_post()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9402,7 +9402,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_non_ja_guild_does_not_trigger()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_non_ja_guild_does_not_trigger()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9448,7 +9448,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_webhook_does_not_trigger()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_webhook_does_not_trigger()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

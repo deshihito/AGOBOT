@@ -2846,7 +2846,7 @@ pub fn home() -> String {
 }
 
 pub fn configure_coder(bot: &Value) {
-    *__global__bot().lock().unwrap() = Some(bot);
+    *__global__bot().lock().unwrap() = Some(serde_json::to_value(&(bot)).unwrap());
 }
 
 pub fn _authorized(expected_path: String) -> bool {
@@ -2968,14 +2968,14 @@ pub async fn _fetch_activity_music_snapshot(guild_id: i64, channel_id: i64, user
         return { None };
     }
     let mut member = match guild {};
-    let mut voice = if match member {} { getattr(match member {}, "voice", ()) } else { () };
+    let mut voice = if match member {} { todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") } else { () };
     let mut member_channel = { let _ = &{ let _ = &voice; () }; () };
     if member_channel != channel_id {
         return { None };
     }
-    let mut voice_client = getattr(match guild {}, "voice_client", ());
-    let mut voice_channel = { let _ = &{ let _ = &voice_client; () }; () };
-    if ({ let _ = (voice_client); true } || todo!("UNIMPLEMENTED: method `is_connected` has no rule") || voice_channel != channel_id) {
+    let mut voice_client = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    let mut voice_channel = { let _ = &todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"); () };
+    if (match voice_client {} || match voice_client {} || voice_channel != channel_id) {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
     let mut cog = todo!("UNIMPLEMENTED: method `get_cog` has no rule");

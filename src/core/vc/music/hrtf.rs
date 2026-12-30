@@ -7,6 +7,18 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
@@ -93,17 +105,17 @@ pub fn __data__ELEVATION_TO_Y() -> &'static HashMap<i64, f64> {
     DATA.get_or_init(|| HashMap::from([(-30, -4.0), (0, 0.0), (30, 4.0)]))
 }
 
-pub fn __global__cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn load_hrtf_tables() {
-    if { let _ = (__global__cache().lock().unwrap().clone()); false } {
-        { let _ = { let __v = (__global__cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }; return; }
+pub fn load_hrtf_tables() -> Option<Value> {
+    if __global__cache().lock().unwrap().clone().is_some() {
+        return { let __v = (__global__cache().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope (core/vc/music/hrtf.py:34:4)
-    let _ = { let __v = (__global__cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } };
+    { let __v = (__global__cache().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } }
 }
 
 pub fn main() {

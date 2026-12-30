@@ -1905,8 +1905,8 @@ pub fn _room_members(room_name: String) -> Vec<Value> {
     let mut seen: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
     let mut members: Vec<Value> = Vec::<serde_json::Value>::new();
     for vc in __data_GLOBAL_ROOMS().get(&room_name).cloned().unwrap_or(vec![]) {
-        let mut channel = getattr(vc, "channel", ());
-        for member in { let __v = ({ let _ = &channel; () }).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
+        let mut channel = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        for member in { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
             if { let _ = &member; false } {
                 continue;
             }
@@ -1915,7 +1915,7 @@ pub fn _room_members(room_name: String) -> Vec<Value> {
                 continue;
             }
             { seen.insert(member_id); };
-            members.push(serde_json::to_value(&((member, getattr(vc, "guild", ())))).unwrap());
+            members.push(serde_json::to_value(&((member, todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")))).unwrap());
         }
     }
     members
@@ -1948,10 +1948,10 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
                 vc._gvc_down_since = ();
                 continue;
             }
-            let mut since = getattr(vc, "_gvc_down_since", ());
-            if { let _ = (since); true } {
+            let mut since = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if match since {} {
                 vc._gvc_down_since = now;
-            } else if now - since >= STALE_VC_GRACE_SECONDS {
+            } else if match since {} {
                 __data_logger().info(&format!("グローバルVC: 切断されたままの接続を一覧から外します (room={})", name));
                 _remove_vc_from_rooms(vc);
                 {

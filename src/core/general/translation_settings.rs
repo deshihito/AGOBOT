@@ -1289,7 +1289,7 @@ pub fn normalize_source_locale(value: &Value) -> String {
 
 pub fn translation_settings(user_id: i64, guild_id: Option<i64>, mut store: Option<__XlateNamespace>) -> Value {
     store = { let __v = (store).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __data__store() } };
-    if hasattr(store, "get") {
+    if todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known") {
         let mut raw = store.get(format!("{}", user_id), serde_json::Value::Object(vec![].into_iter().collect()));
     } else {
         let mut raw = store.load_local().get(format!("{}", user_id), serde_json::Value::Object(vec![].into_iter().collect()));

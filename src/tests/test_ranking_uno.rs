@@ -1219,7 +1219,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -2575,9 +2575,9 @@ impl UnoRankingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "asyncTearDown" => __xlate_catch_future(async { (self.asyncTearDown()).await; }).await,
-                        "test_winner_recorded_once" => __xlate_catch_future(async { (self.test_winner_recorded_once()).await; }).await,
+                        "asyncSetUp" => __xlate_ut_catch_future(async { (self.asyncSetUp()).await; }).await,
+                        "asyncTearDown" => __xlate_ut_catch_future(async { (self.asyncTearDown()).await; }).await,
+                        "test_winner_recorded_once" => __xlate_ut_catch_future(async { (self.test_winner_recorded_once()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -2590,8 +2590,8 @@ impl UnoRankingTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.saved = Some(serde_json::to_value(&(crate::core::game::hub::party_ranking::__global__shared().lock().unwrap().clone())).unwrap());
-        { let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
+        self.saved = crate::core::game::hub::party_ranking::__global__shared().lock().unwrap().clone();
+        { let __v = Some(serde_json::to_value(&(crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0))).unwrap()); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
         self.guild = FakeGuild::new(5);
         self.channel = FakeChannel::new(serde_json::to_value(&(210)).unwrap(), self.guild, "game".to_string());
         self.players = { let __t = ((1, 2)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();

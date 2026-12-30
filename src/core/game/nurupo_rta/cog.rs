@@ -2485,7 +2485,7 @@ pub struct NurupoRta {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
     pub _pending: PendingNurupo,
-    pub _locks: HashMap<i64, Lock>,
+    pub _locks: HashMap<i64, Value>,
 }
 impl NurupoRta {
     pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("NurupoRta".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![serde_json::Value::String("on_message".to_string())])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), _pending: PendingNurupo::__xlate_placeholder(), _locks: std::collections::HashMap::new() } }
@@ -2499,7 +2499,7 @@ impl NurupoRta {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "NurupoRta".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub fn _lock(&mut self, guild_id: i64) -> Lock {
+    pub fn _lock(&mut self, guild_id: i64) -> Value {
         self._locks.entry(guild_id).or_insert(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")).clone()
     }
     pub async fn _get_settings(&self, guild_id: i64) -> Value {

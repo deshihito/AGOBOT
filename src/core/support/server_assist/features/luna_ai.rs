@@ -6848,13 +6848,13 @@ pub struct _Runtime {
     pub guild_id: i64,
     pub channel: Value,
     pub pending: Vec<Value>,
-    pub append_tasks: Vec<Task>,
+    pub append_tasks: Vec<Value>,
     pub last_message_at: Option<f64>,
     pub last_turn_at: Option<f64>,
     pub last_reply_at: Option<f64>,
     pub reply_times: __XlateDeque<Value>,
-    pub task: Option<Task>,
-    pub idle_task: Option<Task>,
+    pub task: Option<Value>,
+    pub idle_task: Option<Value>,
     pub seeded: bool,
 }
 impl std::fmt::Display for _Runtime {
@@ -6886,7 +6886,7 @@ impl std::fmt::Display for _Runtime {
 }
 impl _Runtime {
     pub fn __xlate_placeholder() -> Self { Self { guild_id: 0i64, channel: serde_json::Value::Null, pending: Vec::new(), append_tasks: Vec::new(), last_message_at: None, last_turn_at: None, last_reply_at: None, reply_times: __XlateDeque::new(None), task: None, idle_task: None, seeded: false } }
-    pub fn new(guild_id: i64, channel: &Value, pending: Vec<Value>, append_tasks: Vec<Task>, last_message_at: Option<f64>, last_turn_at: Option<f64>, last_reply_at: Option<f64>, reply_times: __XlateDeque<Value>, task: Option<Task>, idle_task: Option<Task>, seeded: bool) -> Self {
+    pub fn new(guild_id: i64, channel: &Value, pending: Vec<Value>, append_tasks: Vec<Value>, last_message_at: Option<f64>, last_turn_at: Option<f64>, last_reply_at: Option<f64>, reply_times: __XlateDeque<Value>, task: Option<Value>, idle_task: Option<Value>, seeded: bool) -> Self {
         Self { guild_id, channel: (channel).clone(), pending, append_tasks, last_message_at, last_turn_at, last_reply_at, reply_times, task, idle_task, seeded }
     }
 }
@@ -6896,7 +6896,7 @@ pub fn __global__runtimes() -> &'static std::sync::Mutex<HashMap<i64, _Runtime>>
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn _cancel(task: Option<Task>) {
+pub fn _cancel(task: Option<Value>) {
     if (task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
         todo!("UNIMPLEMENTED: method `cancel` has no rule");
     }
@@ -6907,9 +6907,9 @@ pub fn reset_runtime(channel_id: i64) -> bool {
     if runtime.is_none() {
         return false;
     }
-    _cancel((runtime).as_ref().expect("NoneType has no attribute").task);
-    _cancel((runtime).as_ref().expect("NoneType has no attribute").idle_task);
-    for task in (runtime).as_ref().expect("NoneType has no attribute").append_tasks.iter().cloned() {
+    _cancel((runtime).as_ref().expect("NoneType has no attribute").task.clone());
+    _cancel((runtime).as_ref().expect("NoneType has no attribute").idle_task.clone());
+    for task in (runtime).as_ref().expect("NoneType has no attribute").append_tasks.clone().iter().cloned() {
         _cancel(Some(task));
     }
     true
@@ -6944,10 +6944,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
     let mut now = __xlate_monotonic();
     runtime.last_message_at = Some(now);
     runtime.last_turn_at = Some(now);
-    runtime.append_tasks = (runtime).as_ref().expect("NoneType has no attribute").append_tasks.iter().filter(|task| !((**task).done())).map(|task| ((*task)).clone()).collect::<Vec<_>>();
-    (runtime).as_ref().expect("NoneType has no attribute").append_tasks.push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
+    runtime.append_tasks = (runtime).as_ref().expect("NoneType has no attribute").append_tasks.clone().iter().filter(|task| todo!("UNIMPLEMENTED: method `done` has no rule")).map(|task| ((*task)).clone()).collect::<Vec<_>>();
+    (runtime).as_ref().expect("NoneType has no attribute").append_tasks.clone().push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
     _touch_idle_timer((runtime).clone().unwrap());
-    if ((runtime).as_ref().expect("NoneType has no attribute").task.is_none() || todo!("UNIMPLEMENTED: method `done` has no rule")) {
+    if ((runtime).as_ref().expect("NoneType has no attribute").task.clone().is_none() || todo!("UNIMPLEMENTED: method `done` has no rule")) {
         runtime.task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }

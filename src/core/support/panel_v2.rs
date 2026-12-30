@@ -3073,7 +3073,7 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     if ((embed.clone().unwrap().footer).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&((embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null)))) {
         parts.push(format!("-# {}", __str_of(&(embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))));
     }
-    if ((({ let _ = (getattr(embed.clone().unwrap(), "author", ())); false } && __truthy(&({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (embed.clone().unwrap().author).as_ref().and_then(|__v| __v.get("name").cloned()).unwrap_or(__xlate_default) })))) || { let _ = (getattr(embed.clone().unwrap(), "timestamp", ())); false }) {
+    if (((todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") && __truthy(&({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (embed.clone().unwrap().author).as_ref().and_then(|__v| __v.get("name").cloned()).unwrap_or(__xlate_default) })))) || todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")) {
         __data_logger().debug(&format!("panel_v2: embed の author/timestamp は V2 変換で保持されません (title={})", embed.clone().unwrap().title));
     }
     let mut text = parts.join("\n\n");
@@ -3089,10 +3089,12 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
         return { None };
     }
     let mut urls: Vec<String> = Vec::<String>::new();
-    for holder in { let __t = ((getattr(embed.clone().unwrap(), "image", ()), getattr(embed.clone().unwrap(), "thumbnail", ()))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-        let mut url = { let _ = &holder; () };
-        if ({ let _ = (url); false } && !urls.contains(&(url))) {
-            urls.push(url.clone());
+    {
+        let __never_0 = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"));
+        let mut holder = match __never_0 {};
+        let mut url = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if (match url {} && match url {}) {
+            urls.push(match url {});
         }
     }
     if !(!(urls).is_empty()) {
@@ -3109,11 +3111,11 @@ pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     let mut explicit: HashMap<i64, Vec<__XlateUiItem>> = HashMap::new();
     let mut auto: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
     for item in items.iter().cloned() {
-        let mut row = getattr(item, "row", ());
-        if { let _ = (row); true } {
+        let mut row = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match row {} {
             auto.push(item.clone());
         } else {
-            explicit.entry(row).or_insert(vec![]).clone().push(item.clone());
+            explicit.entry(match row {}).or_insert(vec![]).clone().push(item.clone());
         }
     }
     let mut groups = { let mut __v = explicit.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().map(|r| (explicit).get(&(*r)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r)))).clone()).collect::<Vec<_>>();
@@ -3169,15 +3171,15 @@ impl PanelLayoutView {
     pub fn new(panel: __XlateView) -> Self {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base, panel: __XlateView::new(Some(180.0f64)), _tracked_message: (), _delete_message_on_timeout: false };
-        __this.__base = { let __ui_0 = panel.clone().get_timeout().clone(); __XlateView::new_layout(__ui_0) };
+        __this.__base = { let __ui_1 = panel.clone().get_timeout().clone(); __XlateView::new_layout(__ui_1) };
         __this.panel = panel.clone();
-        let mut explicit = getattr(panel, "delete_message_on_timeout", ());
-        if { let _ = (explicit); false } {
-            __this._delete_message_on_timeout = { let _ = (explicit); false };
+        let mut explicit = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match explicit {} {
+            __this._delete_message_on_timeout = match explicit {};
         } else {
-            let mut own_timeout = getattr(r#type(panel), "on_timeout", ());
-            let mut has_own_timeout = ({ let _ = (own_timeout); false } && own_timeout != discord.ui.View.on_timeout);
-            __this._delete_message_on_timeout = !(has_own_timeout);
+            let mut own_timeout = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            let mut has_own_timeout = (match own_timeout {} && match own_timeout {});
+            __this._delete_message_on_timeout = match has_own_timeout {};
         }
         __this._tracked_message = ();
         __this._sync();
@@ -3209,16 +3211,16 @@ impl PanelLayoutView {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<()> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_3: Option<()> = None;
+            let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_2 = __xlate_catch_future((async || -> Option<()> {
                 todo!("UNIMPLEMENTED: method `delete` has no rule");
                 None
             })()).await;
-            match __try_res_1 {
+            match __try_res_2 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_2 = __r;
+                        __try_ret_3 = __r;
                     } else {
                     }
                 }
@@ -3226,26 +3228,26 @@ impl PanelLayoutView {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.HTTPException") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().debug(&format!("{}", "panel_v2: 失効したルートパネルの削除に失敗しました"));
                                 None
                             }));
-                            match __h_res_4 {
-                                Ok(__hr) => { __try_ret_2 = __hr; }
-                                Err(__hp) => { __try_pend_3 = Some(__hp); }
+                            match __h_res_5 {
+                                Ok(__hr) => { __try_ret_3 = __hr; }
+                                Err(__hp) => { __try_pend_4 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_3 = Some(__payload);
+                            __try_pend_4 = Some(__payload);
                         }
                     } else {
-                        __try_pend_3 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_3 {
+            if let Some(__p) = __try_pend_4 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_2 {
+            if let Some(__v) = __try_ret_3 {
                 return;
             }
         }
@@ -3293,7 +3295,7 @@ impl EmbedLayoutView {
     pub fn new(embed: Option<__XlateEmbed>) -> Self {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base };
-        __this.__base = { let __ui_5 = None; __XlateView::new_layout(__ui_5) };
+        __this.__base = { let __ui_6 = None; __XlateView::new_layout(__ui_6) };
         let mut items: Vec<__XlateUiItem> = vec![(__XlateTextDisplay::new(embed_text(embed), None)).into_item()];
         let mut gallery = embed_media_gallery(embed);
         if gallery.is_some() {

@@ -1297,7 +1297,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4982,12 +4982,12 @@ impl ShogiMoveFlowTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_select_flow_executes_non_promotion_move" => __xlate_catch_future(async { (self.test_select_flow_executes_non_promotion_move()).await; }).await,
+                        "test_select_flow_executes_non_promotion_move" => __xlate_ut_catch_future(async { (self.test_select_flow_executes_non_promotion_move()).await; }).await,
                         "make_interaction" => __xlate_catch(|| { self.make_interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "promotion_session" => __xlate_catch(|| { self.promotion_session(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_select_flow_asks_promotion_and_promotes" => __xlate_catch_future(async { (self.test_select_flow_asks_promotion_and_promotes()).await; }).await,
-                        "test_coordinate_flow_can_decline_promotion" => __xlate_catch_future(async { (self.test_coordinate_flow_can_decline_promotion()).await; }).await,
-                        "test_illegal_destination_reports_error_and_keeps_state" => __xlate_catch_future(async { (self.test_illegal_destination_reports_error_and_keeps_state()).await; }).await,
+                        "test_select_flow_asks_promotion_and_promotes" => __xlate_ut_catch_future(async { (self.test_select_flow_asks_promotion_and_promotes()).await; }).await,
+                        "test_coordinate_flow_can_decline_promotion" => __xlate_ut_catch_future(async { (self.test_coordinate_flow_can_decline_promotion()).await; }).await,
+                        "test_illegal_destination_reports_error_and_keeps_state" => __xlate_ut_catch_future(async { (self.test_illegal_destination_reports_error_and_keeps_state()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5171,8 +5171,8 @@ impl ShogiPaginationTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_shogi_has_no_reaction_input_path(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(Shogi, "on_reaction_add"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(Shogi::new({ let _ = (()); serde_json::Value::Null }), "reaction_sessions"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 
@@ -5209,7 +5209,7 @@ impl ShogiPageTurnTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_page_navigation_does_not_change_board_or_turn" => __xlate_catch_future(async { (self.test_page_navigation_does_not_change_board_or_turn()).await; }).await,
+                        "test_page_navigation_does_not_change_board_or_turn" => __xlate_ut_catch_future(async { (self.test_page_navigation_does_not_change_board_or_turn()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5251,7 +5251,7 @@ impl ShogiPageTurnTest {
         __xlate_assert_false(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_drop_dest").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("turn")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::SENTE)), "Color".to_string()), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)")).collect::<Vec<_>>()).iter().map(|__pyv_62| __XlatePyVal::Bool(*(__pyv_62))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![(todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)")).collect::<Vec<_>>()]), self.__base.long_message, None);
         let (_, mut kwargs) = cog._update_board_msg.call_args;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
@@ -5637,7 +5637,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_coordinate_flow_can_decline_promotion()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_coordinate_flow_can_decline_promotion()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5675,7 +5675,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_illegal_destination_reports_error_and_keeps_state()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_illegal_destination_reports_error_and_keeps_state()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5713,7 +5713,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_flow_asks_promotion_and_promotes()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_flow_asks_promotion_and_promotes()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5751,7 +5751,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_flow_executes_non_promotion_move()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_flow_executes_non_promotion_move()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5793,7 +5793,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_page_navigation_does_not_change_board_or_turn()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_page_navigation_does_not_change_board_or_turn()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

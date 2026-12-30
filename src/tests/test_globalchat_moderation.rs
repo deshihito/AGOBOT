@@ -1808,7 +1808,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5499,16 +5499,16 @@ impl CogTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
+                        "asyncSetUp" => __xlate_ut_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "msg" => __xlate_catch(|| { self.msg(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "sent" => __xlate_catch(|| { self.sent(); }),
-                        "test_relay_normal" => __xlate_catch_future(async { (self.test_relay_normal()).await; }).await,
-                        "test_default_ng_word_blocked_and_notified" => __xlate_catch_future(async { (self.test_default_ng_word_blocked_and_notified()).await; }).await,
-                        "test_source_guild_word_blocks_everywhere" => __xlate_catch_future(async { (self.test_source_guild_word_blocks_everywhere()).await; }).await,
-                        "test_target_guild_word_skips_only_that_guild" => __xlate_catch_future(async { (self.test_target_guild_word_skips_only_that_guild()).await; }).await,
-                        "test_dm_fail_falls_back_to_reply" => __xlate_catch_future(async { (self.test_dm_fail_falls_back_to_reply()).await; }).await,
-                        "test_block_user_and_guild" => __xlate_catch_future(async { (self.test_block_user_and_guild()).await; }).await,
-                        "test_rate_limit_notifies_once" => __xlate_catch_future(async { (self.test_rate_limit_notifies_once()).await; }).await,
+                        "test_relay_normal" => __xlate_ut_catch_future(async { (self.test_relay_normal()).await; }).await,
+                        "test_default_ng_word_blocked_and_notified" => __xlate_ut_catch_future(async { (self.test_default_ng_word_blocked_and_notified()).await; }).await,
+                        "test_source_guild_word_blocks_everywhere" => __xlate_ut_catch_future(async { (self.test_source_guild_word_blocks_everywhere()).await; }).await,
+                        "test_target_guild_word_skips_only_that_guild" => __xlate_ut_catch_future(async { (self.test_target_guild_word_skips_only_that_guild()).await; }).await,
+                        "test_dm_fail_falls_back_to_reply" => __xlate_ut_catch_future(async { (self.test_dm_fail_falls_back_to_reply()).await; }).await,
+                        "test_block_user_and_guild" => __xlate_ut_catch_future(async { (self.test_block_user_and_guild()).await; }).await,
+                        "test_rate_limit_notifies_once" => __xlate_ut_catch_future(async { (self.test_rate_limit_notifies_once()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }

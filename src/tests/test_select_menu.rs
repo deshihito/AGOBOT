@@ -2973,7 +2973,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6512,7 +6512,7 @@ impl SelectMenuTest {
         let mut view = ShogiMoveView::new((), session, labels, 0, "");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_attr({ let _ = (view.select); __XlatePyVal::Null }, "options")]), __XlatePyVal::Int(((25)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_not_in(__XlatePyVal::Str(("リアクション").to_string()), __XlatePyVal::List((view.walk_children().into_iter().map(|item| getattr(item, "label", "")).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("リアクション").to_string()), __XlatePyVal::List((view.walk_children().into_iter().map(|item| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string())).collect()), self.__base.long_message, None);
     }
 }
 

@@ -4636,7 +4636,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8269,18 +8269,18 @@ impl AutoThreadTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
-                        "test_message_creates_thread" => __xlate_catch_future(async { (self.test_message_creates_thread()).await; }).await,
-                        "test_empty_content_uses_fallback_name" => __xlate_catch_future(async { (self.test_empty_content_uses_fallback_name()).await; }).await,
-                        "test_bot_message_is_ignored" => __xlate_catch_future(async { (self.test_bot_message_is_ignored()).await; }).await,
-                        "test_other_channel_is_ignored" => __xlate_catch_future(async { (self.test_other_channel_is_ignored()).await; }).await,
-                        "test_message_with_existing_thread_is_ignored" => __xlate_catch_future(async { (self.test_message_with_existing_thread_is_ignored()).await; }).await,
-                        "test_disabled_is_ignored" => __xlate_catch_future(async { (self.test_disabled_is_ignored()).await; }).await,
-                        "test_failure_is_logged_not_raised" => __xlate_catch_future(async { (self.test_failure_is_logged_not_raised()).await; }).await,
-                        "test_same_message_is_only_created_once" => __xlate_catch_future(async { (self.test_same_message_is_only_created_once()).await; }).await,
-                        "test_missing_thread_permission_is_ignored" => __xlate_catch_future(async { (self.test_missing_thread_permission_is_ignored()).await; }).await,
-                        "test_recent_ids_survive_bounded_cache" => __xlate_catch_future(async { (self.test_recent_ids_survive_bounded_cache()).await; }).await,
-                        "test_pending_task_cap_and_shutdown" => __xlate_catch_future(async { (self.test_pending_task_cap_and_shutdown()).await; }).await,
-                        "test_settings_view_controls_and_updates" => __xlate_catch_future(async { (self.test_settings_view_controls_and_updates()).await; }).await,
+                        "test_message_creates_thread" => __xlate_ut_catch_future(async { (self.test_message_creates_thread()).await; }).await,
+                        "test_empty_content_uses_fallback_name" => __xlate_ut_catch_future(async { (self.test_empty_content_uses_fallback_name()).await; }).await,
+                        "test_bot_message_is_ignored" => __xlate_ut_catch_future(async { (self.test_bot_message_is_ignored()).await; }).await,
+                        "test_other_channel_is_ignored" => __xlate_ut_catch_future(async { (self.test_other_channel_is_ignored()).await; }).await,
+                        "test_message_with_existing_thread_is_ignored" => __xlate_ut_catch_future(async { (self.test_message_with_existing_thread_is_ignored()).await; }).await,
+                        "test_disabled_is_ignored" => __xlate_ut_catch_future(async { (self.test_disabled_is_ignored()).await; }).await,
+                        "test_failure_is_logged_not_raised" => __xlate_ut_catch_future(async { (self.test_failure_is_logged_not_raised()).await; }).await,
+                        "test_same_message_is_only_created_once" => __xlate_ut_catch_future(async { (self.test_same_message_is_only_created_once()).await; }).await,
+                        "test_missing_thread_permission_is_ignored" => __xlate_ut_catch_future(async { (self.test_missing_thread_permission_is_ignored()).await; }).await,
+                        "test_recent_ids_survive_bounded_cache" => __xlate_ut_catch_future(async { (self.test_recent_ids_survive_bounded_cache()).await; }).await,
+                        "test_pending_task_cap_and_shutdown" => __xlate_ut_catch_future(async { (self.test_pending_task_cap_and_shutdown()).await; }).await,
+                        "test_settings_view_controls_and_updates" => __xlate_ut_catch_future(async { (self.test_settings_view_controls_and_updates()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8356,7 +8356,7 @@ impl AutoThreadTest {
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, "質問です".to_string(), 500);
         { let __mock = (message.create_thread).clone(); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); }
         __xlate_log_capture_begin(Some("core.support.server_assist.features.autothread".to_string()), 40i64);
-        let __ut_res_2 = __xlate_catch_future(async {
+        let __ut_res_2 = __xlate_ut_catch_future(async {
             (crate::core::support::server_assist::features::autothread::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
             (crate::core::support::server_assist::features::autothread::drain()).await;
         }).await;
@@ -8412,7 +8412,7 @@ impl AutoThreadTest {
         __xlate_assert_eq(__XlatePyVal::Int((((first.create_thread).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (second.create_thread).assert_not_awaited();
         (crate::core::support::server_assist::features::autothread::shutdown({ let _ = (()); &serde_json::Value::Null })).await;
-        { let __v = &(crate::core::support::server_assist::features::autothread::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
+        __xlate_assert_false(__XlatePyVal::Set((crate::core::support::server_assist::features::autothread::__global__tasks().lock().unwrap().clone()).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), self.__base.long_message, None);
     }
     pub async fn test_settings_view_controls_and_updates(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autothread::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
@@ -8468,7 +8468,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_message_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_message_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8552,7 +8552,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disabled_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disabled_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8594,7 +8594,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_empty_content_uses_fallback_name()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_empty_content_uses_fallback_name()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8636,7 +8636,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_failure_is_logged_not_raised()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_failure_is_logged_not_raised()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8720,7 +8720,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_creates_thread()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_creates_thread()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8762,7 +8762,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_with_existing_thread_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_with_existing_thread_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8804,7 +8804,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_missing_thread_permission_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_missing_thread_permission_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8846,7 +8846,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_channel_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_channel_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8888,7 +8888,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_pending_task_cap_and_shutdown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_pending_task_cap_and_shutdown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8930,7 +8930,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_recent_ids_survive_bounded_cache()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_recent_ids_survive_bounded_cache()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8972,7 +8972,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_same_message_is_only_created_once()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_same_message_is_only_created_once()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9014,7 +9014,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_settings_view_controls_and_updates()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_settings_view_controls_and_updates()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

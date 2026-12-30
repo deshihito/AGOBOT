@@ -2836,7 +2836,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4181,15 +4181,15 @@ impl RegisterButtonTest {
     pub fn test_normal_panels_have_register_button(&mut self) {
         use crate::core::general::shortcuts::RegisterShortcutButton;
         for panel in self._panels().into_iter() {
-            let mut labels = panel.children.into_iter().map(|c| r#type(c).__name__).collect::<Vec<_>>();
-            __xlate_assert_in(__XlatePyVal::Str(("RegisterShortcutButton").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string())).collect()), self.__base.long_message, Some(format!("{}", r#type(panel).__name__)));
-            __xlate_assert_not_in(__XlatePyVal::Str(("ShortcutCommitButton").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string())).collect()), self.__base.long_message, Some(format!("{}", r#type(panel).__name__)));
+            let mut labels = panel.children.into_iter().map(|c| todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).collect::<Vec<_>>();
+            __xlate_assert_in(__XlatePyVal::Str(("RegisterShortcutButton").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string())).collect()), self.__base.long_message, Some(format!("{}", todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))));
+            __xlate_assert_not_in(__XlatePyVal::Str(("ShortcutCommitButton").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string())).collect()), self.__base.long_message, Some(format!("{}", todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))));
         }
     }
     pub fn test_shortcut_mode_panels_keep_commit_button(&mut self) {
         // UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralPanel (tests/test_nav_opt_shortcut_register.py:23:8)
         let mut panel = GeneralPanel::new((), (), true, (), (), ());
-        let mut labels = panel.clone().get_children().iter().map(|c| (r#type((*c)).__name__).clone()).collect::<Vec<_>>();
+        let mut labels = panel.clone().get_children().iter().map(|c| (todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).clone()).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("ShortcutCommitButton").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("RegisterShortcutButton").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string())).collect()), self.__base.long_message, None);
     }

@@ -790,8 +790,18 @@ pub use crate::core::support::ticket::cog::get_ticket_settings;
 pub use crate::core::support::ticket::cog::_ticket_embed;
 pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
+pub use crate::core::support::ticket::cog::TicketModeSelect;
+pub use crate::core::support::ticket::cog::TicketChannelSelect;
+pub use crate::core::support::ticket::cog::TicketCategorySelect;
+pub use crate::core::support::ticket::cog::TicketViewerRoleSelect;
+pub use crate::core::support::ticket::cog::TicketAdvancedButton;
+pub use crate::core::support::ticket::cog::TicketSettingsView;
+pub use crate::core::support::ticket::cog::TicketIdsModal;
+pub use crate::core::support::ticket::cog::TicketTypesModal;
+pub use crate::core::support::ticket::cog::TicketTranscriptChannelSelect;
+pub use crate::core::support::ticket::cog::TicketAdvancedSettingsView;
+pub use crate::core::support::ticket::cog::TicketAssignView;
 pub use crate::core::support::ticket::cog::TicketCog;
-// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;
@@ -857,7 +867,7 @@ pub fn __data__ALLSTATS_NAMES() -> &'static HashSet<String> {
 pub fn __getattr__(name: String) -> Value {
     if __data__ALLSTATS_NAMES().contains((name).as_str()) {
         let mut _module = importlib.import_module("core.support.allstats.cog");
-        return getattr(_module, name);
+        return todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
     }
     __xlate_raise("AttributeError", format!("{}", format!("module {} has no attribute {}", __xlate_repr_str(&"cogs.support".to_string()), __xlate_repr_str(&name))));
 }

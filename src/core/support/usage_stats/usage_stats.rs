@@ -1916,7 +1916,7 @@ impl UsageStatsStore {
         { let __s = &serde_json::to_string(&payload).unwrap(); std::fs::write(&tmp, __s).unwrap(); __s.chars().count() as i64 };
         std::fs::rename(&tmp, &self._path).unwrap();
     }
-    pub fn _maybe_flush(&self) {
+    pub fn _maybe_flush(&mut self) {
         if (self._dirty >= self._flush_every || ((self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval))) {
             {
                 __xlate_install_exc_hook();
@@ -1990,10 +1990,10 @@ impl UsageStatsStore {
         drop(__lock_5);
         self._maybe_flush();
     }
-    pub fn record_command(&self, name: String, now: Option<__XlateDatetime>) {
+    pub fn record_command(&mut self, name: String, now: Option<__XlateDatetime>) {
         self._record("commands".to_string(), name, Some(now.clone().unwrap()));
     }
-    pub fn record_action(&self, action_id: String, now: Option<__XlateDatetime>) {
+    pub fn record_action(&mut self, action_id: String, now: Option<__XlateDatetime>) {
         self._record("actions".to_string(), action_id, Some(now.clone().unwrap()));
     }
     pub fn reset(&mut self, now: Option<__XlateDatetime>) {

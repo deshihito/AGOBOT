@@ -1369,7 +1369,7 @@ pub async fn record_safely(guild_id: Option<i64>, user_id: Option<i64>, action_i
             }
             if __xlate_value_compare("is", &store, &{ let _ = (()); serde_json::Value::Null }) {
                 // project import `core.support` resolved via crate::
-                store = crate::core::support::guild_settings::get_store();
+                store = serde_json::to_value(&(crate::core::support::guild_settings::get_store())).unwrap();
             }
             (record(store, ((guild_id.unwrap()) as i64), ((user_id.unwrap()) as i64), action_id)).await;
             None
@@ -1410,12 +1410,12 @@ pub async fn record_safely(guild_id: Option<i64>, user_id: Option<i64>, action_i
     }
 }
 
-pub fn __global__background_tasks() -> &'static std::sync::Mutex<HashSet<Task>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Task>>> = std::sync::OnceLock::new();
+pub fn __global__background_tasks() -> &'static std::sync::Mutex<HashSet<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
-pub fn record_safely_in_background(guild_id: Option<i64>, user_id: Option<i64>, action_id: String, store: &Value) -> Option<Task> {
+pub fn record_safely_in_background(guild_id: Option<i64>, user_id: Option<i64>, action_id: String, store: &Value) -> Option<Value> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/general/action_usage.py:157:4)
     let mut task = r#loop.create_task(record_safely(guild_id, user_id, action_id, store));
     { let __ga0 = task; let mut __g = __global__background_tasks().lock().unwrap(); { __g.insert(__ga0); } };

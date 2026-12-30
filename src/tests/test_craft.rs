@@ -3414,7 +3414,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6973,15 +6973,15 @@ impl RecipeDefinitionTest {
         __xlate_assert_false(__xlate_py_binop("&", __XlatePyVal::Set((public_keys).iter().map(|__pyv_34| { let __pyt_35 = (__pyv_34); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_35.0).to_string()), __XlatePyVal::Str((&__pyt_35.1).to_string())]) }).collect()), __XlatePyVal::Set((hidden_keys).iter().map(|__pyv_38| { let __pyt_39 = (__pyv_38); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_39.0).to_string()), __XlatePyVal::Str((&__pyt_39.1).to_string())]) }).collect())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_builtin("len", vec![__XlatePyVal::Set((public_keys).iter().map(|__pyv_48| { let __pyt_49 = (__pyv_48); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_49.0).to_string()), __XlatePyVal::Str((&__pyt_49.1).to_string())]) }).collect())]), __xlate_py_builtin("len", vec![__XlatePyVal::Set((hidden_keys).iter().map(|__pyv_54| { let __pyt_55 = (__pyv_54); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_55.0).to_string()), __XlatePyVal::Str((&__pyt_55.1).to_string())]) }).collect())])), __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::workshop::craft::__data_RECIPES()).iter().map(|__pyv_58| __xlate_py_from_json((__pyv_58))).collect())]), self.__base.long_message, None);
         for key in hidden_keys.iter().cloned() {
-            { let __v = match &(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")) { Some(__pyv_60) => __xlate_py_from_json((__pyv_60)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+            { let __v = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         }
     }
     pub fn test_ago_core_only_comes_from_upper_tier_inputs(&mut self) {
         let mut upper = std::collections::HashSet::from(["reinforced_frame".to_string(), "reinforced_alloy".to_string(), "mystery_crystal".to_string(), "precision_parts".to_string(), "computing_unit".to_string(), "ago_core".to_string()]);
         let mut producers = crate::core::general::workshop::craft::__data_RECIPES().iter().filter(|recipe| { let __v = &(((**recipe)).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|row| __xlate_value_compare("==", &{ let __v = &(row); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&("ago_core")).unwrap()))).map(|recipe| ((*recipe)).clone()).collect::<Vec<_>>();
-        __xlate_assert_true(__XlatePyVal::List((producers).iter().map(|__pyv_62| __xlate_py_from_json((__pyv_62))).collect()), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::List((producers).iter().map(|__pyv_61| __xlate_py_from_json((__pyv_61))).collect()), self.__base.long_message, None);
         for recipe in producers.iter().cloned() {
-            __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_64 = __xlate_py_set_of(__xlate_py_subscript(__xlate_py_from_json(&(recipe)), __XlatePyVal::Str(("inputs").to_string()))); let __pyc_67 = __XlatePyVal::Set((upper).iter().map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string())).collect()); __xlate_py_compare("<=", &__pyc_64, &__pyc_67) }), self.__base.long_message, Some(__str_of(&recipe)));
+            __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_63 = __xlate_py_set_of(__xlate_py_subscript(__xlate_py_from_json(&(recipe)), __XlatePyVal::Str(("inputs").to_string()))); let __pyc_66 = __XlatePyVal::Set((upper).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()); __xlate_py_compare("<=", &__pyc_63, &__pyc_66) }), self.__base.long_message, Some(__str_of(&recipe)));
         }
         __xlate_assert_in(__XlatePyVal::Str(("ago_core").to_string()), __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())), __XlatePyVal::Str(("ago_core").to_string())), __XlatePyVal::Str(("kind").to_string())), __XlatePyVal::Str(("collectible").to_string()), self.__base.long_message, None);
@@ -7030,66 +7030,66 @@ impl ExecuteCraftTest {
         __errs
     }
     pub fn test_craft_consumes_inputs_and_adds_outcome(&mut self) {
-        let __td_68 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_68.name();
+        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_67.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         let mut recipe = crate::core::general::workshop::craft::find_recipe("scrap".to_string(), "scrap".to_string());
-        __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())), __XlatePyVal::Set(({ let __v = &(((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| { let __v = &(row); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_70| __xlate_py_from_json((__pyv_70))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())), __XlatePyVal::Set(({ let __v = &(((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| { let __v = &(row); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_69| __xlate_py_from_json((__pyv_69))).collect()), self.__base.long_message, None);
         let mut expected = __xlate_value_binop("+", &serde_json::to_value(&(2 - 2)).unwrap(), &if __xlate_value_compare("==", &(result).get("item").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item"))).clone(), &serde_json::to_value(&("scrap")).unwrap()) { (result).get("count").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count"))).clone() } else { serde_json::to_value(&(0)).unwrap() });
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "scrap".to_string(), { None }))) as i128), __xlate_py_from_json(&(expected)), self.__base.long_message, None);
         if __xlate_value_compare("!=", &(result).get("item").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item"))).clone(), &serde_json::to_value(&("scrap")).unwrap()) {
             __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), __str_of(&((result).get("item").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item"))).clone())), { None }))) as i128), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("count").to_string())), self.__base.long_message, None);
         }
-        __td_68.exit();
+        __td_67.exit();
     }
     pub fn test_same_material_pair_needs_two(&mut self) {
-        let __td_71 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_71.name();
+        let __td_70 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_70.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
-        let __ut_res_72 = __xlate_catch(|| {
+        let __ut_res_71 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         });
-        let _ = __xlate_check_raises(__ut_res_72, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_71, "ItemError", "ItemError", None, self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __td_71.exit();
+        __td_70.exit();
     }
     pub fn test_insufficient_materials_change_nothing(&mut self) {
-        let __td_73 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_73.name();
+        let __td_72 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_72.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
-        let __ut_res_74 = __xlate_catch(|| {
+        let __ut_res_73 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "metal_piece".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         });
-        let _ = __xlate_check_raises(__ut_res_74, "ItemError", "ItemError", None, self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Dict((store.inventory("1".to_string(), { None })).iter().map(|(__pyk_77, __pyv_78)| (__XlatePyVal::Str((__pyk_77).to_string()), __XlatePyVal::Int((*(__pyv_78)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("scrap").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __td_73.exit();
+        let _ = __xlate_check_raises(__ut_res_73, "ItemError", "ItemError", None, self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Dict((store.inventory("1".to_string(), { None })).iter().map(|(__pyk_76, __pyv_77)| (__XlatePyVal::Str((__pyk_76).to_string()), __XlatePyVal::Int((*(__pyv_77)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("scrap").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __td_72.exit();
     }
     pub fn test_unknown_combination_changes_nothing(&mut self) {
-        let __td_79 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_79.name();
+        let __td_78 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_78.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
         store.add("1".to_string(), "fee_pass".to_string(), 1, { None }, { None });
-        let __ut_res_80 = __xlate_catch(|| {
+        let __ut_res_79 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "fee_pass".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         });
-        let _ = __xlate_check_raises(__ut_res_80, "ItemError", "ItemError", None, self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Dict((store.inventory("1".to_string(), { None })).iter().map(|(__pyk_83, __pyv_84)| (__XlatePyVal::Str((__pyk_83).to_string()), __XlatePyVal::Int((*(__pyv_84)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("scrap").to_string()), __XlatePyVal::Int(((1)) as i128)), (__XlatePyVal::Str(("fee_pass").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __td_79.exit();
+        let _ = __xlate_check_raises(__ut_res_79, "ItemError", "ItemError", None, self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Dict((store.inventory("1".to_string(), { None })).iter().map(|(__pyk_82, __pyv_83)| (__XlatePyVal::Str((__pyk_82).to_string()), __XlatePyVal::Int((*(__pyv_83)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("scrap").to_string()), __XlatePyVal::Int(((1)) as i128)), (__XlatePyVal::Str(("fee_pass").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __td_78.exit();
     }
     pub fn test_hidden_recipe_can_be_crafted(&mut self) {
-        let __td_85 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_85.name();
+        let __td_84 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_84.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "gold_scrap".to_string(), 2, { None }, { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "gold_scrap".to_string(), "gold_scrap".to_string(), Some(__XlateRandom::new_seeded(3)), { None }, 1.0);
         __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())), __XlatePyVal::Set(vec![__XlatePyVal::Str(("mystery_crystal").to_string()), __XlatePyVal::Str(("gold_scrap").to_string()), __XlatePyVal::Str(("scrap").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "gold_scrap".to_string(), { None }))) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((2)) as i128)), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_86 = __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())); let __pyc_87 = __XlatePyVal::Str(("gold_scrap").to_string()); __xlate_py_compare("==", &__pyc_86, &__pyc_87) }))) { __XlatePyVal::Int(((1)) as i128) } else { __XlatePyVal::Int(((0)) as i128) }), self.__base.long_message, None);
-        __td_85.exit();
+        __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "gold_scrap".to_string(), { None }))) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((2)) as i128)), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_85 = __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())); let __pyc_86 = __XlatePyVal::Str(("gold_scrap").to_string()); __xlate_py_compare("==", &__pyc_85, &__pyc_86) }))) { __XlatePyVal::Int(((1)) as i128) } else { __XlatePyVal::Int(((0)) as i128) }), self.__base.long_message, None);
+        __td_84.exit();
     }
     pub fn test_rolls_stay_within_table(&mut self) {
         let mut recipe = crate::core::general::workshop::craft::find_recipe("reinforced_frame".to_string(), "reinforced_alloy".to_string());
@@ -7097,7 +7097,7 @@ impl ExecuteCraftTest {
         let mut rng = __XlateRandom::new_seeded(1234);
         for _ in 0..500 {
             let (mut item_id, mut count) = crate::core::general::workshop::craft::roll_outcome(&(serde_json::to_value(&(recipe)).unwrap()), rng, 1.0);
-            __xlate_assert_in(__XlatePyVal::Str((item_id).to_string()), __XlatePyVal::Set((allowed).iter().map(|__pyv_89| __xlate_py_from_json((__pyv_89))).collect()), self.__base.long_message, None);
+            __xlate_assert_in(__XlatePyVal::Str((item_id).to_string()), __XlatePyVal::Set((allowed).iter().map(|__pyv_88| __xlate_py_from_json((__pyv_88))).collect()), self.__base.long_message, None);
             __xlate_assert_eq(__XlatePyVal::Int(((count)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         }
     }
@@ -7160,8 +7160,8 @@ impl CommissionBoostTest {
         let mut recipe = crate::core::general::workshop::craft::find_recipe("scrap".to_string(), "scrap".to_string());
         let mut first = { let __v = &({ let __v = &(((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         let mut last = { let __v = &({ let __v = &(((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let __i: i64 = (-1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
-        __xlate_assert_eq(__xlate_py_subscript({ let __pyt_92 = (crate::core::general::workshop::craft::roll_outcome(&(serde_json::to_value(&(recipe)).unwrap()), _FixedRandom::new(0.0), 1.0)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_92.0).to_string()), __XlatePyVal::Int((*(&__pyt_92.1)) as i128)]) }, __XlatePyVal::Int(((0)) as i128)), __xlate_py_from_json(&(first)), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript({ let __pyt_95 = (crate::core::general::workshop::craft::roll_outcome(&(serde_json::to_value(&(recipe)).unwrap()), _FixedRandom::new(0.999999), 1.0)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_95.0).to_string()), __XlatePyVal::Int((*(&__pyt_95.1)) as i128)]) }, __XlatePyVal::Int(((0)) as i128)), __xlate_py_from_json(&(last)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript({ let __pyt_91 = (crate::core::general::workshop::craft::roll_outcome(&(serde_json::to_value(&(recipe)).unwrap()), _FixedRandom::new(0.0), 1.0)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_91.0).to_string()), __XlatePyVal::Int((*(&__pyt_91.1)) as i128)]) }, __XlatePyVal::Int(((0)) as i128)), __xlate_py_from_json(&(first)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript({ let __pyt_94 = (crate::core::general::workshop::craft::roll_outcome(&(serde_json::to_value(&(recipe)).unwrap()), _FixedRandom::new(0.999999), 1.0)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_94.0).to_string()), __XlatePyVal::Int((*(&__pyt_94.1)) as i128)]) }, __XlatePyVal::Int(((0)) as i128)), __xlate_py_from_json(&(last)), self.__base.long_message, None);
     }
     pub fn test_boosted_rolls_produce_more_rare_results(&mut self) {
         let mut recipe = crate::core::general::workshop::craft::find_recipe("metal_piece".to_string(), "metal_piece".to_string());

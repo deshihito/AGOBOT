@@ -655,8 +655,8 @@ impl ServerAssistCog {
         }
         for module in self.modules.as_object().unwrap().values() {
             for name in { let __t = (("register_views".to_string(), "start_tasks".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-                let mut hook = getattr(module, name, ());
-                if { let _ = &hook; false } {
+                let mut hook = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+                if callable(match hook {}) {
                     {
                         __xlate_install_exc_hook();
                         let mut __try_ret_9: Option<()> = None;
@@ -821,8 +821,8 @@ impl ServerAssistCog {
             }
         }
         for (key, module) in self.modules.as_object().unwrap().iter() {
-            let mut callback = getattr(module, hook, ());
-            if { let _ = (callback); true } {
+            let mut callback = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if match callback {} {
                 continue;
             }
             {

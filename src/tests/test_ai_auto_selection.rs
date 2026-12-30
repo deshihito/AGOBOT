@@ -1299,7 +1299,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4850,12 +4850,12 @@ impl AiAutoSelectionTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_ai_uses_router_for_auto_selection" => __xlate_catch_future(async { (self.test_ai_uses_router_for_auto_selection()).await; }).await,
-                        "test_ai_defaults_to_deepai_code" => __xlate_catch_future(async { (self.test_ai_defaults_to_deepai_code()).await; }).await,
-                        "test_ai_bare_saved_model_falls_back_to_deepai_default" => __xlate_catch_future(async { (self.test_ai_bare_saved_model_falls_back_to_deepai_default()).await; }).await,
-                        "test_general_picker_has_one_auto_model" => __xlate_catch_future(async { (self.test_general_picker_has_one_auto_model()).await; }).await,
-                        "test_ai_uses_selected_omnirush_cli_model" => __xlate_catch_future(async { (self.test_ai_uses_selected_omnirush_cli_model()).await; }).await,
-                        "test_general_picker_adds_only_official_omnirush_models_when_cli_exists" => __xlate_catch_future(async { (self.test_general_picker_adds_only_official_omnirush_models_when_cli_exists()).await; }).await,
+                        "test_ai_uses_router_for_auto_selection" => __xlate_ut_catch_future(async { (self.test_ai_uses_router_for_auto_selection()).await; }).await,
+                        "test_ai_defaults_to_deepai_code" => __xlate_ut_catch_future(async { (self.test_ai_defaults_to_deepai_code()).await; }).await,
+                        "test_ai_bare_saved_model_falls_back_to_deepai_default" => __xlate_ut_catch_future(async { (self.test_ai_bare_saved_model_falls_back_to_deepai_default()).await; }).await,
+                        "test_general_picker_has_one_auto_model" => __xlate_ut_catch_future(async { (self.test_general_picker_has_one_auto_model()).await; }).await,
+                        "test_ai_uses_selected_omnirush_cli_model" => __xlate_ut_catch_future(async { (self.test_ai_uses_selected_omnirush_cli_model()).await; }).await,
+                        "test_general_picker_adds_only_official_omnirush_models_when_cli_exists" => __xlate_ut_catch_future(async { (self.test_general_picker_adds_only_official_omnirush_models_when_cli_exists()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
