@@ -1445,7 +1445,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -2790,13 +2790,13 @@ impl EmojisCatalogTest {
         __errs
     }
     pub fn test_all_portal_emojis_defined(&mut self) {
-        let mut values = vars(emojis).values().into_iter().filter(|v| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|v| v).collect::<Vec<_>>();
-        let mut joined = values.join("\n");
+        let mut values = todo!("UNIMPLEMENTED: method `values` has no rule");
+        let mut joined = match values {};
         for (name, emoji_id) in PORTAL.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
-            __xlate_assert_in(__XlatePyVal::Str((format!("<:{}:{}>", name, emoji_id)).to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, Some(format!("{}", name)));
+            __xlate_assert_in(__XlatePyVal::Str((format!("<:{}:{}>", name, emoji_id)).to_string()), match joined {}, self.__base.long_message, Some(format!("{}", name)));
         }
         for (name, emoji_id) in PORTAL_ANIMATED.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
-            __xlate_assert_in(__XlatePyVal::Str((format!("<a:{}:{}>", name, emoji_id)).to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, Some(format!("{}", name)));
+            __xlate_assert_in(__XlatePyVal::Str((format!("<a:{}:{}>", name, emoji_id)).to_string()), match joined {}, self.__base.long_message, Some(format!("{}", name)));
         }
     }
     pub fn test_existing_constants_unchanged(&mut self) {
@@ -2811,8 +2811,11 @@ impl EmojisCatalogTest {
     }
     pub fn test_constant_format(&mut self) {
         let mut pat = __XlatePattern::new(&"^<a?:[A-Za-z0-9_]+:[0-9]+>$");
-        for (name, value) in vars(emojis).iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
-            if (name.startswith("_") || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        {
+            let __never_0 = todo!("UNIMPLEMENTED: dynamic `vars` has no Rust equivalent").iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>();
+            let mut name = match __never_0 {};
+            let mut value = match __never_0 {};
+            if (match name {} || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                 continue;
             }
             todo!("UNIMPLEMENTED: assertRegex: argument type cannot be proven for assertion comparison");

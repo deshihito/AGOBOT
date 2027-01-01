@@ -1866,7 +1866,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5578,10 +5578,10 @@ impl OnMessageAutomationTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_contains_rule_reacts_and_replies" => __xlate_catch_future(async { (self.test_contains_rule_reacts_and_replies()).await; }).await,
-                        "test_rule_without_reaction_does_not_react" => __xlate_catch_future(async { (self.test_rule_without_reaction_does_not_react()).await; }).await,
-                        "test_bad_reaction_does_not_block_reply" => __xlate_catch_future(async { (self.test_bad_reaction_does_not_block_reply()).await; }).await,
-                        "test_exact_and_contains_same_trigger_coexist" => __xlate_catch_future(async { (self.test_exact_and_contains_same_trigger_coexist()).await; }).await,
+                        "test_contains_rule_reacts_and_replies" => __xlate_ut_catch_future(async { (self.test_contains_rule_reacts_and_replies()).await; }).await,
+                        "test_rule_without_reaction_does_not_react" => __xlate_ut_catch_future(async { (self.test_rule_without_reaction_does_not_react()).await; }).await,
+                        "test_bad_reaction_does_not_block_reply" => __xlate_ut_catch_future(async { (self.test_bad_reaction_does_not_block_reply()).await; }).await,
+                        "test_exact_and_contains_same_trigger_coexist" => __xlate_ut_catch_future(async { (self.test_exact_and_contains_same_trigger_coexist()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6017,7 +6017,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bad_reaction_does_not_block_reply()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bad_reaction_does_not_block_reply()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6059,7 +6059,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_contains_rule_reacts_and_replies()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_contains_rule_reacts_and_replies()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6101,7 +6101,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exact_and_contains_same_trigger_coexist()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exact_and_contains_same_trigger_coexist()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6143,7 +6143,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_rule_without_reaction_does_not_react()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_rule_without_reaction_does_not_react()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

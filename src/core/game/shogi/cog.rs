@@ -4570,13 +4570,13 @@ pub fn __data_SHOGI_VALUES() -> &'static HashMap<PieceType, i64> {
 
 // UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): game, difficulty (core/game/shogi/cog.py:130:0)
 
-pub fn __global__SHOGI_BG_CACHE() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__SHOGI_BG_CACHE() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn _shogi_background() -> __XlateImage {
-    if { let _ = (__global__SHOGI_BG_CACHE().lock().unwrap().clone()); true } {
+    if __global__SHOGI_BG_CACHE().lock().unwrap().clone().is_none() {
         let mut top = (250, 236, 205);
         let mut bottom = (238, 214, 160);
         let mut strip = __XlateImage::new("RGB", (1), (__data_IMG_H()), __XlatePilColor::Int(0));
@@ -4595,7 +4595,7 @@ pub fn _shogi_background() -> __XlateImage {
         match draw {};
         *__global__SHOGI_BG_CACHE().lock().unwrap() = match img {};
     }
-    todo!("UNIMPLEMENTED: method `copy` has no rule")
+    ((__global__SHOGI_BG_CACHE().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'copy'")).clone()
 }
 
 pub const _PIECE_BASE_W: i64 = 248;
@@ -4890,7 +4890,7 @@ impl Shogi {
         crate::core::game::hub::game_restore::save_session("shogi".to_string(), ((s.channel_id).clone().unwrap()).as_i64().unwrap(), (s.guild_id).clone().map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shogi/cog.py:856:4)
-    pub async fn restore_after_restart(&self) {
+    pub async fn restore_after_restart(&mut self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("shogi".to_string());
         for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;

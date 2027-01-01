@@ -2758,9 +2758,9 @@ pub fn extract_urls(text: String) -> Vec<String> {
 
 pub fn _is_public_ip(value: String) -> bool {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (addr) escape into enclosing scope (core/general/ai/ai_context.py:130:4)
-    let mut mapped = getattr(addr, "ipv4_mapped", ());
-    if { let _ = (mapped); false } {
-        let mut addr = mapped;
+    let mut mapped = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    if match mapped {} {
+        let mut addr = match mapped {};
     }
     (addr.is_global && !(addr.is_multicast))
 }
@@ -3145,9 +3145,9 @@ pub fn _message_text(message: &Value) -> String {
         }
     }
     if __truthy(&(message.get("attachments").cloned().unwrap_or(serde_json::Value::Null))) {
-        parts.push(serde_json::to_value(&(format!("{}{}", format!("{}{}", "（添付: ", ({ let __v = &(__xlate_slice_value(&message.get("attachments").cloned().unwrap_or(serde_json::Value::Null), None, Some(5 as i64), None)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|item| item.get("filename").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>().join(", ")), "）"))).unwrap());
+        parts.push(serde_json::to_value(&(format!("{}{}", format!("{}{}", "（添付: ", (({ let __v = &(__xlate_slice_value(&message.get("attachments").cloned().unwrap_or(serde_json::Value::Null), None, Some(5 as i64), None)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|item| item.get("filename").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(", ")), "）"))).unwrap());
     }
-    _sanitize((parts.iter().cloned().filter(|part| __truthy(&(part))).map(|part| part)).collect::<Vec<_>>().join(" ").replace("\n", " ").trim().to_string())
+    _sanitize(((parts.iter().cloned().filter(|part| __truthy(&(part))).map(|part| part)).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(" ").replace("\n", " ").trim().to_string())
 }
 
 pub fn _line(message: &Value) -> String {

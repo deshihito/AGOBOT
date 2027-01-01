@@ -2332,10 +2332,11 @@ pub fn _rank_of(elapsed: f64, rows: Vec<Value>, slowest: bool) -> i64 {
 
 // UNIMPLEMENTED: function `_human_voice_states` has unannotated parameter(s): guild (core/game/sokunuke_rta/cog.py:157:0)
 
+#[derive(Clone)]
 pub struct SokuNukeRta {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub _locks: HashMap<i64, Lock>,
+    pub _locks: HashMap<i64, Value>,
 }
 impl SokuNukeRta {
     pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("SokuNukeRta".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![serde_json::Value::String("on_member_join".to_string()), serde_json::Value::String("on_member_remove".to_string()), serde_json::Value::String("on_voice_state_update".to_string())])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), _locks: std::collections::HashMap::new() } }
@@ -2348,7 +2349,7 @@ impl SokuNukeRta {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "SokuNukeRta".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub fn _lock(&mut self, guild_id: i64) -> Lock {
+    pub fn _lock(&mut self, guild_id: i64) -> Value {
         self._locks.entry(guild_id).or_insert(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")).clone()
     }
     pub async fn _get_settings(&self, guild_id: i64) -> Value {

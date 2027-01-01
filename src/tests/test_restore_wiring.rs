@@ -2388,7 +2388,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5916,9 +5916,9 @@ pub fn restore_capable_game_cogs() -> Value {
     let mut found = serde_json::Value::Object(vec![].into_iter().collect());
     for (label, module_path) in { let __t = (crate::cogs::game::_FEATURE_MODULES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone(), __t.11.clone(), __t.12.clone(), __t.13.clone(), __t.14.clone(), __t.15.clone(), __t.16.clone(), __t.17.clone(), __t.18.clone(), __t.19.clone(), __t.20.clone(), __t.21.clone(), __t.22.clone(), __t.23.clone(), __t.24.clone(), __t.25.clone(), __t.26.clone(), __t.27.clone(), __t.28.clone(), __t.29.clone(), __t.30.clone(), __t.31.clone(), __t.32.clone(), __t.33.clone(), __t.34.clone(), __t.35.clone(), __t.36.clone(), __t.37.clone(), __t.38.clone(), __t.39.clone(), __t.40.clone(), __t.41.clone(), __t.42.clone(), __t.43.clone(), __t.44.clone(), __t.45.clone(), __t.46.clone(), __t.47.clone(), __t.48.clone(), __t.49.clone(), __t.50.clone(), __t.51.clone(), __t.52.clone(), __t.53.clone(), __t.54.clone(), __t.55.clone(), __t.56.clone()].into_iter() } {
         let mut module = importlib.import_module(module_path);
-        let mut names = vars(module).values().into_iter().filter(|obj| (inspect.isclass(obj) && issubclass(obj, commands.Cog) && obj.__module__ == module.__name__ && hasattr(obj, "restore_after_restart"))).map(|obj| obj.__name__).collect::<Vec<_>>();
-        if names {
-            found[label] = serde_json::to_value(&(names)).unwrap();
+        let mut names = todo!("UNIMPLEMENTED: method `values` has no rule");
+        if match names {} {
+            found[label] = { let _ = (match names {}); serde_json::Value::Null };
         }
     }
     found

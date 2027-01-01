@@ -2064,7 +2064,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -3472,9 +3472,9 @@ pub async fn load_offline_bot() -> (__XlateBot, Value) {
             continue;
         }
         // UNIMPLEMENTED: `with` context manager is unsupported (tools/export_commands.py:121:8)
-        let mut failed = getattr(sys.modules.get(format!("cogs.{}", module)), "FAILED_FEATURES", ());
-        if { let _ = (failed); false } {
-            __xlate_raise("RuntimeError", format!("{}", format!("cogs.{}: 読み込めなかった機能があります: {}", module, failed)));
+        let mut failed = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match failed {} {
+            __xlate_raise("RuntimeError", format!("{}", format!("cogs.{}: 読み込めなかった機能があります: {}", module, match failed {})));
         }
     }
     (bot, skipped)

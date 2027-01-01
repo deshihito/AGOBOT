@@ -1310,7 +1310,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4853,15 +4853,15 @@ impl LogsCommandTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_missing_buffer_reports_error" => __xlate_catch_future(async { (self.test_missing_buffer_reports_error()).await; }).await,
-                        "test_empty_buffer" => __xlate_catch_future(async { (self.test_empty_buffer()).await; }).await,
-                        "test_nonpositive_line_count_rejected" => __xlate_catch_future(async { (self.test_nonpositive_line_count_rejected()).await; }).await,
-                        "test_invalid_level_rejected" => __xlate_catch_future(async { (self.test_invalid_level_rejected()).await; }).await,
-                        "test_latest_lines_selected" => __xlate_catch_future(async { (self.test_latest_lines_selected()).await; }).await,
-                        "test_level_filter_is_case_insensitive" => __xlate_catch_future(async { (self.test_level_filter_is_case_insensitive()).await; }).await,
-                        "test_level_with_no_matches" => __xlate_catch_future(async { (self.test_level_with_no_matches()).await; }).await,
-                        "test_code_fence_is_escaped" => __xlate_catch_future(async { (self.test_code_fence_is_escaped()).await; }).await,
-                        "test_all_logs_file_attached" => __xlate_catch_future(async { (self.test_all_logs_file_attached()).await; }).await,
+                        "test_missing_buffer_reports_error" => __xlate_ut_catch_future(async { (self.test_missing_buffer_reports_error()).await; }).await,
+                        "test_empty_buffer" => __xlate_ut_catch_future(async { (self.test_empty_buffer()).await; }).await,
+                        "test_nonpositive_line_count_rejected" => __xlate_ut_catch_future(async { (self.test_nonpositive_line_count_rejected()).await; }).await,
+                        "test_invalid_level_rejected" => __xlate_ut_catch_future(async { (self.test_invalid_level_rejected()).await; }).await,
+                        "test_latest_lines_selected" => __xlate_ut_catch_future(async { (self.test_latest_lines_selected()).await; }).await,
+                        "test_level_filter_is_case_insensitive" => __xlate_ut_catch_future(async { (self.test_level_filter_is_case_insensitive()).await; }).await,
+                        "test_level_with_no_matches" => __xlate_ut_catch_future(async { (self.test_level_with_no_matches()).await; }).await,
+                        "test_code_fence_is_escaped" => __xlate_ut_catch_future(async { (self.test_code_fence_is_escaped()).await; }).await,
+                        "test_all_logs_file_attached" => __xlate_ut_catch_future(async { (self.test_all_logs_file_attached()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4906,28 +4906,28 @@ impl LogsCommandTests {
         let mut sent = match __never_12 {};
         match cog {};
         let mut content = match sent {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("最新 2 件 / 保持 5 件").to_string()), match content {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("[WARNING] 注意").to_string()), match content {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("[ERROR] また壊れた").to_string()), match content {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("起動しました").to_string()), match content {}, self.__base.long_message, None);
     }
     pub async fn test_level_filter_is_case_insensitive(&mut self) {
+        let __never_13 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_13 {};
+        let mut ctx = match __never_13 {};
+        let mut sent = match __never_13 {};
+        match cog {};
+        let mut content = match sent {};
+        __xlate_assert_in(__XlatePyVal::Str(("重要度: ERROR").to_string()), match content {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("保持 2 件").to_string()), match content {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("何か壊れた").to_string()), match content {}, self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("[INFO]").to_string()), match content {}, self.__base.long_message, None);
+    }
+    pub async fn test_level_with_no_matches(&mut self) {
         let __never_14 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let mut cog = match __never_14 {};
         let mut ctx = match __never_14 {};
         let mut sent = match __never_14 {};
-        match cog {};
-        let mut content = match sent {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_level_with_no_matches(&mut self) {
-        let __never_15 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        let mut cog = match __never_15 {};
-        let mut ctx = match __never_15 {};
-        let mut sent = match __never_15 {};
         match cog {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -4939,14 +4939,14 @@ impl LogsCommandTests {
         __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str((content).to_string()), "count", vec![__XlatePyVal::Str(("```").to_string())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_all_logs_file_attached(&mut self) {
-        let __never_16 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        let mut cog = match __never_16 {};
-        let mut ctx = match __never_16 {};
-        let mut sent = match __never_16 {};
+        let __never_15 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_15 {};
+        let mut ctx = match __never_15 {};
+        let mut sent = match __never_15 {};
         match cog {};
         let mut kwargs = match sent {};
         let mut attached = match kwargs {};
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        { let __v = match attached {}; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -4979,7 +4979,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_all_logs_file_attached()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_all_logs_file_attached()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5017,7 +5017,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_code_fence_is_escaped()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_code_fence_is_escaped()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5055,7 +5055,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_empty_buffer()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_empty_buffer()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5093,7 +5093,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_invalid_level_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_invalid_level_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5131,7 +5131,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_latest_lines_selected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_latest_lines_selected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5169,7 +5169,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_level_filter_is_case_insensitive()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_level_filter_is_case_insensitive()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5207,7 +5207,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_level_with_no_matches()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_level_with_no_matches()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5245,7 +5245,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_missing_buffer_reports_error()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_missing_buffer_reports_error()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5283,7 +5283,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_nonpositive_line_count_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_nonpositive_line_count_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

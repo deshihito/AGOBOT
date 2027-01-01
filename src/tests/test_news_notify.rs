@@ -4840,7 +4840,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8483,7 +8483,7 @@ impl NewsSettingsTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_setup_guild" => __xlate_catch_future(async { (self._setup_guild()).await; }).await,
+                        "_setup_guild" => __xlate_ut_catch_future(async { (self._setup_guild()).await; }).await,
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
                         "test_normalization" => __xlate_catch(|| { self.test_normalization(); }),
                         _ => Ok(()),
@@ -8594,10 +8594,10 @@ impl PollTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_enable" => __xlate_catch_future(async { (self._enable(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_first_poll_seeds_only" => __xlate_catch_future(async { (self.test_first_poll_seeds_only()).await; }).await,
-                        "test_new_article_posted_once" => __xlate_catch_future(async { (self.test_new_article_posted_once()).await; }).await,
-                        "test_disabled_guild_skipped" => __xlate_catch_future(async { (self.test_disabled_guild_skipped()).await; }).await,
+                        "_enable" => __xlate_ut_catch_future(async { (self._enable(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_first_poll_seeds_only" => __xlate_ut_catch_future(async { (self.test_first_poll_seeds_only()).await; }).await,
+                        "test_new_article_posted_once" => __xlate_ut_catch_future(async { (self.test_new_article_posted_once()).await; }).await,
+                        "test_disabled_guild_skipped" => __xlate_ut_catch_future(async { (self.test_disabled_guild_skipped()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8722,8 +8722,8 @@ impl OpenPanelTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_admin_gets_settings_view" => __xlate_catch_future(async { (self.test_admin_gets_settings_view()).await; }).await,
-                        "test_non_admin_gets_summary_only" => __xlate_catch_future(async { (self.test_non_admin_gets_summary_only()).await; }).await,
+                        "test_admin_gets_settings_view" => __xlate_ut_catch_future(async { (self.test_admin_gets_settings_view()).await; }).await,
+                        "test_non_admin_gets_summary_only" => __xlate_ut_catch_future(async { (self.test_non_admin_gets_summary_only()).await; }).await,
                         "test_no_standalone_app_command" => __xlate_catch(|| { self.test_no_standalone_app_command(); }),
                         _ => Ok(()),
                     };
@@ -8747,20 +8747,20 @@ impl OpenPanelTest {
         let mut interaction = self._interaction(true);
         (self.cog.open_panel(match interaction {})).await;
         let mut kwargs = match interaction {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("view").to_string()), match kwargs {}, self.__base.long_message, None);
     }
     pub async fn test_non_admin_gets_summary_only(&mut self) {
         let mut interaction = self._interaction(false);
         (self.cog.open_panel(match interaction {})).await;
-        let __never_45 = match interaction {};
-        let mut args = match __never_45 {};
-        let mut kwargs = match __never_45 {};
+        let __never_44 = match interaction {};
+        let mut args = match __never_44 {};
+        let mut kwargs = match __never_44 {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_not_in(__XlatePyVal::Str(("view").to_string()), match kwargs {}, self.__base.long_message, None);
     }
     pub fn test_no_standalone_app_command(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(self.cog, "news"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 
@@ -8838,7 +8838,7 @@ impl FetchRateLimitTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_429_raises_rate_limited_with_retry_after" => __xlate_catch_future(async { (self.test_429_raises_rate_limited_with_retry_after()).await; }).await,
+                        "test_429_raises_rate_limited_with_retry_after" => __xlate_ut_catch_future(async { (self.test_429_raises_rate_limited_with_retry_after()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8852,10 +8852,10 @@ impl FetchRateLimitTest {
     }
     pub async fn test_429_raises_rate_limited_with_retry_after(&mut self) {
         let mut session = FakeSession::new(serde_json::to_value(&(FakeResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("120")).unwrap())].into_iter().collect()), "".to_string()))).unwrap());
-        let __ut_res_46 = __xlate_catch_future(async {
+        let __ut_res_45 = __xlate_ut_catch_future(async {
             (crate::core::general::news::feeds::fetch_feed(session, "top".to_string())).await;
         }).await;
-        let ctx = __xlate_check_raises(__ut_res_46, "RateLimited", "RateLimited", None, self.__base.long_message, None);
+        let ctx = __xlate_check_raises(__ut_res_45, "RateLimited", "RateLimited", None, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -8898,7 +8898,7 @@ impl PollRateLimitTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_rate_limited_topic_backs_off" => __xlate_catch_future(async { (self.test_rate_limited_topic_backs_off()).await; }).await,
+                        "test_rate_limited_topic_backs_off" => __xlate_ut_catch_future(async { (self.test_rate_limited_topic_backs_off()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8964,17 +8964,17 @@ impl CustomFeedParseTest {
     }
     pub fn test_rss_items_newest_first(&mut self) {
         let mut items = crate::core::general::news::feeds::parse_feed_xml(RSS_SAMPLE.to_string(), 25);
-        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/a2").to_string()), __XlatePyVal::Str(("https://example.com/a1").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/a2").to_string()), __XlatePyVal::Str(("https://example.com/a1").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(items), 0 as i64).feed_key).to_string()), __XlatePyVal::Str(("custom").to_string()), self.__base.long_message, None);
     }
     pub fn test_atom_items(&mut self) {
         let mut items = crate::core::general::news::feeds::parse_feed_xml(ATOM_SAMPLE.to_string(), 25);
-        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/e1").to_string()), __XlatePyVal::Str(("https://example.com/e2").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/e1").to_string()), __XlatePyVal::Str(("https://example.com/e2").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(items), 0 as i64).title).to_string()), __XlatePyVal::Str(("Atom記事1").to_string()), self.__base.long_message, None);
     }
     pub fn test_garbage_returns_empty(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml(("not xml at all").to_string(), 25)).iter().map(|__pyv_55| { let __pyo_56 = (__pyv_55); __XlatePyVal::Object(format!("{:?}", __pyo_56), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_56.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_56.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_56.link).to_string())), ("published".to_string(), match (&__pyo_56.published) { Some(__pyv_57) => { let __pyo_58 = (__pyv_57); __XlatePyVal::Object(format!("{:?}", __pyo_58), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_58.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_58.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_58.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_58.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_58.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_58.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_58.microsecond as i128)), ("tzinfo".to_string(), match __pyo_58.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml("<html></html>".to_string(), 25)).iter().map(|__pyv_63| { let __pyo_64 = (__pyv_63); __XlatePyVal::Object(format!("{:?}", __pyo_64), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_64.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_64.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_64.link).to_string())), ("published".to_string(), match (&__pyo_64.published) { Some(__pyv_65) => { let __pyo_66 = (__pyv_65); __XlatePyVal::Object(format!("{:?}", __pyo_66), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_66.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_66.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_66.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_66.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_66.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_66.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_66.microsecond as i128)), ("tzinfo".to_string(), match __pyo_66.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml(("not xml at all").to_string(), 25)).iter().map(|__pyv_54| { let __pyo_55 = (__pyv_54); __XlatePyVal::Object(format!("{:?}", __pyo_55), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_55.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_55.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_55.link).to_string())), ("published".to_string(), match (&__pyo_55.published) { Some(__pyv_56) => { let __pyo_57 = (__pyv_56); __XlatePyVal::Object(format!("{:?}", __pyo_57), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_57.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_57.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_57.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_57.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_57.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_57.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_57.microsecond as i128)), ("tzinfo".to_string(), match __pyo_57.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml("<html></html>".to_string(), 25)).iter().map(|__pyv_62| { let __pyo_63 = (__pyv_62); __XlatePyVal::Object(format!("{:?}", __pyo_63), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_63.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_63.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_63.link).to_string())), ("published".to_string(), match (&__pyo_63.published) { Some(__pyv_64) => { let __pyo_65 = (__pyv_64); __XlatePyVal::Object(format!("{:?}", __pyo_65), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_65.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_65.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_65.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_65.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_65.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_65.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_65.microsecond as i128)), ("tzinfo".to_string(), match __pyo_65.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
 }
 
@@ -9014,7 +9014,7 @@ impl CustomFeedSettingsTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_settings" => __xlate_catch_future(async { (self._settings(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "_settings" => __xlate_ut_catch_future(async { (self._settings(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_defaults_have_custom_fields" => __xlate_catch(|| { self.test_defaults_have_custom_fields(); }),
                         _ => Ok(()),
                     };
@@ -9078,7 +9078,7 @@ impl CustomFeedSettingsAsyncTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_capped_at_three_and_invalid_dropped" => __xlate_catch_future(async { (self.test_capped_at_three_and_invalid_dropped()).await; }).await,
+                        "test_capped_at_three_and_invalid_dropped" => __xlate_ut_catch_future(async { (self.test_capped_at_three_and_invalid_dropped()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9097,7 +9097,7 @@ impl CustomFeedSettingsAsyncTest {
         let mut store = crate::core::support::guild_settings::get_store();
         (store.update(888, crate::core::support::guild_settings::NEWS_SECTION, false, HashMap::from([("custom_feeds".to_string(), serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("A")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://a.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://b.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("C")).unwrap()), (("url").to_string(), serde_json::to_value(&("ftp://c.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("D")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://d.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("E")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://e.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("F")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://f.example/feed")).unwrap())].into_iter().collect())]))]))).await;
         let mut settings = crate::core::support::guild_settings::news_settings(888);
-        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &((settings).get("custom_feeds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| (f).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_68| __xlate_py_from_json((__pyv_68))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("A").to_string()), __XlatePyVal::Str(("D").to_string()), __XlatePyVal::Str(("E").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &((settings).get("custom_feeds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| (f).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_67| __xlate_py_from_json((__pyv_67))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("A").to_string()), __XlatePyVal::Str(("D").to_string()), __XlatePyVal::Str(("E").to_string())]), self.__base.long_message, None);
     }
 }
 
@@ -9143,9 +9143,9 @@ impl PollCustomFeedTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_enable" => __xlate_catch_future(async { (self._enable()).await; }).await,
-                        "test_first_poll_seeds_custom_feed" => __xlate_catch_future(async { (self.test_first_poll_seeds_custom_feed()).await; }).await,
-                        "test_new_custom_item_posted" => __xlate_catch_future(async { (self.test_new_custom_item_posted()).await; }).await,
+                        "_enable" => __xlate_ut_catch_future(async { (self._enable()).await; }).await,
+                        "test_first_poll_seeds_custom_feed" => __xlate_ut_catch_future(async { (self.test_first_poll_seeds_custom_feed()).await; }).await,
+                        "test_new_custom_item_posted" => __xlate_ut_catch_future(async { (self.test_new_custom_item_posted()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9178,7 +9178,7 @@ impl PollCustomFeedTest {
         (self._enable()).await;
         let mut posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(__XlatePyVal::Int(((posted)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_70| __XlatePyVal::Str((__pyv_70).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("custom_seeded").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://blog.example/feed").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("custom_seen").to_string()))]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -9189,12 +9189,12 @@ impl PollCustomFeedTest {
         { let __i = 0; let __len = self.feed_items.len() as i64; let __pos = if __i < 0 { (__len + __i).max(0) } else { __i.min(__len) }; self.feed_items.insert(__pos as usize, make_item("https://blog.example/3".to_string(), 12, "custom".to_string())); };
         let mut posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(__XlatePyVal::Int(((posted)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("📡 **公式ブログ**").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_76| __XlatePyVal::Str((__pyv_76).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("https://blog.example/3").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_72| __XlatePyVal::Str((__pyv_72).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("📡 **公式ブログ**").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_75| __XlatePyVal::Str((__pyv_75).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("https://blog.example/3").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_78| __XlatePyVal::Str((__pyv_78).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(__XlatePyVal::Int(((posted)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_82| __XlatePyVal::Str((__pyv_82).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_81| __XlatePyVal::Str((__pyv_81).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -9238,10 +9238,10 @@ impl CustomFeedPanelTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_modal_adds_feed" => __xlate_catch_future(async { (self.test_modal_adds_feed()).await; }).await,
-                        "test_modal_rejects_bad_url" => __xlate_catch_future(async { (self.test_modal_rejects_bad_url()).await; }).await,
-                        "test_save_persists_custom_feeds" => __xlate_catch_future(async { (self.test_save_persists_custom_feeds()).await; }).await,
-                        "test_remove_select_drops_feed" => __xlate_catch_future(async { (self.test_remove_select_drops_feed()).await; }).await,
+                        "test_modal_adds_feed" => __xlate_ut_catch_future(async { (self.test_modal_adds_feed()).await; }).await,
+                        "test_modal_rejects_bad_url" => __xlate_ut_catch_future(async { (self.test_modal_rejects_bad_url()).await; }).await,
+                        "test_save_persists_custom_feeds" => __xlate_ut_catch_future(async { (self.test_save_persists_custom_feeds()).await; }).await,
+                        "test_remove_select_drops_feed" => __xlate_ut_catch_future(async { (self.test_remove_select_drops_feed()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9336,7 +9336,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_modal_adds_feed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_modal_adds_feed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9378,7 +9378,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_modal_rejects_bad_url()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_modal_rejects_bad_url()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9420,7 +9420,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_remove_select_drops_feed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_remove_select_drops_feed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9462,7 +9462,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_save_persists_custom_feeds()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_save_persists_custom_feeds()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9626,7 +9626,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_capped_at_three_and_invalid_dropped()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_capped_at_three_and_invalid_dropped()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9714,7 +9714,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_429_raises_rate_limited_with_retry_after()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_429_raises_rate_limited_with_retry_after()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9890,7 +9890,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_admin_gets_settings_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_admin_gets_settings_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9974,7 +9974,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_non_admin_gets_summary_only()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_non_admin_gets_summary_only()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -10138,7 +10138,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_first_poll_seeds_custom_feed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_first_poll_seeds_custom_feed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -10180,7 +10180,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_new_custom_item_posted()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_new_custom_item_posted()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -10226,7 +10226,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_rate_limited_topic_backs_off()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_rate_limited_topic_backs_off()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -10272,7 +10272,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disabled_guild_skipped()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disabled_guild_skipped()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -10314,7 +10314,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_first_poll_seeds_only()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_first_poll_seeds_only()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -10356,7 +10356,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_new_article_posted_once()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_new_article_posted_once()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

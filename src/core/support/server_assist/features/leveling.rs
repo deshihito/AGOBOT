@@ -3380,7 +3380,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         return;
     }
     let mut role = todo!("UNIMPLEMENTED: method `get_role` has no rule");
-    if (match role {} || getattr(match role {}, "managed", false)) {
+    if (match role {} || todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")) {
         return;
     }
     let mut top_role = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("top_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());

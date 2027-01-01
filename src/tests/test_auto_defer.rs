@@ -2924,7 +2924,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6549,13 +6549,13 @@ impl AutoDeferDispatchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_slow_callback_is_deferred_and_edit_lands" => __xlate_catch_future(async { (self.test_slow_callback_is_deferred_and_edit_lands()).await; }).await,
-                        "test_fast_callback_is_not_deferred" => __xlate_catch_future(async { (self.test_fast_callback_is_not_deferred()).await; }).await,
-                        "test_already_responded_is_not_double_deferred" => __xlate_catch_future(async { (self.test_already_responded_is_not_double_deferred()).await; }).await,
-                        "test_non_component_interaction_is_not_deferred" => __xlate_catch_future(async { (self.test_non_component_interaction_is_not_deferred()).await; }).await,
-                        "test_view_opt_out" => __xlate_catch_future(async { (self.test_view_opt_out()).await; }).await,
-                        "test_callback_opt_out" => __xlate_catch_future(async { (self.test_callback_opt_out()).await; }).await,
-                        "test_install_is_idempotent" => __xlate_catch_future(async { (self.test_install_is_idempotent()).await; }).await,
+                        "test_slow_callback_is_deferred_and_edit_lands" => __xlate_ut_catch_future(async { (self.test_slow_callback_is_deferred_and_edit_lands()).await; }).await,
+                        "test_fast_callback_is_not_deferred" => __xlate_ut_catch_future(async { (self.test_fast_callback_is_not_deferred()).await; }).await,
+                        "test_already_responded_is_not_double_deferred" => __xlate_ut_catch_future(async { (self.test_already_responded_is_not_double_deferred()).await; }).await,
+                        "test_non_component_interaction_is_not_deferred" => __xlate_ut_catch_future(async { (self.test_non_component_interaction_is_not_deferred()).await; }).await,
+                        "test_view_opt_out" => __xlate_ut_catch_future(async { (self.test_view_opt_out()).await; }).await,
+                        "test_callback_opt_out" => __xlate_ut_catch_future(async { (self.test_callback_opt_out()).await; }).await,
+                        "test_install_is_idempotent" => __xlate_ut_catch_future(async { (self.test_install_is_idempotent()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6580,7 +6580,7 @@ impl AutoDeferDispatchTest {
         let mut errors = vec![];
         // UNIMPLEMENTED: assignment to discord UI .on_error attribute is unsupported (tests/test_auto_defer.py:137:8)
         (self.dispatch(view, button, match interaction {}, 0.05)).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match interaction {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         { let __v = &(errors); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "list is not empty".to_string(), None); } };
@@ -6591,7 +6591,7 @@ impl AutoDeferDispatchTest {
         let (mut view, mut button) = make_view(fast, HashMap::new());
         (self.dispatch(view, button, match interaction {}, 0.3)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match interaction {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_already_responded_is_not_double_deferred(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
@@ -6661,7 +6661,7 @@ impl AutoDeferModalTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_slow_modal_submit_is_thinking_deferred" => __xlate_catch_future(async { (self.test_slow_modal_submit_is_thinking_deferred()).await; }).await,
+                        "test_slow_modal_submit_is_thinking_deferred" => __xlate_ut_catch_future(async { (self.test_slow_modal_submit_is_thinking_deferred()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6720,8 +6720,8 @@ impl HelperTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_defer_if_not_done" => __xlate_catch_future(async { (self.test_defer_if_not_done()).await; }).await,
-                        "test_send_or_followup_switches_after_response" => __xlate_catch_future(async { (self.test_send_or_followup_switches_after_response()).await; }).await,
+                        "test_defer_if_not_done" => __xlate_ut_catch_future(async { (self.test_defer_if_not_done()).await; }).await,
+                        "test_send_or_followup_switches_after_response" => __xlate_ut_catch_future(async { (self.test_send_or_followup_switches_after_response()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6737,14 +6737,14 @@ impl HelperTest {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         __xlate_assert_true(__XlatePyVal::Bool(((defer_if_not_done(match interaction {}, serde_json::Value::Object(vec![].into_iter().collect()))).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool(((defer_if_not_done(match interaction {}, serde_json::Value::Object(vec![].into_iter().collect()))).await)), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match interaction {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_send_or_followup_switches_after_response(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (send_or_followup(match interaction {}, vec!["first".to_string()], serde_json::Value::Object(vec![].into_iter().collect()))).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match interaction {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (send_or_followup(match interaction {}, vec!["second".to_string()], serde_json::Value::Object(vec![].into_iter().collect()))).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match interaction {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -6784,8 +6784,8 @@ impl GamePanelViewOnErrorTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_view" => __xlate_catch(|| { self.make_view(); }),
-                        "test_interaction_responded_is_never_shown" => __xlate_catch_future(async { (self.test_interaction_responded_is_never_shown()).await; }).await,
-                        "test_normal_error_is_shown_via_followup_when_done" => __xlate_catch_future(async { (self.test_normal_error_is_shown_via_followup_when_done()).await; }).await,
+                        "test_interaction_responded_is_never_shown" => __xlate_ut_catch_future(async { (self.test_interaction_responded_is_never_shown()).await; }).await,
+                        "test_normal_error_is_shown_via_followup_when_done" => __xlate_ut_catch_future(async { (self.test_normal_error_is_shown_via_followup_when_done()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6805,7 +6805,7 @@ impl GamePanelViewOnErrorTest {
         let mut view = self.make_view();
         for done in { let __t = ((true, false)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let __ut_label_4 = vec![format!("done={}", __xlate_py_repr(&__XlatePyVal::Bool((done))))].join(", ");
-            let __ut_res_3 = __xlate_catch_future(async {
+            let __ut_res_3 = __xlate_ut_catch_future(async {
                 let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
                 let _ = match interaction {};
                 let mut error = discord.InteractionResponded(match interaction {});
@@ -6821,7 +6821,7 @@ impl GamePanelViewOnErrorTest {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         let _ = match interaction {};
         (view.on_error(match interaction {}, RuntimeError("boom"), ())).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match interaction {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -6854,7 +6854,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_already_responded_is_not_double_deferred()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_already_responded_is_not_double_deferred()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6892,7 +6892,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_callback_opt_out()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_callback_opt_out()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6930,7 +6930,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_fast_callback_is_not_deferred()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_fast_callback_is_not_deferred()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6968,7 +6968,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_install_is_idempotent()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_install_is_idempotent()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7006,7 +7006,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_non_component_interaction_is_not_deferred()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_non_component_interaction_is_not_deferred()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7044,7 +7044,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_slow_callback_is_deferred_and_edit_lands()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_slow_callback_is_deferred_and_edit_lands()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7082,7 +7082,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_view_opt_out()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_view_opt_out()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7125,7 +7125,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_slow_modal_submit_is_thinking_deferred()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_slow_modal_submit_is_thinking_deferred()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7167,7 +7167,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_interaction_responded_is_never_shown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_interaction_responded_is_never_shown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7205,7 +7205,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_normal_error_is_shown_via_followup_when_done()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_normal_error_is_shown_via_followup_when_done()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7247,7 +7247,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_defer_if_not_done()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_defer_if_not_done()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7285,7 +7285,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_send_or_followup_switches_after_response()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_send_or_followup_switches_after_response()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

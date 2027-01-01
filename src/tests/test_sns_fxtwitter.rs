@@ -4090,7 +4090,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8043,11 +8043,11 @@ impl FxFetcherTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_lookup_returns_key_uid_name_items" => __xlate_catch_future(async { (self.test_lookup_returns_key_uid_name_items()).await; }).await,
-                        "test_lookup_unknown_user_raises" => __xlate_catch_future(async { (self.test_lookup_unknown_user_raises()).await; }).await,
-                        "test_poll_uses_statuses" => __xlate_catch_future(async { (self.test_poll_uses_statuses()).await; }).await,
-                        "test_rate_limit_raises" => __xlate_catch_future(async { (self.test_rate_limit_raises()).await; }).await,
-                        "test_code_field_checked_even_on_http_200" => __xlate_catch_future(async { (self.test_code_field_checked_even_on_http_200()).await; }).await,
+                        "test_lookup_returns_key_uid_name_items" => __xlate_ut_catch_future(async { (self.test_lookup_returns_key_uid_name_items()).await; }).await,
+                        "test_lookup_unknown_user_raises" => __xlate_ut_catch_future(async { (self.test_lookup_unknown_user_raises()).await; }).await,
+                        "test_poll_uses_statuses" => __xlate_ut_catch_future(async { (self.test_poll_uses_statuses()).await; }).await,
+                        "test_rate_limit_raises" => __xlate_ut_catch_future(async { (self.test_rate_limit_raises()).await; }).await,
+                        "test_code_field_checked_even_on_http_200" => __xlate_ut_catch_future(async { (self.test_code_field_checked_even_on_http_200()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8069,7 +8069,7 @@ impl FxFetcherTest {
     }
     pub async fn test_lookup_unknown_user_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()));
-        let __ut_res_73 = __xlate_catch_future(async {
+        let __ut_res_73 = __xlate_ut_catch_future(async {
             (fetcher.lookup("x".to_string(), "@nope_nope".to_string())).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_73, "SnsError", "SnsError", None, self.__base.long_message, None);
@@ -8082,7 +8082,7 @@ impl FxFetcherTest {
     }
     pub async fn test_rate_limit_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Array(vec![serde_json::Value::String(("/statuses").to_string()), serde_json::to_value(&(429)).unwrap(), serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(429)).unwrap()), (("message").to_string(), serde_json::to_value(&("Rate limited")).unwrap())].into_iter().collect())])]))).unwrap()));
-        let __ut_res_78 = __xlate_catch_future(async {
+        let __ut_res_78 = __xlate_ut_catch_future(async {
             (fetcher.x_fx_posts("jack".to_string())).await;
         }).await;
         let ctx = __xlate_check_raises(__ut_res_78, "SnsError", "SnsError", None, self.__base.long_message, None);
@@ -8090,7 +8090,7 @@ impl FxFetcherTest {
     }
     pub async fn test_code_field_checked_even_on_http_200(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Array(vec![serde_json::Value::String(("/2/profile/").to_string()), serde_json::to_value(&(200)).unwrap(), serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(404)).unwrap()), (("message").to_string(), serde_json::to_value(&("User not found")).unwrap())].into_iter().collect())])]))).unwrap()));
-        let __ut_res_79 = __xlate_catch_future(async {
+        let __ut_res_79 = __xlate_ut_catch_future(async {
             (fetcher.x_fx_lookup_user("jack".to_string())).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_79, "SnsError", "SnsError", None, self.__base.long_message, None);
@@ -8238,7 +8238,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_code_field_checked_even_on_http_200()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_code_field_checked_even_on_http_200()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8276,7 +8276,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_lookup_returns_key_uid_name_items()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_lookup_returns_key_uid_name_items()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8314,7 +8314,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_lookup_unknown_user_raises()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_lookup_unknown_user_raises()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8352,7 +8352,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_poll_uses_statuses()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_poll_uses_statuses()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8390,7 +8390,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_rate_limit_raises()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_rate_limit_raises()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

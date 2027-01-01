@@ -2909,7 +2909,7 @@ impl Poker {
     pub fn get_qualified_name(&self) -> String { "Poker".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub fn _wallet(&self) -> Option<Value> {
-        if hasattr(self.bot, "get_cog") { self.bot.get_cog_meta("WalletCog") } else { { let _ = (()); None } }
+        if todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known") { self.bot.get_cog_meta("WalletCog") } else { { let _ = (()); None } }
     }
     // UNIMPLEMENTED: function `_record_history` has unannotated parameter(s): sender_id, receiver_id, amount, reason (core/game/poker/cog.py:575:4)
     pub async fn buy_in(&self, mut t: PokerTable, user: __XlateNamespace, amount: i64) -> (bool, Option<String>) {
@@ -3019,7 +3019,7 @@ impl Poker {
             }
         }
     }
-    pub async fn on_ready(&self) {
+    pub async fn on_ready(&mut self) {
         (self._refund_orphaned()).await;
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/poker/cog.py:672:4)

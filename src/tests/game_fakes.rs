@@ -2974,7 +2974,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4342,7 +4342,7 @@ impl FakeMessage {
             parts += (vec![{ let __v = (e.get("title").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }, { let __v = (e.get("description").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }]).iter().cloned().chain(({ let __v = &(e.get("fields").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| format!("{} {}", __str_of(&f.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
         }
         parts.extend(_view_texts(self.view));
-        (parts.iter().cloned().filter(|p| __truthy(&(p))).map(|p| p)).collect::<Vec<_>>().join(" ")
+        ((parts.iter().cloned().filter(|p| __truthy(&(p))).map(|p| p)).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(" ")
     }
     pub async fn delete(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
         self.deleted = true;
@@ -4682,7 +4682,7 @@ pub fn main() {
         for (_name, _value) in serde_json::Value::Object(vec![(("BOT_API_BASE_URL").to_string(), serde_json::to_value(&("http://127.0.0.1:8787")).unwrap()), (("BOT_API_KEY").to_string(), serde_json::to_value(&("dummy-key")).unwrap())].into_iter().collect()).as_object().unwrap().iter() {
             { let __k = _name.to_string(); let __d = _value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
         }
-        { let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
+        { let __v = Some(serde_json::to_value(&(crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0))).unwrap()); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
         let mut real_sleep = asyncio.sleep;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

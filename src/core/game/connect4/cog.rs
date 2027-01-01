@@ -2385,7 +2385,7 @@ impl Connect4 {
         crate::core::game::hub::game_restore::save_session(GAME_ID.to_string(), ((g.channel_id).clone().unwrap()).as_i64().unwrap(), (g.guild_id).clone().map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/connect4/cog.py:282:4)
-    pub async fn restore_after_restart(&self) {
+    pub async fn restore_after_restart(&mut self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries(GAME_ID.to_string());
         for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;

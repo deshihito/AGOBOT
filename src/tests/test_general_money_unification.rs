@@ -3395,7 +3395,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7086,7 +7086,7 @@ impl MoneyCategoryDispatchTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_cog" => __xlate_catch(|| { self._cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_interaction" => __xlate_catch(|| { self._interaction(); }),
-                        "test_each_category_value_opens_panel_at_category" => __xlate_catch_future(async { (self.test_each_category_value_opens_panel_at_category()).await; }).await,
+                        "test_each_category_value_opens_panel_at_category" => __xlate_ut_catch_future(async { (self.test_each_category_value_opens_panel_at_category()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7110,7 +7110,7 @@ impl MoneyCategoryDispatchTest {
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let __ut_label_60 = vec![format!("value={}", __xlate_py_repr(&__XlatePyVal::Str((value).to_string())))].join(", ");
-            let __ut_res_59 = __xlate_catch_future(async {
+            let __ut_res_59 = __xlate_ut_catch_future(async {
                 let mut calls: Vec<&str> = Vec::new();
                 // UNIMPLEMENTED: function `show_panel` has unannotated parameter(s): interaction, category (tests/test_general_money_unification.py:173:16)
                 let mut panel_cog = __XlateNamespace::new(vec![("show_panel".to_string(), serde_json::to_value(&(show_panel)).unwrap())]);
@@ -7164,8 +7164,8 @@ impl ShowPanelCategoryTest {
                         "_panel_cog" => __xlate_catch(|| { self._panel_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_interaction" => __xlate_catch(|| { self._interaction(); }),
                         "_sent_panel" => __xlate_catch(|| { self._sent_panel(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_show_panel_opens_at_given_category" => __xlate_catch_future(async { (self.test_show_panel_opens_at_given_category()).await; }).await,
-                        "test_show_panel_defaults_to_home" => __xlate_catch_future(async { (self.test_show_panel_defaults_to_home()).await; }).await,
+                        "test_show_panel_opens_at_given_category" => __xlate_ut_catch_future(async { (self.test_show_panel_opens_at_given_category()).await; }).await,
+                        "test_show_panel_defaults_to_home" => __xlate_ut_catch_future(async { (self.test_show_panel_defaults_to_home()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7205,7 +7205,7 @@ impl ShowPanelCategoryTest {
         let mut cog = self._panel_cog(tmp);
         for (category, label) in { let __t = ((("market".to_string(), "買う".to_string()), ("play".to_string(), "スロット".to_string()), ("more".to_string(), "送金".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let __ut_label_65 = vec![format!("category={}", __xlate_py_repr(&__XlatePyVal::Str((category).to_string())))].join(", ");
-            let __ut_res_64 = __xlate_catch_future(async {
+            let __ut_res_64 = __xlate_ut_catch_future(async {
                 let mut interaction = self._interaction();
                 (cog.show_panel(interaction, category)).await;
                 let mut panel = self._sent_panel(interaction);
@@ -7260,7 +7260,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_each_category_value_opens_panel_at_category()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_each_category_value_opens_panel_at_category()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7614,7 +7614,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_show_panel_defaults_to_home()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_show_panel_defaults_to_home()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7652,7 +7652,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_show_panel_opens_at_given_category()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_show_panel_opens_at_given_category()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

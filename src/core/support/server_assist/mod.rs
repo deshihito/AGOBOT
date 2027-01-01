@@ -1628,15 +1628,15 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
             let mut __try_jump_15: u8 = 0;
             let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Feature>> {
                 let mut module = importlib.import_module(module_name);
-                let mut feature = getattr(module, "FEATURE", ());
-                if !(({ let _ = &feature; false })) {
+                let mut feature = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                     __data_logger().warning(&format!("{} に Feature が定義されていません", module_name));
                     { __try_jump_15 = 2; return None; }
                 }
-                if !(feature.module_name) {
-                    feature = replace(feature);
+                if match feature {} {
+                    let _ = replace(match feature {});
                 }
-                found.push(feature.clone());
+                found.push(match feature {});
                 None
             }));
             match __try_res_16 {

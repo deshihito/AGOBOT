@@ -1744,15 +1744,15 @@ impl SaitoRelay {
             if (session.is_none() || (session).as_ref().expect("NoneType has no attribute").channel_id.clone().is_none()) {
                 return { None };
             }
-            let mut get_channel = getattr(self.bot, "get_channel", ());
-            let mut channel = if { let _ = (get_channel); false } { get_channel((session).as_ref().expect("NoneType has no attribute").channel_id.clone()) } else { () };
+            let mut get_channel = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            let mut channel = if match get_channel {} { get_channel((session).as_ref().expect("NoneType has no attribute").channel_id.clone()) } else { () };
             if channel.is_none() {
                 return { None };
             }
-            let mut guild = getattr(channel, "guild", ());
-            let mut guild_name = { let __v = ({ let _ = &guild; () }).clone(); if { let _ = (__v); false } { __v } else { "サーバー" } };
+            let mut guild = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            let mut guild_name = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "サーバー" } };
             let mut rows: Vec<BoardRow> = Vec::new();
-            for member in { let __v = (getattr(channel, "members", vec![])).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().cloned() {
+            for member in { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().cloned() {
                 if { let _ = &member; false } {
                     continue;
                 }

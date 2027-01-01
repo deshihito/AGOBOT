@@ -13,6 +13,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1495,21 +1505,21 @@ pub const WEEKDAY_LABELS: &[&str] = &["月", "火", "水", "木", "金", "土", 
 
 pub const _EMOJI_FONT_SIZE: i64 = 109;
 
-pub fn __global__emoji_font_cache() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__emoji_font_cache() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn _emoji_font() -> Option<bool> {
-    if { let _ = (__global__emoji_font_cache().lock().unwrap().clone()); true } {
-        *__global__emoji_font_cache().lock().unwrap() = false;
+    if __global__emoji_font_cache().lock().unwrap().clone().is_none() {
+        *__global__emoji_font_cache().lock().unwrap() = Some(serde_json::to_value(&(false)).unwrap());
         // project import `core.support` resolved via crate::
         let mut path = crate::core::support::data_paths::repo_root().join("assets").join("fonts").join("NotoColorEmoji.ttf");
         if path.is_file() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_emoji_font_cache) escape into enclosing scope (core/support/server_analytics/render.py:55:12)
         }
     }
-    { let _ = ({ let __v = (__global__emoji_font_cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }); None }
+    ({ let __v = (__global__emoji_font_cache().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } }).clone().map(|__x| (__x).as_bool().unwrap())
 }
 
 pub fn _draw_emoji_key(img: __XlateImage, draw: __XlateImageDraw, x: i64, y: i64, key: String, size: i64) {

@@ -1325,7 +1325,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4903,10 +4903,10 @@ impl EchoSinkTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_sink" => __xlate_catch(|| { self.make_sink(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_single_loop_and_play_starts" => __xlate_catch_future(async { (self.test_single_loop_and_play_starts()).await; }).await,
-                        "test_play_failure_self_heals_on_due_packet" => __xlate_catch_future(async { (self.test_play_failure_self_heals_on_due_packet()).await; }).await,
-                        "test_cleanup_cancels_loop" => __xlate_catch_future(async { (self.test_cleanup_cancels_loop()).await; }).await,
-                        "test_recording_sink_has_no_echo_loop" => __xlate_catch_future(async { (self.test_recording_sink_has_no_echo_loop()).await; }).await,
+                        "test_single_loop_and_play_starts" => __xlate_ut_catch_future(async { (self.test_single_loop_and_play_starts()).await; }).await,
+                        "test_play_failure_self_heals_on_due_packet" => __xlate_ut_catch_future(async { (self.test_play_failure_self_heals_on_due_packet()).await; }).await,
+                        "test_cleanup_cancels_loop" => __xlate_ut_catch_future(async { (self.test_cleanup_cancels_loop()).await; }).await,
+                        "test_recording_sink_has_no_echo_loop" => __xlate_ut_catch_future(async { (self.test_recording_sink_has_no_echo_loop()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5016,10 +5016,10 @@ impl ChangerSinkTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_sink" => __xlate_catch(|| { self.make_sink(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_play_failure_then_ensure_playing_recovers" => __xlate_catch_future(async { (self.test_play_failure_then_ensure_playing_recovers()).await; }).await,
-                        "test_write_swallows_processing_errors" => __xlate_catch_future(async { (self.test_write_swallows_processing_errors()).await; }).await,
-                        "test_write_feeds_source_on_success" => __xlate_catch_future(async { (self.test_write_feeds_source_on_success()).await; }).await,
-                        "test_cleanup_cancels_watchdog" => __xlate_catch_future(async { (self.test_cleanup_cancels_watchdog()).await; }).await,
+                        "test_play_failure_then_ensure_playing_recovers" => __xlate_ut_catch_future(async { (self.test_play_failure_then_ensure_playing_recovers()).await; }).await,
+                        "test_write_swallows_processing_errors" => __xlate_ut_catch_future(async { (self.test_write_swallows_processing_errors()).await; }).await,
+                        "test_write_feeds_source_on_success" => __xlate_ut_catch_future(async { (self.test_write_feeds_source_on_success()).await; }).await,
+                        "test_cleanup_cancels_watchdog" => __xlate_ut_catch_future(async { (self.test_cleanup_cancels_watchdog()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5289,7 +5289,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cleanup_cancels_watchdog()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cleanup_cancels_watchdog()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5327,7 +5327,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_play_failure_then_ensure_playing_recovers()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_play_failure_then_ensure_playing_recovers()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5365,7 +5365,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_write_feeds_source_on_success()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_write_feeds_source_on_success()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5403,7 +5403,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_write_swallows_processing_errors()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_write_swallows_processing_errors()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5445,7 +5445,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cleanup_cancels_loop()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cleanup_cancels_loop()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5483,7 +5483,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_play_failure_self_heals_on_due_packet()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_play_failure_self_heals_on_due_packet()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5521,7 +5521,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_recording_sink_has_no_echo_loop()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_recording_sink_has_no_echo_loop()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5559,7 +5559,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_single_loop_and_play_starts()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_single_loop_and_play_starts()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

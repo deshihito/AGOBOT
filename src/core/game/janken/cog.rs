@@ -4307,7 +4307,7 @@ impl Janken {
     pub fn get_qualified_name(&self) -> String { "Janken".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub fn _wallet(&self) -> Option<Value> {
-        if hasattr(self.bot, "get_cog") { self.bot.get_cog_meta("WalletCog") } else { { let _ = (()); None } }
+        if todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known") { self.bot.get_cog_meta("WalletCog") } else { { let _ = (()); None } }
     }
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/janken/cog.py:246:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/janken/cog.py:277:4)
@@ -4477,7 +4477,7 @@ impl Janken {
             }
         }
     }
-    pub async fn on_ready(&self) {
+    pub async fn on_ready(&mut self) {
         (self._refund_orphaned()).await;
     }
     // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel (core/game/janken/cog.py:421:4)

@@ -1360,13 +1360,13 @@ impl LogViewer {
     pub fn get_description(&self) -> String { "".to_string() }
     // UNIMPLEMENTED: decorator `@commands.check(is_log_allowed)` is unsupported by default (core/support/log_viewer/cog.py:28:4)
     pub async fn logs(&self, ctx: __XlateContext, line_count: i64, level: String) {
-        let mut buffer = getattr(self.bot, "log_buffer", ());
-        if { let _ = (buffer); true } {
+        let mut buffer = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match buffer {} {
             todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
-        let mut all_lines = buffer.logs.into_iter().collect::<Vec<_>>();
-        if !(all_lines) {
+        let mut all_lines = match buffer {};
+        if match all_lines {} {
             todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
@@ -1382,9 +1382,9 @@ impl LogViewer {
                 return;
             }
             let mut search_tag = format!("[{}]", filter_level.clone().unwrap());
-            let mut filtered_lines = all_lines.into_iter().filter(|line| line.contains(&search_tag)).map(|line| line).collect::<Vec<_>>();
+            let mut filtered_lines = match all_lines {};
         } else {
-            let mut filtered_lines = all_lines;
+            let mut filtered_lines = match all_lines {};
         }
         if !(filtered_lines) {
             todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");

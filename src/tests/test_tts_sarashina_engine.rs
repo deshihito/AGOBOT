@@ -3319,7 +3319,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6998,9 +6998,9 @@ impl ApplyConfigTests {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "test_apply_sarashina_engine" => __xlate_catch_future(async { (self.test_apply_sarashina_engine()).await; }).await,
-                        "test_apply_invalid_engine" => __xlate_catch_future(async { (self.test_apply_invalid_engine()).await; }).await,
-                        "test_voicevox_message_unchanged" => __xlate_catch_future(async { (self.test_voicevox_message_unchanged()).await; }).await,
+                        "test_apply_sarashina_engine" => __xlate_ut_catch_future(async { (self.test_apply_sarashina_engine()).await; }).await,
+                        "test_apply_invalid_engine" => __xlate_ut_catch_future(async { (self.test_apply_invalid_engine()).await; }).await,
+                        "test_voicevox_message_unchanged" => __xlate_ut_catch_future(async { (self.test_voicevox_message_unchanged()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7028,20 +7028,20 @@ impl ApplyConfigTests {
         let mut cfg = { let __v = &((self.cog).as_ref().and_then(|__v| __v.get("settings")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (7) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(cfg.get("engine").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(cfg.get("sarashina_voice").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("haruka").to_string()), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("Sarashina").to_string()), match text {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("haruka").to_string()), match text {}, self.__base.long_message, None);
     }
     pub async fn test_apply_invalid_engine(&mut self) {
-        let __ut_res_3 = __xlate_catch_future(async {
+        let __ut_res_2 = __xlate_ut_catch_future(async {
             todo!("UNIMPLEMENTED: method `_apply_config` has no rule");
         }).await;
-        let _ = __xlate_check_raises(__ut_res_3, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_2, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub async fn test_voicevox_message_unchanged(&mut self) {
         let mut text = todo!("UNIMPLEMENTED: method `_apply_config` has no rule");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("読み上げ設定").to_string()), match text {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("テスト話者").to_string()), match text {}, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("話者:").to_string()), match text {}, self.__base.long_message, None);
     }
 }
 
@@ -7083,9 +7083,9 @@ impl SynthesizeDispatchTests {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_sarashina_single_sequential_request" => __xlate_catch_future(async { (self.test_sarashina_single_sequential_request()).await; }).await,
-                        "test_sarashina_error_becomes_tts_error_and_cleans_up" => __xlate_catch_future(async { (self.test_sarashina_error_becomes_tts_error_and_cleans_up()).await; }).await,
-                        "test_voicevox_uses_existing_chunked_parallel_path" => __xlate_catch_future(async { (self.test_voicevox_uses_existing_chunked_parallel_path()).await; }).await,
+                        "test_sarashina_single_sequential_request" => __xlate_ut_catch_future(async { (self.test_sarashina_single_sequential_request()).await; }).await,
+                        "test_sarashina_error_becomes_tts_error_and_cleans_up" => __xlate_ut_catch_future(async { (self.test_sarashina_error_becomes_tts_error_and_cleans_up()).await; }).await,
+                        "test_voicevox_uses_existing_chunked_parallel_path" => __xlate_ut_catch_future(async { (self.test_voicevox_uses_existing_chunked_parallel_path()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7111,31 +7111,31 @@ impl SynthesizeDispatchTests {
         __xlate_assert_eq(__XlatePyVal::Int(((((paths).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_4: Option<()> = None;
+            let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 __xlate_assert_eq(__XlatePyVal::Bytes((std::fs::read(&std::path::PathBuf::from(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"))).unwrap()).clone()), __XlatePyVal::Bytes((vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]).clone()), self.__base.long_message, None);
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
                 None
             }));
-            match __try_res_4 {
+            match __try_res_3 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_4 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_5 = Some(__payload);
                 }
             }
             for p in paths {
                 std::fs::remove_file(&p).unwrap();
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_5 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_4 {
                 return;
             }
         }
@@ -7146,12 +7146,12 @@ impl SynthesizeDispatchTests {
     }
     pub async fn test_voicevox_uses_existing_chunked_parallel_path(&mut self) {
         let mut text = ("あ。").repeat(((60)).max(0) as usize);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((split_tts_text(text, 100)).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((split_tts_text(text, 100)).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         self.cog._synthesize = serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Str(("/tmp/fake_tts.mp3").to_string())); __mock })).unwrap();
         let mut cfg = TTSSettings::new();
         let mut paths = todo!("UNIMPLEMENTED: method `_synthesize_all` has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&((self.cog).as_ref().and_then(|__v| __v.get("_synthesize")).cloned().unwrap_or(serde_json::Value::Null).get("await_count").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match paths {}, __XlatePyVal::List(vec![__XlatePyVal::Str(("/tmp/fake_tts.mp3").to_string()), __XlatePyVal::Str(("/tmp/fake_tts.mp3").to_string())]), self.__base.long_message, None);
         for call in { let __v = &((self.cog).as_ref().and_then(|__v| __v.get("_synthesize")).cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(call.get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         }
@@ -7189,9 +7189,9 @@ impl ModalTests {
         let mut cog = _cog(&(std::path::PathBuf::from("unused.json")));
         cog.settings.insert(7, TTSSettings::new(3, 0.0, 1.0, "sarashina".to_string(), "haruka".to_string()));
         let mut modal = TTSSettingsModal(cog, 7);
-        __xlate_assert_eq(match &(modal.engine.clone().get_default()) { Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(modal.sarashina_voice.clone().get_default()) { Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("haruka").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(modal.speaker.clone().get_default()) { Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("3").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(modal.engine.clone().get_default()) { Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(modal.sarashina_voice.clone().get_default()) { Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("haruka").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(modal.speaker.clone().get_default()) { Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("3").to_string()), self.__base.long_message, None);
     }
 }
 
@@ -7227,7 +7227,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_apply_invalid_engine()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_apply_invalid_engine()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7273,7 +7273,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_apply_sarashina_engine()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_apply_sarashina_engine()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7319,7 +7319,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_voicevox_message_unchanged()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_voicevox_message_unchanged()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7709,7 +7709,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_sarashina_error_becomes_tts_error_and_cleans_up()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_sarashina_error_becomes_tts_error_and_cleans_up()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7751,7 +7751,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_sarashina_single_sequential_request()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_sarashina_single_sequential_request()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7793,7 +7793,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_voicevox_uses_existing_chunked_parallel_path()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_voicevox_uses_existing_chunked_parallel_path()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

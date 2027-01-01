@@ -3436,9 +3436,9 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+pub fn __global__locks() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
 pub fn __global__last_warn() -> &'static std::sync::Mutex<HashMap<(i64, i64, i64), f64>> {
@@ -3449,13 +3449,13 @@ pub fn __global__last_warn() -> &'static std::sync::Mutex<HashMap<(i64, i64, i64
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
-    { let mut __g = __global__locks().lock().unwrap(); __g.clear() };
+    { (__global__locks().lock().unwrap().clone()).as_object_mut().unwrap().clear(); };
     { let mut __g = __global__last_warn().lock().unwrap(); __g.clear() };
 }
 
 pub fn _store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__entries().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
@@ -3471,8 +3471,8 @@ pub fn _cache_key(guild_id: i64, user_id: i64) -> String {
     format!("{}:{}", guild_id, user_id)
 }
 
-pub fn _lock(key: String) -> Lock {
-    { let __ga0 = key; let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"); let mut __g = __global__locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() }
+pub fn _lock(key: String) -> Value {
+    (__global__locks().lock().unwrap().clone()).as_object_mut().unwrap().entry(key).or_insert({ let _ = (todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null }).clone()
 }
 
 pub const ESCALATION_ACTIONS: (&str, &str) = ("timeout", "kick");

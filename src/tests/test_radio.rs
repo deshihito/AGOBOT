@@ -3318,7 +3318,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6955,8 +6955,8 @@ impl SettingsRoundtripTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_save_and_read" => __xlate_catch_future(async { (self.test_save_and_read()).await; }).await,
-                        "test_other_guild_unaffected" => __xlate_catch_future(async { (self.test_other_guild_unaffected()).await; }).await,
+                        "test_save_and_read" => __xlate_ut_catch_future(async { (self.test_save_and_read()).await; }).await,
+                        "test_other_guild_unaffected" => __xlate_ut_catch_future(async { (self.test_other_guild_unaffected()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7116,9 +7116,9 @@ impl IdleExemptTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_manager" => __xlate_catch(|| { self.make_manager(); }),
-                        "test_idle_timer_starts_without_exempt" => __xlate_catch_future(async { (self.test_idle_timer_starts_without_exempt()).await; }).await,
-                        "test_idle_exempt_blocks_timer" => __xlate_catch_future(async { (self.test_idle_exempt_blocks_timer()).await; }).await,
-                        "test_set_idle_exempt_cancels_timer" => __xlate_catch_future(async { (self.test_set_idle_exempt_cancels_timer()).await; }).await,
+                        "test_idle_timer_starts_without_exempt" => __xlate_ut_catch_future(async { (self.test_idle_timer_starts_without_exempt()).await; }).await,
+                        "test_idle_exempt_blocks_timer" => __xlate_ut_catch_future(async { (self.test_idle_exempt_blocks_timer()).await; }).await,
+                        "test_set_idle_exempt_cancels_timer" => __xlate_ut_catch_future(async { (self.test_set_idle_exempt_cancels_timer()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7140,22 +7140,22 @@ impl IdleExemptTest {
     pub async fn test_idle_timer_starts_without_exempt(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();
         manager._evaluate_idle(session);
-        { let __v = &(session.idle_task); if __v.is_none() { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(session.idle_task) { Some(__pyv_14) => __xlate_py_from_json((__pyv_14)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         todo!("UNIMPLEMENTED: method `cancel` has no rule");
     }
     pub async fn test_idle_exempt_blocks_timer(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();
         session.idle_exempt = true;
         manager._evaluate_idle(session);
-        { let __v = &(session.idle_task); if __v.is_some() { __xlate_assert_fail(self.__base.long_message, "value is not None".to_string(), None); } };
+        { let __v = match &(session.idle_task) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn test_set_idle_exempt_cancels_timer(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();
         manager._evaluate_idle(session);
-        { let __v = &(session.idle_task); if __v.is_none() { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(session.idle_task) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         manager.set_idle_exempt(guild.id, true);
         __xlate_assert_true(__XlatePyVal::Bool((session.idle_exempt)), self.__base.long_message, None);
-        { let __v = &(session.idle_task); if __v.is_some() { __xlate_assert_fail(self.__base.long_message, "value is not None".to_string(), None); } };
+        { let __v = match &(session.idle_task) { Some(__pyv_20) => __xlate_py_from_json((__pyv_20)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
 }
 
@@ -7195,8 +7195,8 @@ impl RadioFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_start_and_stop" => __xlate_catch_future(async { (self.test_start_and_stop()).await; }).await,
-                        "test_always_on_sets_idle_exempt" => __xlate_catch_future(async { (self.test_always_on_sets_idle_exempt()).await; }).await,
+                        "test_start_and_stop" => __xlate_ut_catch_future(async { (self.test_start_and_stop()).await; }).await,
+                        "test_always_on_sets_idle_exempt" => __xlate_ut_catch_future(async { (self.test_always_on_sets_idle_exempt()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7272,10 +7272,10 @@ impl PanelViewTest {
     }
     pub fn test_view_has_select_and_buttons(&mut self) {
         let mut view = RadioPanelView(__XlateMock::new("MagicMock"), 1, "lush");
-        let mut kinds = view.clone().get_children().iter().map(|item| (r#type((*item)).__name__).clone()).collect::<Vec<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("Select").to_string()), __XlatePyVal::List((kinds).iter().map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::List((kinds).iter().map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string())).collect()), "count", vec![__XlatePyVal::Str(("Button").to_string())]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        let mut select = view.clone().get_children().iter().cloned().filter(|i| r#type(i).__name__.as_str() == "Select").map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut kinds = view.clone().get_children().iter().map(|item| (todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).clone()).collect::<Vec<_>>();
+        __xlate_assert_in(__XlatePyVal::Str(("Select").to_string()), __XlatePyVal::List((kinds).iter().map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::List((kinds).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), "count", vec![__XlatePyVal::Str(("Button").to_string())]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        let mut select = view.clone().get_children().iter().cloned().filter(|i| todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent")).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(__XlatePyVal::Int(((((select.options).len() as i64))) as i128), __XlatePyVal::Int(((((crate::core::vc::radio::__data_STATIONS()).len() as i64))) as i128), self.__base.long_message, None);
     }
 }
@@ -7427,7 +7427,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_idle_exempt_blocks_timer()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_idle_exempt_blocks_timer()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7465,7 +7465,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_idle_timer_starts_without_exempt()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_idle_timer_starts_without_exempt()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7503,7 +7503,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_set_idle_exempt_cancels_timer()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_set_idle_exempt_cancels_timer()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7591,7 +7591,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_always_on_sets_idle_exempt()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_always_on_sets_idle_exempt()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7633,7 +7633,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_start_and_stop()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_start_and_stop()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7679,7 +7679,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_other_guild_unaffected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_other_guild_unaffected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7721,7 +7721,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_save_and_read()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_save_and_read()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

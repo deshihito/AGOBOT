@@ -3294,7 +3294,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4775,7 +4775,7 @@ impl BinjouViewEmojiTest {
     pub fn test_thinking_buttons_use_emoji_arg(&mut self) {
         // UNIMPLEMENTED: project import `core.support.binjou` has unresolved symbol(s): EmojiBinjouView (tests/test_emoji_component_guard.py:126:8)
         let mut view = EmojiBinjouView(__XlateNamespace::new(vec![]), serde_json::Value::Object(vec![].into_iter().collect()));
-        let mut thinking = view.clone().get_children().iter().filter(|child| ({ let _ = (getattr((**child), "emoji", ())); false } && (**child).emoji.name == "🤔")).map(|child| ((*child)).clone()).collect::<Vec<_>>();
+        let mut thinking = view.clone().get_children().iter().filter(|child| (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") && (**child).emoji.name == "🤔")).map(|child| ((*child)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List(((thinking.iter().cloned().map(|child| child.clone().get_label())).collect::<Vec<_>>()).iter().map(|__pyv_6| match (__pyv_6) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }).collect())), __XlatePyVal::List(vec![__XlatePyVal::Str(("オフ").to_string()), __XlatePyVal::Str(("オン").to_string())]), self.__base.long_message, None);
         for child in view.clone().get_children().iter().cloned() {
             let mut label = (child).get_label();

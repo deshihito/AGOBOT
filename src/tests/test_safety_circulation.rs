@@ -2637,7 +2637,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6433,37 +6433,37 @@ impl PrisonMinerTimingTest {
         let mut cog = match __never_12 {};
         let mut item_store = match __never_12 {};
         let mut message = match cog {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("プールにコインがありません").to_string()), match message {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __td_11.exit();
     }
     pub fn test_not_consumed_during_mining_cooldown(&mut self) {
-        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_14.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false, (), (), false);
-        let __never_15 = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
-        let mut cog = match __never_15 {};
-        let mut item_store = match __never_15 {};
+        let __never_14 = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
+        let mut cog = match __never_14 {};
+        let mut item_store = match __never_14 {};
         match cog {};
         match cog {};
         match cog {};
         let mut message = match cog {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("クールタイム中").to_string()), match message {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_14.exit();
+        __td_13.exit();
     }
     pub fn test_consumed_when_dig_actually_happens(&mut self) {
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false, (), (), false);
-        let __never_17 = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
-        let mut cog = match __never_17 {};
-        let mut item_store = match __never_17 {};
+        let __never_16 = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
+        let mut cog = match __never_16 {};
+        let mut item_store = match __never_16 {};
         match cog {};
         let mut message = match cog {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("採掘しました").to_string()), match message {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_16.exit();
+        __td_15.exit();
     }
 }
 
@@ -6497,30 +6497,30 @@ impl MiningIntervalDebtTest {
         __errs
     }
     pub fn test_burst_digging_extends_next_session_wait(&mut self) {
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_17.name();
         let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(4)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((10)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
         __xlate_assert_eq(__XlatePyVal::Int(((store.start_session("1".to_string(), Some(__data_T0()), false))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         for _ in 0..5 {
             store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         }
-        let __ut_res_19 = __xlate_catch(|| {
+        let __ut_res_18 = __xlate_catch(|| {
             store.start_session("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 61, 0, 0, 0, 0, 0)))), false);
         });
-        let _ = __xlate_check_raises(__ut_res_19, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_18, "ItemError", "ItemError", None, self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.start_session("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 73, 0, 0, 0, 0, 0)))), false))) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        __td_18.exit();
+        __td_17.exit();
     }
     pub fn test_spaced_digging_keeps_original_cooldown(&mut self) {
-        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_20.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(2)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((6)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         for index in 0..3 {
             store.dig("1".to_string(), 10000, Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 10 * index, 0, 0, 0, 0, 0)))), false);
         }
         __xlate_assert_eq(__XlatePyVal::Int(((store.start_session("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 61, 0, 0, 0, 0, 0)))), false))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        __td_20.exit();
+        __td_19.exit();
     }
     pub fn test_per_dig_roll_spec_unchanged(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::game::mining::COOLDOWN_SECONDS)) as i128), __XlatePyVal::Int(((60)) as i128), self.__base.long_message, None);
@@ -6529,8 +6529,8 @@ impl MiningIntervalDebtTest {
         __xlate_assert_eq(__XlatePyVal::Float((crate::core::game::mining::FAIL_RATE)), __XlatePyVal::Float((0.2)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Float((crate::core::game::mining::JACKPOT_RATE)), __XlatePyVal::Float((0.1)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MIN_RATE)), __XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MAX_RATE))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((0.01)), __XlatePyVal::Float((0.1))]), self.__base.long_message, None);
-        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_21.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
@@ -6543,7 +6543,7 @@ impl MiningIntervalDebtTest {
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("jackpot").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("extra").to_string())), __XlatePyVal::Int(((5000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("coins").to_string())), __XlatePyVal::Int(((5100)) as i128), self.__base.long_message, None);
-        __td_21.exit();
+        __td_20.exit();
     }
 }
 
@@ -6576,8 +6576,8 @@ impl FlushBeforeWalletTest {
         __errs
     }
     pub fn test_mining_pool_flushed_before_credit(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let mut economy_path = std::path::PathBuf::from(tmp).join("economy.json");
         let mut observed = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `on_credit` has unannotated parameter(s): uid, delta (tests/test_safety_circulation.py:363:12)
@@ -6587,11 +6587,11 @@ impl FlushBeforeWalletTest {
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("採掘しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(observed)), "get", vec![__XlatePyVal::Str(("pool").to_string())]), __xlate_py_binop("-", __XlatePyVal::Int(((7000)) as i128), __XlatePyVal::Int(((300)) as i128)), self.__base.long_message, None);
-        __td_22.exit();
+        __td_21.exit();
     }
     pub fn test_lottery_settlement_flushed_before_prizes(&mut self) {
-        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_23.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let mut lottery_path = std::path::PathBuf::from(tmp).join("lottery.json");
         let mut observed = vec![];
         // UNIMPLEMENTED: function `on_credit` has unannotated parameter(s): uid, delta (tests/test_safety_circulation.py:385:12)
@@ -6600,10 +6600,10 @@ impl FlushBeforeWalletTest {
         __xlate_block_on(cog.execute_lottery_buy(1, 5, Some(__data_T0())));
         __xlate_block_on(cog.execute_lottery_buy(2, 5, Some(__data_T0())));
         let mut result = __xlate_block_on(cog.settle_lottery(Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 13, 0))))));
-        { let __v = match &(result) { Some(__pyv_25) => __xlate_py_from_json((__pyv_25)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(result) { Some(__pyv_24) => __xlate_py_from_json((__pyv_24)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         { let __v = &(observed); if __v.is_empty() { __xlate_assert_fail(self.__base.long_message, "[] is not true".to_string(), None); } };
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((observed.iter().cloned().map(|entry| entry == (2, 1))).collect::<Vec<_>>()).iter().map(|__pyv_30| __XlatePyVal::Bool(*(__pyv_30))).collect())]), self.__base.long_message, None);
-        __td_23.exit();
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((observed.iter().cloned().map(|entry| entry == (2, 1))).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
+        __td_22.exit();
     }
 }
 
@@ -6643,8 +6643,8 @@ impl LotteryBuyRefundTest {
         cog
     }
     pub fn test_refund_failure_logs_critical_and_tells_to_contact_ops(&mut self) {
-        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_31.name();
+        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_30.name();
         let mut total = crate::core::game::lottery::TICKET_PRICE * 3;
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap())].into_iter().collect()), false, std::collections::HashSet::from([("1".to_string(), total)]), (), false);
         let mut cog = self._cog_with_failing_add(tmp, wallet);
@@ -6652,18 +6652,18 @@ impl LotteryBuyRefundTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_31.exit();
+        __td_30.exit();
     }
     pub fn test_successful_refund_keeps_original_message(&mut self) {
-        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_32.name();
+        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_31.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap())].into_iter().collect()), false, (), (), false);
         let mut cog = self._cog_with_failing_add(tmp, wallet);
         let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 3, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("テスト用の購入失敗").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("運営へ連絡").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_32.exit();
+        __td_31.exit();
     }
 }
 
@@ -6696,8 +6696,8 @@ impl BatonConsumptionOrderTest {
         __errs
     }
     pub fn test_baton_not_consumed_when_fine_transfer_fails(&mut self) {
-        let __td_33 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_33.name();
+        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_32.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap()), (("2").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()), false, (), (), false);
         let (mut cog, mut item_store) = _make_cog(tmp, wallet, (), (), (), ());
         item_store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, { None }, { None });
@@ -6706,21 +6706,21 @@ impl BatonConsumptionOrderTest {
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("失敗").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), cog.prison_store)) { Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), cog.prison_store)) { Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((cog.steal_store).as_ref().expect("NoneType has no attribute").actor_status("1".to_string(), Some(__data_T0())))), __XlatePyVal::Str(("today_count").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_33.exit();
+        __td_32.exit();
     }
     pub fn test_baton_consumed_when_fine_transfer_succeeds(&mut self) {
-        let __td_36 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_36.name();
+        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_35.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap()), (("2").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()), false, (), (), false);
         let (mut cog, mut item_store) = _make_cog(tmp, wallet, (), (), (), ());
         item_store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, { None }, { None });
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("撃退").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), cog.prison_store)) { Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __td_36.exit();
+        { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), cog.prison_store)) { Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __td_35.exit();
     }
 }
 

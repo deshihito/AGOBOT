@@ -1931,7 +1931,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5515,11 +5515,11 @@ impl ExpVcTickSaveTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_run_tick" => __xlate_catch_future(async { (self._run_tick(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_tick_without_grant_does_not_save" => __xlate_catch_future(async { (self.test_tick_without_grant_does_not_save()).await; }).await,
-                        "test_tick_with_grant_saves" => __xlate_catch_future(async { (self.test_tick_with_grant_saves()).await; }).await,
-                        "test_tick_with_nobody_in_vc_does_not_save" => __xlate_catch_future(async { (self.test_tick_with_nobody_in_vc_does_not_save()).await; }).await,
-                        "test_tick_clears_stale_measurement_and_saves" => __xlate_catch_future(async { (self.test_tick_clears_stale_measurement_and_saves()).await; }).await,
+                        "_run_tick" => __xlate_ut_catch_future(async { (self._run_tick(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_tick_without_grant_does_not_save" => __xlate_ut_catch_future(async { (self.test_tick_without_grant_does_not_save()).await; }).await,
+                        "test_tick_with_grant_saves" => __xlate_ut_catch_future(async { (self.test_tick_with_grant_saves()).await; }).await,
+                        "test_tick_with_nobody_in_vc_does_not_save" => __xlate_ut_catch_future(async { (self.test_tick_with_nobody_in_vc_does_not_save()).await; }).await,
+                        "test_tick_clears_stale_measurement_and_saves" => __xlate_ut_catch_future(async { (self.test_tick_clears_stale_measurement_and_saves()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5610,11 +5610,11 @@ impl ExpVoiceStateSaveTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_run_update" => __xlate_catch_future(async { (self._run_update(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "test_join_saves_measurement_start" => __xlate_catch_future(async { (self.test_join_saves_measurement_start()).await; }).await,
-                        "test_leave_with_grant_saves" => __xlate_catch_future(async { (self.test_leave_with_grant_saves()).await; }).await,
-                        "test_leave_without_grant_still_saves_measurement_stop" => __xlate_catch_future(async { (self.test_leave_without_grant_still_saves_measurement_stop()).await; }).await,
-                        "test_leave_without_any_change_does_not_save" => __xlate_catch_future(async { (self.test_leave_without_any_change_does_not_save()).await; }).await,
+                        "_run_update" => __xlate_ut_catch_future(async { (self._run_update(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
+                        "test_join_saves_measurement_start" => __xlate_ut_catch_future(async { (self.test_join_saves_measurement_start()).await; }).await,
+                        "test_leave_with_grant_saves" => __xlate_ut_catch_future(async { (self.test_leave_with_grant_saves()).await; }).await,
+                        "test_leave_without_grant_still_saves_measurement_stop" => __xlate_ut_catch_future(async { (self.test_leave_without_grant_still_saves_measurement_stop()).await; }).await,
+                        "test_leave_without_any_change_does_not_save" => __xlate_ut_catch_future(async { (self.test_leave_without_any_change_does_not_save()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5938,7 +5938,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_tick_clears_stale_measurement_and_saves()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_tick_clears_stale_measurement_and_saves()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5976,7 +5976,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_tick_with_grant_saves()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_tick_with_grant_saves()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6014,7 +6014,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_tick_with_nobody_in_vc_does_not_save()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_tick_with_nobody_in_vc_does_not_save()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6052,7 +6052,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_tick_without_grant_does_not_save()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_tick_without_grant_does_not_save()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6094,7 +6094,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_saves_measurement_start()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_saves_measurement_start()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6132,7 +6132,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_leave_with_grant_saves()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_leave_with_grant_saves()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6170,7 +6170,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_leave_without_any_change_does_not_save()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_leave_without_any_change_does_not_save()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6208,7 +6208,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_leave_without_grant_still_saves_measurement_stop()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_leave_without_grant_still_saves_measurement_stop()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

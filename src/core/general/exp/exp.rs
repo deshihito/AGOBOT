@@ -236,14 +236,14 @@ pub fn __global__EXP_DATA() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<Option<Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Lock>>> = std::sync::OnceLock::new();
+pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn _exp_lock() -> Lock {
+pub fn _exp_lock() -> Value {
     if __global__EXP_LOCK().lock().unwrap().clone().is_none() {
-        *__global__EXP_LOCK().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
+        *__global__EXP_LOCK().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
     }
     (__global__EXP_LOCK().lock().unwrap().clone()).clone().unwrap()
 }

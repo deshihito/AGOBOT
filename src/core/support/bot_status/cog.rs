@@ -5,6 +5,8 @@
 //! 「停止・再起動中の疑い」を表示できる。
 //! 書き出しに失敗しても Bot の動作は止めない（次回周期で再試行する）。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -948,11 +950,12 @@ pub fn trim_released_heap() -> bool {
     unreachable!();
 }
 
+#[derive(Clone)]
 pub struct BotStatusCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
     pub started_at: __XlateDatetime,
-    pub _initial_task: Option<Task>,
+    pub _initial_task: Option<Value>,
 }
 impl BotStatusCog {
     pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("BotStatusCog".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), started_at: __XlateDatetime::from_timestamp(0.0, None), _initial_task: None } }

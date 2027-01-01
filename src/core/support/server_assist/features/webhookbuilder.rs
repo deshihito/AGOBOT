@@ -2152,8 +2152,8 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
     {
         let __never_0 = todo!("UNIMPLEMENTED: method `webhooks` has no rule");
         let mut webhook = match __never_0 {};
-        let mut owner = getattr(match webhook {}, "user", ());
-        if (getattr(match webhook {}, "name", ()) == WEBHOOK_NAME && ((bot_user_id.is_none() || (({ let _ = (owner); false } && owner.id == bot_user_id.unwrap())))) && { let _ = (getattr(match webhook {}, "token", ())); false }) {
+        let mut owner = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") && ((bot_user_id.is_none() || ((match owner {} && match owner {})))) && todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")) {
             { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = match webhook {}; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
             return match webhook {};
         }

@@ -946,6 +946,7 @@ pub const NAMESPACE: &str = "muted";
 
 // UNIMPLEMENTED: function `parse_guild` has unannotated parameter(s): value (core/support/muted/cog.py:16:0)
 
+#[derive(Clone)]
 pub struct Muted {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
@@ -1052,7 +1053,7 @@ impl Muted {
             (self.store.delete(format!("{}", guild_id), true)).await;
         }
     }
-    pub async fn load_remote(&self) {
+    pub async fn load_remote(&mut self) {
         let mut local_guilds = ((self.mute_tasks).keys().cloned().collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>()).union(&((self.admin_roles).keys().cloned().collect::<Vec<_>>().into_iter().collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
         let mut local_only_values = serde_json::Value::Object(vec![].into_iter().collect());
         let mut remote = (self.store.load_all()).await;
@@ -1157,9 +1158,9 @@ impl Muted {
         }
     }
     // UNIMPLEMENTED: decorator `@check_mute_expiry.before_loop` is unsupported by default (core/support/muted/cog.py:130:4)
-    pub async fn before_check_mute_expiry(&self) {
-        let mut wait = getattr(self.bot, "wait_until_ready", ());
-        if { let _ = (wait); false } {
+    pub async fn before_check_mute_expiry(&mut self) {
+        let mut wait = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match wait {} {
             (wait()).await;
         }
         {
@@ -1271,13 +1272,13 @@ impl Muted {
     pub async fn _unmute(&self, guild_id: i64, user_id: i64) -> bool {
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         if match guild {} {
-            let mut is_ready = getattr(self.bot, "is_ready", ());
-            return ({ let _ = (is_ready); false } && is_ready());
+            let mut is_ready = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            return (match is_ready {} && is_ready());
         }
         let mut member = match guild {};
         if match member {} {
-            let mut fetch_member = getattr(match guild {}, "fetch_member", ());
-            if { let _ = &fetch_member; false } {
+            let mut fetch_member = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if callable(match fetch_member {}) {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_23: Option<bool> = None;

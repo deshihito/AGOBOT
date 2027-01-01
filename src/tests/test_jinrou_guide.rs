@@ -4340,7 +4340,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8036,8 +8036,8 @@ impl RoleNoticeTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "game" => __xlate_catch(|| { self.game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_role_notice_includes_guide_in_same_message" => __xlate_catch_future(async { (self.test_role_notice_includes_guide_in_same_message()).await; }).await,
-                        "test_hidden_role_is_not_leaked" => __xlate_catch_future(async { (self.test_hidden_role_is_not_leaked()).await; }).await,
+                        "test_role_notice_includes_guide_in_same_message" => __xlate_ut_catch_future(async { (self.test_role_notice_includes_guide_in_same_message()).await; }).await,
+                        "test_hidden_role_is_not_leaked" => __xlate_ut_catch_future(async { (self.test_hidden_role_is_not_leaked()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8117,8 +8117,8 @@ impl PhaseButtonTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_button_sends_ephemeral_phase_help" => __xlate_catch_future(async { (self.test_button_sends_ephemeral_phase_help()).await; }).await,
-                        "test_phase_messages_have_help_button" => __xlate_catch_future(async { (self.test_phase_messages_have_help_button()).await; }).await,
+                        "test_button_sends_ephemeral_phase_help" => __xlate_ut_catch_future(async { (self.test_button_sends_ephemeral_phase_help()).await; }).await,
+                        "test_phase_messages_have_help_button" => __xlate_ut_catch_future(async { (self.test_phase_messages_have_help_button()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8158,12 +8158,12 @@ impl PhaseButtonTest {
         let mut real = asyncio.sleep;
         jinrou.asyncio.sleep = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_jinrou_guide.py:158:8)
-        let mut labels = { let mut __out: Vec<_> = Vec::new(); for k in sent.iter() { if (*k).get("view") { for i in (*k)["view"].walk_children().into_iter() { __out.push(getattr(i, "label", ())); }}} __out };
+        let mut labels = { let mut __out: Vec<_> = Vec::new(); for k in sent.iter() { if (*k).get("view") { for i in (*k)["view"].walk_children().into_iter() { __out.push(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")); }}} __out };
         __xlate_assert_in(__XlatePyVal::Str(("？").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_35| { let _ = (__pyv_35); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut night = crate::core::game::jinrou::views::NightActionView::new(game);
         night.add_help_button(crate::core::game::jinrou::jinrou_guide::PhaseHelpButton::new("night".to_string(), |_| (), { None }));
         let mut button_labels = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match button_labels {}, __XlatePyVal::List(vec![__XlatePyVal::Str(("夜のアクション").to_string()), __XlatePyVal::Str(("？").to_string())]), self.__base.long_message, None);
     }
 }
 
@@ -8209,8 +8209,8 @@ impl YandereTeamTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "game" => __xlate_catch(|| { self.game(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_yandere_is_wolf_side" => __xlate_catch(|| { self.test_yandere_is_wolf_side(); }),
-                        "test_parity_counts_yandere" => __xlate_catch_future(async { (self.test_parity_counts_yandere()).await; }).await,
-                        "test_yandere_alone_does_not_keep_game_going" => __xlate_catch_future(async { (self.test_yandere_alone_does_not_keep_game_going()).await; }).await,
+                        "test_parity_counts_yandere" => __xlate_ut_catch_future(async { (self.test_parity_counts_yandere()).await; }).await,
+                        "test_yandere_alone_does_not_keep_game_going" => __xlate_ut_catch_future(async { (self.test_yandere_alone_does_not_keep_game_going()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8265,7 +8265,7 @@ impl YandereTeamTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。".to_string());
         let mut winners = match cog {};
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__xlate_py_sorted_of(match winners {}), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_yandere_alone_does_not_keep_game_going(&mut self) {
         let mut game = self.game(HashMap::from([(1, "人狼".to_string()), (2, "ヤンデレ".to_string()), (3, "占い師".to_string()), (4, "騎士".to_string())]), Some(std::collections::HashSet::from([2, 3, 4])));
@@ -8427,7 +8427,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_button_sends_ephemeral_phase_help()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_button_sends_ephemeral_phase_help()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8465,7 +8465,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_phase_messages_have_help_button()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_phase_messages_have_help_button()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8625,7 +8625,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_hidden_role_is_not_leaked()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_hidden_role_is_not_leaked()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8663,7 +8663,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_role_notice_includes_guide_in_same_message()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_role_notice_includes_guide_in_same_message()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8709,7 +8709,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_parity_counts_yandere()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_parity_counts_yandere()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8751,7 +8751,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_yandere_alone_does_not_keep_game_going()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_yandere_alone_does_not_keep_game_going()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

@@ -2482,10 +2482,11 @@ pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
 }
 
 pub fn is_missing_table(error: Exception) -> bool {
-    let mut text = format!("{} {} {}", getattr(error, "code", ""), getattr(error, "message", ""), error);
+    let mut text = format!("{} {} {}", todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), error);
     { let __t = (("TABLE_NOT_FOUND".to_string(), "TABLE_NOT_ALLOWED".to_string(), "PGRST205".to_string(), "42P01".to_string(), ("does not exist").to_string(), ("Could not find the table").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.any(|s| text.contains(&s))
 }
 
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct KVStore {
     pub namespace: String,
     pub client: Value,
@@ -2498,13 +2499,13 @@ pub struct KVStore {
     pub _warned: bool,
     pub _remote_down: bool,
     pub _pending: Value,
-    pub _locks: HashMap<String, Lock>,
-    pub _tasks: HashSet<Task>,
-    pub _retry_task: Option<Task>,
+    pub _locks: Value,
+    pub _tasks: HashSet<Value>,
+    pub _retry_task: Option<Value>,
     pub _local_versions: HashMap<String, i64>,
 }
 impl KVStore {
-    pub fn __xlate_placeholder() -> Self { Self { namespace: String::new(), client: serde_json::Value::Null, path: String::new(), timeout: 0.0f64, retry_delay: 0.0f64, max_retry_delay: 0.0f64, _remote_only: false, _remote_disabled: false, _warned: false, _remote_down: false, _pending: serde_json::Value::Null, _locks: std::collections::HashMap::new(), _tasks: std::collections::HashSet::new(), _retry_task: None, _local_versions: std::collections::HashMap::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { namespace: String::new(), client: serde_json::Value::Null, path: String::new(), timeout: 0.0f64, retry_delay: 0.0f64, max_retry_delay: 0.0f64, _remote_only: false, _remote_disabled: false, _warned: false, _remote_down: false, _pending: serde_json::Value::Null, _locks: serde_json::Value::Null, _tasks: std::collections::HashSet::new(), _retry_task: None, _local_versions: std::collections::HashMap::new() } }
     pub fn new(namespace: String, client: &Value, path: Option<String>, timeout: f64, retry_delay: f64, max_retry_delay: f64, remote_only: bool) -> Self {
         let mut client = client.clone();
         if client == __data__MISSING() {
@@ -2514,7 +2515,7 @@ impl KVStore {
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Self> {
                     // project import `config` resolved via crate::
-                    client = { let _ = (getattr(config, "db_api", ())); serde_json::Value::Null };
+                    client = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
                     None
                 }));
                 match __try_res_4 {
@@ -2553,7 +2554,7 @@ impl KVStore {
             }
         }
         _instances.add(self);
-        Self { namespace, client, path: { let __v = (path).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"BOT_KV_FILE").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { DEFAULT_PATH.to_string() } } } }, timeout, retry_delay, max_retry_delay, _remote_only: remote_only, _remote_disabled: false, _warned: false, _remote_down: false, _pending: if remote_only { serde_json::Value::Object(vec![].into_iter().collect()) } else { self._load_pending() }, _locks: HashMap::new(), _tasks: std::collections::HashSet::new(), _retry_task: None, _local_versions: HashMap::new() }
+        Self { namespace, client, path: { let __v = (path).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"BOT_KV_FILE").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { DEFAULT_PATH.to_string() } } } }, timeout, retry_delay, max_retry_delay, _remote_only: remote_only, _remote_disabled: false, _warned: false, _remote_down: false, _pending: if remote_only { serde_json::Value::Object(vec![].into_iter().collect()) } else { self._load_pending() }, _locks: serde_json::Value::Object(vec![].into_iter().collect()), _tasks: std::collections::HashSet::new(), _retry_task: None, _local_versions: HashMap::new() }
     }
     pub fn remote_enabled(&self) -> bool {
         (__xlate_value_compare("is-not", &self.client, &{ let _ = (()); serde_json::Value::Null }) && !(self._remote_disabled))
@@ -2579,21 +2580,21 @@ impl KVStore {
             __data_logger().info(&format!("自前API の {} への接続が復旧しました（{}）", TABLE, action));
         }
     }
-    pub async fn _wait_for_thread(&self, future: Future) -> bool {
+    pub async fn _wait_for_thread(&self, future: &Value) -> bool {
         let mut cancelled = false;
         while true {
-            if future.done() {
+            if todo!("UNIMPLEMENTED: method `done` has no rule") {
                 break;
             }
             // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/support/storage.py:148:12)
         }
-        if !(future.cancelled()) {
+        if todo!("UNIMPLEMENTED: method `cancelled` has no rule") {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_10: Option<bool> = None;
                 let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                    future.exception();
+                    todo!("UNIMPLEMENTED: method `exception` has no rule");
                     None
                 }));
                 match __try_res_9 {
@@ -2646,7 +2647,7 @@ impl KVStore {
         while true {
             // UNIMPLEMENTED: return type of `build` cannot be determined uniquely from its return statements (core/support/storage.py:193:12)
             let mut response = (self._run(build)).await;
-            let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
+            let mut rows = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
             for row in rows.iter().cloned() {
                 result[format!("{}", __xlate_str_index(&row, "key" as i64))] = { let _ = (todo!("UNIMPLEMENTED: method `get` has no rule")); serde_json::Value::Null };
             }
@@ -2657,7 +2658,7 @@ impl KVStore {
         }
         result
     }
-    pub async fn _load_remote_only(&self, r#match: Option<Value>) -> Value {
+    pub async fn _load_remote_only(&mut self, r#match: Option<Value>) -> Value {
         if !(self.remote_enabled()) {
             __xlate_raise("RuntimeError", format!("{}", "remote_only の KVStore は自前APIが使えません"));
         }
@@ -2712,14 +2713,14 @@ impl KVStore {
     pub async fn _delete_remote(&self, key: String) {
         (self._run(|| todo!("UNIMPLEMENTED: method `eq` has no rule"))).await;
     }
-    pub fn _lock_for_key(&mut self, key: String) -> Lock {
-        let mut lock = self._locks.get(&key).cloned();
-        if lock.is_none() {
+    pub fn _lock_for_key(&mut self, key: String) -> Value {
+        let mut lock = (__get(&self._locks, &key)).clone();
+        if __xlate_value_compare("is", &lock, &{ let _ = (()); serde_json::Value::Null }) {
             // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/support/storage.py:229:12)
         }
-        (lock).clone().unwrap()
+        lock
     }
-    pub fn _spawn(&mut self, coro: Option<bool>) -> Task {
+    pub fn _spawn(&mut self, coro: Option<bool>) -> Value {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         { self._tasks.insert(match task {}); };
         match task {};
@@ -2730,7 +2731,7 @@ impl KVStore {
             // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/storage.py:245:12)
         }
     }
-    pub async fn _write_in_background(&self, key: String) {
+    pub async fn _write_in_background(&mut self, key: String) {
         if !((self._write_key(key)).await) {
             self._schedule_retry();
         }
@@ -2759,7 +2760,7 @@ impl KVStore {
             }
         }
     }
-    pub async fn flush(&self, timeout: f64) -> bool {
+    pub async fn flush(&mut self, timeout: f64) -> bool {
         if !(__truthy(&(self._pending))) {
             return true;
         }
@@ -2773,12 +2774,12 @@ impl KVStore {
         if match pending {} {
             return false;
         }
-        (!(__truthy(&(self._pending))) && match done {}.all(|task| (match task {} && match task {} && match task {})))
+        (!(__truthy(&(self._pending))) && match done {})
     }
     pub async fn aclose(&self) {
         let mut tasks = self._tasks.iter().cloned().collect::<Vec<_>>();
         for task in tasks.iter().cloned() {
-            task.cancel();
+            todo!("UNIMPLEMENTED: method `cancel` has no rule");
         }
         if !(tasks).is_empty() {
             todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
@@ -2951,7 +2952,7 @@ impl KVStore {
     pub fn _bump(&mut self, key: String) {
         self._local_versions.insert(key, self._local_versions.get(&key).cloned().unwrap_or(0) + 1);
     }
-    pub async fn load_all(&self) -> Value {
+    pub async fn load_all(&mut self) -> Value {
         if self._remote_only {
             return (self._load_remote_only({ None })).await;
         }
@@ -2965,14 +2966,14 @@ impl KVStore {
         }
         todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")
     }
-    pub async fn load_matching(&self, r#match: &Value) -> Value {
+    pub async fn load_matching(&mut self, r#match: &Value) -> Value {
         if self._remote_only {
             return (self._load_remote_only(Some((r#match).clone()))).await;
         }
         let mut records = (self.load_all()).await;
         serde_json::Value::Object(records.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if _value_matches(&(v), r#match) { Some((k, (v).clone())) } else { None } }).collect::<serde_json::Map<_, _>>())
     }
-    pub async fn load_one(&self, mut key: String) -> Value {
+    pub async fn load_one(&mut self, mut key: String) -> Value {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
@@ -2980,7 +2981,7 @@ impl KVStore {
             }
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (response) escape into enclosing scope (core/support/storage.py:497:12)
             self._remote_recovered("読み込み".to_string());
-            let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
+            let mut rows = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
             return if !(rows).is_empty() { todo!("UNIMPLEMENTED: method `get` has no rule") } else { () };
         }
         if self.remote_enabled() {
@@ -2994,7 +2995,7 @@ impl KVStore {
         let mut local = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         match local {}
     }
-    pub async fn set(&self, mut key: String, value: &Value, wait: bool) {
+    pub async fn set(&mut self, mut key: String, value: &Value, wait: bool) {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
@@ -3061,7 +3062,7 @@ impl KVStore {
             self._spawn({ let _ = (self._write_in_background(key)); None });
         }
     }
-    pub async fn delete(&self, mut key: String, wait: bool) {
+    pub async fn delete(&mut self, mut key: String, wait: bool) {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
@@ -3136,7 +3137,7 @@ pub async fn flush_all(timeout: f64) -> bool {
         return true;
     }
     let mut results = todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
-    match results {}.all(|result| match result {})
+    match results {}
 }
 
 pub fn main() {

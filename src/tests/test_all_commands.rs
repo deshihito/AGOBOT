@@ -4117,7 +4117,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8079,7 +8079,7 @@ impl AllCommandsTest {
         *AllCommandsTest::__classvar_db_api().lock().unwrap() = FakeDBAPI::new();
         // project import `config` resolved via crate::
         // project import `core.support` resolved via crate::
-        *AllCommandsTest::__classvar_patches().lock().unwrap() = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)")];
+        *AllCommandsTest::__classvar_patches().lock().unwrap() = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
         for item in AllCommandsTest::__classvar_patches().lock().unwrap().clone().iter().cloned() {
             (item).start();
         }

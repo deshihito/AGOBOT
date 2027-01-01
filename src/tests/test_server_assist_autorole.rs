@@ -3489,7 +3489,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7106,16 +7106,16 @@ impl AutoRoleSettingsTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
-                        "test_role_ids_are_deduplicated_and_limited" => __xlate_catch_future(async { (self.test_role_ids_are_deduplicated_and_limited()).await; }).await,
+                        "test_role_ids_are_deduplicated_and_limited" => __xlate_ut_catch_future(async { (self.test_role_ids_are_deduplicated_and_limited()).await; }).await,
                         "test_assignable_roles_exclude_everyone_managed_and_higher" => __xlate_catch(|| { self.test_assignable_roles_exclude_everyone_managed_and_higher(); }),
-                        "test_join_assigns_configured_roles" => __xlate_catch_future(async { (self.test_join_assigns_configured_roles()).await; }).await,
-                        "test_disabled_does_nothing" => __xlate_catch_future(async { (self.test_disabled_does_nothing()).await; }).await,
-                        "test_bot_is_ignored_by_default" => __xlate_catch_future(async { (self.test_bot_is_ignored_by_default()).await; }).await,
-                        "test_bot_can_be_included" => __xlate_catch_future(async { (self.test_bot_can_be_included()).await; }).await,
-                        "test_forbidden_is_swallowed" => __xlate_catch_future(async { (self.test_forbidden_is_swallowed()).await; }).await,
+                        "test_join_assigns_configured_roles" => __xlate_ut_catch_future(async { (self.test_join_assigns_configured_roles()).await; }).await,
+                        "test_disabled_does_nothing" => __xlate_ut_catch_future(async { (self.test_disabled_does_nothing()).await; }).await,
+                        "test_bot_is_ignored_by_default" => __xlate_ut_catch_future(async { (self.test_bot_is_ignored_by_default()).await; }).await,
+                        "test_bot_can_be_included" => __xlate_ut_catch_future(async { (self.test_bot_can_be_included()).await; }).await,
+                        "test_forbidden_is_swallowed" => __xlate_ut_catch_future(async { (self.test_forbidden_is_swallowed()).await; }).await,
                         "test_settings_view_lists_only_assignable_roles" => __xlate_catch(|| { self.test_settings_view_lists_only_assignable_roles(); }),
-                        "test_select_rejects_missing_manage_roles" => __xlate_catch_future(async { (self.test_select_rejects_missing_manage_roles()).await; }).await,
-                        "test_select_rejects_role_above_actor" => __xlate_catch_future(async { (self.test_select_rejects_role_above_actor()).await; }).await,
+                        "test_select_rejects_missing_manage_roles" => __xlate_ut_catch_future(async { (self.test_select_rejects_missing_manage_roles()).await; }).await,
+                        "test_select_rejects_role_above_actor" => __xlate_ut_catch_future(async { (self.test_select_rejects_role_above_actor()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7185,7 +7185,7 @@ impl AutoRoleSettingsTest {
         let mut member = FakeMember::new(guild, 1, false);
         { let __mock = (member.add_roles).clone(); __mock.set_side_exc("Forbidden", __xlate_py_repr(&__XlatePyVal::Tuple(vec![{ let __pyo_11 = &((__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(403)).unwrap()), ("reason".to_string(), serde_json::to_value(&("Forbidden")).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_11), "SimpleNamespace".to_string(), __pyo_11.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }, __XlatePyVal::Str(("missing permissions").to_string())]))); }
         __xlate_log_capture_begin(Some("core.support.server_assist.features.autorole".to_string()), 30i64);
-        let __ut_res_12 = __xlate_catch_future(async {
+        let __ut_res_12 = __xlate_ut_catch_future(async {
             (crate::core::support::server_assist::features::autorole::on_member_join({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(member)).unwrap()))).await;
         }).await;
         let __ut_records_13 = __xlate_log_capture_end();
@@ -7302,7 +7302,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_can_be_included()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_can_be_included()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7344,7 +7344,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_is_ignored_by_default()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_is_ignored_by_default()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7428,7 +7428,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_disabled_does_nothing()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_disabled_does_nothing()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7512,7 +7512,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_forbidden_is_swallowed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_forbidden_is_swallowed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7554,7 +7554,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_assigns_configured_roles()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_assigns_configured_roles()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7596,7 +7596,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_role_ids_are_deduplicated_and_limited()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_role_ids_are_deduplicated_and_limited()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7638,7 +7638,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_rejects_missing_manage_roles()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_rejects_missing_manage_roles()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7680,7 +7680,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_rejects_role_above_actor()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_rejects_role_above_actor()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

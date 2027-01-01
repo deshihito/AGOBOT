@@ -2309,7 +2309,7 @@ impl LoveLetter {
             while !(game.round_over) {
                 (self._run_turn(session)).await;
             }
-            let mut winners = (game.round_winners.iter().cloned().map(|pid| (members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>().join("、");
+            let mut winners = ((game.round_winners.iter().cloned().map(|pid| (members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join("、");
             (safe_delete(match round_msg {})).await;
             todo!("UNIMPLEMENTED: method `send` has no rule");
             if game.game_winner.is_none() {

@@ -1377,7 +1377,7 @@ pub fn build_action_guides() -> Value {
                 description = __str_of(&({ let __v = (__get(&guide, "summary")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(description)).unwrap() } }));
                 let mut players = { let __v = (__get(&guide, "players")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } };
                 let mut duration = { let __v = (__get(&guide, "duration")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } };
-                note = ({ let __t = ((players, duration)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.filter(|part| __truthy(&(part))).map(|part| part)).collect::<Vec<_>>().join("／");
+                note = (({ let __t = ((players, duration)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.filter(|part| __truthy(&(part))).map(|part| part)).collect::<Vec<_>>()).iter().map(|__v| __v.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join("／");
             }
             let mut entry = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(spec.id)).unwrap()), (("value").to_string(), serde_json::to_value(&(spec.value)).unwrap()), (("title").to_string(), serde_json::to_value(&(spec.label)).unwrap()), (("description").to_string(), serde_json::to_value(&(description)).unwrap())].into_iter().collect());
             if !(note).is_empty() {

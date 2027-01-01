@@ -2858,7 +2858,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6400,7 +6400,7 @@ impl KVStoreLoopBlockingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_set_writes_local_file_off_the_event_loop_thread" => __xlate_catch_future(async { (self.test_set_writes_local_file_off_the_event_loop_thread()).await; }).await,
+                        "test_set_writes_local_file_off_the_event_loop_thread" => __xlate_ut_catch_future(async { (self.test_set_writes_local_file_off_the_event_loop_thread()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6463,8 +6463,8 @@ impl KVStoreFailureLoggingTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_store" => __xlate_catch(|| { self.make_store(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_failure_warns_and_recovery_is_logged" => __xlate_catch_future(async { (self.test_failure_warns_and_recovery_is_logged()).await; }).await,
-                        "test_timeout_error_is_logged_with_repr" => __xlate_catch_future(async { (self.test_timeout_error_is_logged_with_repr()).await; }).await,
+                        "test_failure_warns_and_recovery_is_logged" => __xlate_ut_catch_future(async { (self.test_failure_warns_and_recovery_is_logged()).await; }).await,
+                        "test_timeout_error_is_logged_with_repr" => __xlate_ut_catch_future(async { (self.test_timeout_error_is_logged_with_repr()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6502,7 +6502,7 @@ impl KVStoreFailureLoggingTest {
         let mut client = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, todo!("UNIMPLEMENTED: `asyncio.TimeoutError()` requires an async runtime (tokio/async-std) and is unsupported"));
         let mut store = self.make_store(tmp, client);
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
-        let __ut_res_14 = __xlate_catch_future(async {
+        let __ut_res_14 = __xlate_ut_catch_future(async {
             (store.load_all()).await;
         }).await;
         let __ut_records_15 = __xlate_log_capture_end();
@@ -6545,7 +6545,7 @@ impl GuildSettingsRecoveryTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_settings_recover_on_reload_after_api_outage" => __xlate_catch_future(async { (self.test_settings_recover_on_reload_after_api_outage()).await; }).await,
+                        "test_settings_recover_on_reload_after_api_outage" => __xlate_ut_catch_future(async { (self.test_settings_recover_on_reload_after_api_outage()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6607,7 +6607,7 @@ impl WelcomeDispatchRefreshTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_dispatch_reloads_settings_so_welcome_fires" => __xlate_catch_future(async { (self.test_dispatch_reloads_settings_so_welcome_fires()).await; }).await,
+                        "test_dispatch_reloads_settings_so_welcome_fires" => __xlate_ut_catch_future(async { (self.test_dispatch_reloads_settings_so_welcome_fires()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6738,8 +6738,8 @@ impl PartyRankingHealthTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_monthly_view_failure_warns_and_falls_back_to_memory" => __xlate_catch_future(async { (self.test_monthly_view_failure_warns_and_falls_back_to_memory()).await; }).await,
-                        "test_remote_disabled_recovers_after_cooldown" => __xlate_catch_future(async { (self.test_remote_disabled_recovers_after_cooldown()).await; }).await,
+                        "test_monthly_view_failure_warns_and_falls_back_to_memory" => __xlate_ut_catch_future(async { (self.test_monthly_view_failure_warns_and_falls_back_to_memory()).await; }).await,
+                        "test_remote_disabled_recovers_after_cooldown" => __xlate_ut_catch_future(async { (self.test_remote_disabled_recovers_after_cooldown()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6810,7 +6810,7 @@ impl SokunukeConcurrentJoinTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_concurrent_joins_do_not_lose_entries" => __xlate_catch_future(async { (self.test_concurrent_joins_do_not_lose_entries()).await; }).await,
+                        "test_concurrent_joins_do_not_lose_entries" => __xlate_ut_catch_future(async { (self.test_concurrent_joins_do_not_lose_entries()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6908,7 +6908,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_settings_recover_on_reload_after_api_outage()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_settings_recover_on_reload_after_api_outage()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6950,7 +6950,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_failure_warns_and_recovery_is_logged()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_failure_warns_and_recovery_is_logged()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6988,7 +6988,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_timeout_error_is_logged_with_repr()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_timeout_error_is_logged_with_repr()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7030,7 +7030,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_set_writes_local_file_off_the_event_loop_thread()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_set_writes_local_file_off_the_event_loop_thread()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7072,7 +7072,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_monthly_view_failure_warns_and_falls_back_to_memory()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_monthly_view_failure_warns_and_falls_back_to_memory()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7110,7 +7110,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_remote_disabled_recovers_after_cooldown()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_remote_disabled_recovers_after_cooldown()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7152,7 +7152,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_concurrent_joins_do_not_lose_entries()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_concurrent_joins_do_not_lose_entries()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7194,7 +7194,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_dispatch_reloads_settings_so_welcome_fires()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_dispatch_reloads_settings_so_welcome_fires()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

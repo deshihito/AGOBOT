@@ -1237,7 +1237,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4788,10 +4788,10 @@ impl PatchApplicationTest {
     }
     pub fn test_patch_adds_all_methods(&mut self) {
         crate::core::vc::voice_recv_patch::patch_voice_recv_client();
-        __xlate_assert_true(__XlatePyVal::Bool((getattr(VC_CLS, "_dave_patch_applied", false))), self.__base.long_message, None);
+        __xlate_assert_true(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), self.__base.long_message, None);
         for name in { let __t = (("dave_is_active".to_string(), "dave_is_ready".to_string(), "dave_decrypt".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            __xlate_assert_true(__XlatePyVal::Bool((hasattr(VC_CLS, name))), self.__base.long_message, Some(format!("{}", name)));
-            __xlate_assert_eq(__xlate_py_from_json(&(getattr(VC_CLS, name).get("__module__").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("core.vc.voice_recv_patch").to_string()), self.__base.long_message, None);
+            __xlate_assert_true(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, Some(format!("{}", name)));
+            __xlate_assert_eq(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known").get("__module__").cloned().unwrap_or(serde_json::Value::Null), __XlatePyVal::Str(("core.vc.voice_recv_patch").to_string()), self.__base.long_message, None);
         }
     }
     pub fn test_patch_is_idempotent(&mut self) {
@@ -4810,7 +4810,7 @@ impl PatchApplicationTest {
             todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
-        __xlate_assert_true(__XlatePyVal::Bool((hasattr(VC_CLS, "dave_is_ready"))), self.__base.long_message, None);
+        __xlate_assert_true(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 

@@ -3744,7 +3744,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7274,8 +7274,8 @@ impl GameRankingVisibilityTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_ranking_button_posts_publicly" => __xlate_catch_future(async { (self.test_ranking_button_posts_publicly()).await; }).await,
-                        "test_rating_button_stays_ephemeral" => __xlate_catch_future(async { (self.test_rating_button_stays_ephemeral()).await; }).await,
+                        "test_ranking_button_posts_publicly" => __xlate_ut_catch_future(async { (self.test_ranking_button_posts_publicly()).await; }).await,
+                        "test_rating_button_stays_ephemeral" => __xlate_ut_catch_future(async { (self.test_rating_button_stays_ephemeral()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7343,7 +7343,7 @@ impl MusicQueueVisibilityTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_queue_impl_posts_publicly" => __xlate_catch_future(async { (self.test_queue_impl_posts_publicly()).await; }).await,
+                        "test_queue_impl_posts_publicly" => __xlate_ut_catch_future(async { (self.test_queue_impl_posts_publicly()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7399,7 +7399,7 @@ impl MarketChartVisibilityTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_market_panel_posts_chart_file_publicly" => __xlate_catch_future(async { (self.test_market_panel_posts_chart_file_publicly()).await; }).await,
+                        "test_market_panel_posts_chart_file_publicly" => __xlate_ut_catch_future(async { (self.test_market_panel_posts_chart_file_publicly()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7464,8 +7464,8 @@ impl GeneralRankingVisibilityTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_exp_ranking_dispatch_posts_publicly" => __xlate_catch_future(async { (self.test_exp_ranking_dispatch_posts_publicly()).await; }).await,
-                        "test_exp_status_dispatch_is_public" => __xlate_catch_future(async { (self.test_exp_status_dispatch_is_public()).await; }).await,
+                        "test_exp_ranking_dispatch_posts_publicly" => __xlate_ut_catch_future(async { (self.test_exp_ranking_dispatch_posts_publicly()).await; }).await,
+                        "test_exp_status_dispatch_is_public" => __xlate_ut_catch_future(async { (self.test_exp_status_dispatch_is_public()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7487,7 +7487,7 @@ impl GeneralRankingVisibilityTest {
         let (mut interaction, mut _sent) = fake_interaction();
         match cog {};
         let mut kwargs = self.followup_kwargs(interaction);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("view").to_string()), match kwargs {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_exp_status_dispatch_is_public(&mut self) {
@@ -7497,7 +7497,7 @@ impl GeneralRankingVisibilityTest {
         let (mut interaction, mut _sent) = fake_interaction();
         match cog {};
         let mut kwargs = self.followup_kwargs(interaction);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("view").to_string()), match kwargs {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -7591,7 +7591,7 @@ impl Wave2PublicSourceTest {
         for rel in { let __t = (("core/game/hub/cog.py".to_string(), "core/vc/hub.py".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut src = self.read(rel);
             __xlate_assert_in(__XlatePyVal::Str(("await interaction.response.defer(thinking=True)").to_string()), __XlatePyVal::Str((src).to_string()), self.__base.long_message, Some(format!("{}", rel)));
-            __xlate_assert_true({ let __pyb_6 = __XlatePyVal::Bool({ let __pyc_4 = __XlatePyVal::Str(("await interaction.followup.send(view=as_panel_v2(view))").to_string()); let __pyc_5 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_4, &__pyc_5) }); if __xlate_py_truthy(&__pyb_6) { __pyb_6 } else { __XlatePyVal::Bool({ let __pyc_2 = __XlatePyVal::Str(("await interaction.followup.send(view=panel)").to_string()); let __pyc_3 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_2, &__pyc_3) }) } }, self.__base.long_message, Some(format!("{}", rel)));
+            __xlate_assert_true({ let __pyb_5 = __XlatePyVal::Bool({ let __pyc_3 = __XlatePyVal::Str(("await interaction.followup.send(view=as_panel_v2(view))").to_string()); let __pyc_4 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_3, &__pyc_4) }); if __xlate_py_truthy(&__pyb_5) { __pyb_5 } else { __XlatePyVal::Bool({ let __pyc_1 = __XlatePyVal::Str(("await interaction.followup.send(view=panel)").to_string()); let __pyc_2 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_1, &__pyc_2) }) } }, self.__base.long_message, Some(format!("{}", rel)));
         }
     }
     pub fn test_panels_have_owner_checks(&mut self) {
@@ -7642,7 +7642,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_ranking_button_posts_publicly()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_ranking_button_posts_publicly()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7680,7 +7680,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_rating_button_stays_ephemeral()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_rating_button_stays_ephemeral()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7802,7 +7802,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exp_ranking_dispatch_posts_publicly()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exp_ranking_dispatch_posts_publicly()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7840,7 +7840,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_exp_status_dispatch_is_public()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_exp_status_dispatch_is_public()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7882,7 +7882,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_market_panel_posts_chart_file_publicly()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_market_panel_posts_chart_file_publicly()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7924,7 +7924,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_queue_impl_posts_publicly()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_queue_impl_posts_publicly()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

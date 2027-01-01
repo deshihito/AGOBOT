@@ -3534,8 +3534,8 @@ pub const BG_CUTOUT_TOKEN_VERSION: &str = "v1";
 
 pub const BG_CUTOUT_PURPOSES: &[(&str, &str)] = &[("emoji", "絵文字用（256KB以下・最大128×128）"), ("sticker", "スタンプ用（512KB以下・320×320）")];
 
-pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__kv_factory() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 

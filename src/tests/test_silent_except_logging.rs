@@ -2958,7 +2958,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6510,9 +6510,9 @@ impl JinrouRatingLoggingTests {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_broken_db" => __xlate_catch(|| { self._broken_db(); }),
-                        "test_get_player_rating_logs_and_returns_default" => __xlate_catch_future(async { (self.test_get_player_rating_logs_and_returns_default()).await; }).await,
-                        "test_update_player_rating_logs" => __xlate_catch_future(async { (self.test_update_player_rating_logs()).await; }).await,
-                        "test_get_top_ratings_logs_and_returns_empty" => __xlate_catch_future(async { (self.test_get_top_ratings_logs_and_returns_empty()).await; }).await,
+                        "test_get_player_rating_logs_and_returns_default" => __xlate_ut_catch_future(async { (self.test_get_player_rating_logs_and_returns_default()).await; }).await,
+                        "test_update_player_rating_logs" => __xlate_ut_catch_future(async { (self.test_update_player_rating_logs()).await; }).await,
+                        "test_get_top_ratings_logs_and_returns_empty" => __xlate_ut_catch_future(async { (self.test_get_top_ratings_logs_and_returns_empty()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6578,7 +6578,7 @@ impl JinrouGlobalProxyLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_send_failure_logs_debug_and_returns_none" => __xlate_catch_future(async { (self.test_send_failure_logs_debug_and_returns_none()).await; }).await,
+                        "test_send_failure_logs_debug_and_returns_none" => __xlate_ut_catch_future(async { (self.test_send_failure_logs_debug_and_returns_none()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6668,7 +6668,7 @@ impl GeneralLevelupUserLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_fetch_failures_log_debug_and_return_none" => __xlate_catch_future(async { (self.test_fetch_failures_log_debug_and_return_none()).await; }).await,
+                        "test_fetch_failures_log_debug_and_return_none" => __xlate_ut_catch_future(async { (self.test_fetch_failures_log_debug_and_return_none()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6724,7 +6724,7 @@ impl SupportBulkRoleLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_member_failure_logs_debug_and_counts_failed" => __xlate_catch_future(async { (self.test_member_failure_logs_debug_and_counts_failed()).await; }).await,
+                        "test_member_failure_logs_debug_and_counts_failed" => __xlate_ut_catch_future(async { (self.test_member_failure_logs_debug_and_counts_failed()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6745,7 +6745,7 @@ impl SupportBulkRoleLoggingTests {
         let mut me = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())]);
         let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("roles".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("add_roles".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock })).unwrap()), ("remove_roles".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![("me".to_string(), serde_json::to_value(&(me)).unwrap()), ("members".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(member)).unwrap()]))).unwrap())]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (skipped, affected, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, skipped, affected) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.into_iter().map(|line| line.contains(&"一括ロール操作"))).collect::<Vec<_>>()).iter().map(|__pyv_23| __XlatePyVal::Bool(*(__pyv_23))).collect())]), self.__base.long_message, None);
     }
@@ -6784,7 +6784,7 @@ impl SupportEditAuthPanelLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_edit_failure_logs_debug_and_falls_back_to_send" => __xlate_catch_future(async { (self.test_edit_failure_logs_debug_and_falls_back_to_send()).await; }).await,
+                        "test_edit_failure_logs_debug_and_falls_back_to_send" => __xlate_ut_catch_future(async { (self.test_edit_failure_logs_debug_and_falls_back_to_send()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6837,7 +6837,7 @@ impl MusicGetDurationLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_ffprobe_failure_logs_debug_and_returns_zero" => __xlate_catch_future(async { (self.test_ffprobe_failure_logs_debug_and_returns_zero()).await; }).await,
+                        "test_ffprobe_failure_logs_debug_and_returns_zero" => __xlate_ut_catch_future(async { (self.test_ffprobe_failure_logs_debug_and_returns_zero()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6890,7 +6890,7 @@ impl DoubtPanelDeleteLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_delete_failure_logs_debug_and_continues" => __xlate_catch_future(async { (self.test_delete_failure_logs_debug_and_continues()).await; }).await,
+                        "test_delete_failure_logs_debug_and_continues" => __xlate_ut_catch_future(async { (self.test_delete_failure_logs_debug_and_continues()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6948,7 +6948,7 @@ impl MutedSyncLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_channel_failure_logs_debug_and_counts_failed" => __xlate_catch_future(async { (self.test_channel_failure_logs_debug_and_counts_failed()).await; }).await,
+                        "test_channel_failure_logs_debug_and_counts_failed" => __xlate_ut_catch_future(async { (self.test_channel_failure_logs_debug_and_counts_failed()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -6968,7 +6968,7 @@ impl MutedSyncLoggingTests {
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(channel)).unwrap()]))).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut select = __XlateNamespace::new(vec![("values".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("link").to_string())]))).unwrap())]);
         __xlate_log_capture_begin(Some("cogs.muted".to_string()), 10i64);
-        let __ut_res_36 = __xlate_catch_future(async {
+        let __ut_res_36 = __xlate_ut_catch_future(async {
             (raw_callback(view, interaction, select)).await;
         }).await;
         let __ut_records_37 = __xlate_log_capture_end();
@@ -7052,7 +7052,7 @@ impl GuessHistoryLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_history_failure_logs_warning_and_returns_result" => __xlate_catch_future(async { (self.test_history_failure_logs_warning_and_returns_result()).await; }).await,
+                        "test_history_failure_logs_warning_and_returns_result" => __xlate_ut_catch_future(async { (self.test_history_failure_logs_warning_and_returns_result()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7148,7 +7148,7 @@ impl UnoEndGameLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_panel_delete_failure_logs_debug" => __xlate_catch_future(async { (self.test_panel_delete_failure_logs_debug()).await; }).await,
+                        "test_panel_delete_failure_logs_debug" => __xlate_ut_catch_future(async { (self.test_panel_delete_failure_logs_debug()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7167,7 +7167,7 @@ impl UnoEndGameLoggingTests {
         let mut msg = __XlateNamespace::new(vec![("delete".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); { let _ = (_http_exception()); } __mock })).unwrap())]);
         let mut game = __XlateNamespace::new(vec![("channel_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("active_view".to_string(), serde_json::to_value(&(())).unwrap()), ("active_panel_message".to_string(), serde_json::to_value(&(msg)).unwrap())]);
         __xlate_log_capture_begin(Some("cogs.uno".to_string()), 10i64);
-        let __ut_res_48 = __xlate_catch_future(async {
+        let __ut_res_48 = __xlate_ut_catch_future(async {
             (cog.end_game(game, "reason".to_string(), ())).await;
         }).await;
         let __ut_records_49 = __xlate_log_capture_end();
@@ -7209,7 +7209,7 @@ impl LogViewerErrorLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_notify_failure_logs_debug" => __xlate_catch_future(async { (self.test_notify_failure_logs_debug()).await; }).await,
+                        "test_notify_failure_logs_debug" => __xlate_ut_catch_future(async { (self.test_notify_failure_logs_debug()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7226,7 +7226,7 @@ impl LogViewerErrorLoggingTests {
         let mut ctx = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("cannot send").to_string()))); __mock })).unwrap())]);
         let mut error = log_viewer_module.commands.CheckFailure("not allowed");
         __xlate_log_capture_begin(Some("cogs.log_viewer".to_string()), 10i64);
-        let __ut_res_53 = __xlate_catch_future(async {
+        let __ut_res_53 = __xlate_ut_catch_future(async {
             (cog.logs_error(ctx, error)).await;
         }).await;
         let __ut_records_54 = __xlate_log_capture_end();
@@ -7268,7 +7268,7 @@ impl GlobalChatNotifyLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_both_notification_failures_log_debug" => __xlate_catch_future(async { (self.test_both_notification_failures_log_debug()).await; }).await,
+                        "test_both_notification_failures_log_debug" => __xlate_ut_catch_future(async { (self.test_both_notification_failures_log_debug()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7284,7 +7284,7 @@ impl GlobalChatNotifyLoggingTests {
         let mut cog = crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder();
         let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("dm closed").to_string()))); __mock })).unwrap())]))).unwrap()), ("add_reaction".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("no reaction perm").to_string()))); __mock })).unwrap()), ("reply".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         __xlate_log_capture_begin(Some("cogs.globalchat".to_string()), 10i64);
-        let __ut_res_58 = __xlate_catch_future(async {
+        let __ut_res_58 = __xlate_ut_catch_future(async {
             (cog.notify_sender(message, "text".to_string())).await;
         }).await;
         let __ut_records_59 = __xlate_log_capture_end();
@@ -7360,7 +7360,7 @@ impl PanelV2OnErrorLoggingTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_error_notification_failure_logs_debug" => __xlate_catch_future(async { (self.test_error_notification_failure_logs_debug()).await; }).await,
+                        "test_error_notification_failure_logs_debug" => __xlate_ut_catch_future(async { (self.test_error_notification_failure_logs_debug()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7376,7 +7376,7 @@ impl PanelV2OnErrorLoggingTests {
         let mut view = crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder();
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null)]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); { let _ = (_http_exception()); } __mock })).unwrap())]))).unwrap())]);
         __xlate_log_capture_begin(Some("core.support.panel_v2".to_string()), 10i64);
-        let __ut_res_69 = __xlate_catch_future(async {
+        let __ut_res_69 = __xlate_ut_catch_future(async {
             (view.on_error(interaction, RuntimeError("boom"), ())).await;
         }).await;
         let __ut_records_70 = __xlate_log_capture_end();
@@ -7456,7 +7456,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_delete_failure_logs_debug_and_continues()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_delete_failure_logs_debug_and_continues()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7498,7 +7498,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_fetch_failures_log_debug_and_return_none()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_fetch_failures_log_debug_and_return_none()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7582,7 +7582,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_both_notification_failures_log_debug()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_both_notification_failures_log_debug()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7624,7 +7624,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_history_failure_logs_warning_and_returns_result()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_history_failure_logs_warning_and_returns_result()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7666,7 +7666,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_send_failure_logs_debug_and_returns_none()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_send_failure_logs_debug_and_returns_none()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7708,7 +7708,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_get_player_rating_logs_and_returns_default()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_get_player_rating_logs_and_returns_default()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7746,7 +7746,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_get_top_ratings_logs_and_returns_empty()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_get_top_ratings_logs_and_returns_empty()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7784,7 +7784,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_update_player_rating_logs()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_update_player_rating_logs()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7826,7 +7826,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_notify_failure_logs_debug()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_notify_failure_logs_debug()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7868,7 +7868,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_ffprobe_failure_logs_debug_and_returns_zero()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_ffprobe_failure_logs_debug_and_returns_zero()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7910,7 +7910,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_channel_failure_logs_debug_and_counts_failed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_channel_failure_logs_debug_and_counts_failed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7952,7 +7952,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_error_notification_failure_logs_debug()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_error_notification_failure_logs_debug()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8078,7 +8078,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_member_failure_logs_debug_and_counts_failed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_member_failure_logs_debug_and_counts_failed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8120,7 +8120,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_edit_failure_logs_debug_and_falls_back_to_send()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_edit_failure_logs_debug_and_falls_back_to_send()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -8162,7 +8162,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_panel_delete_failure_logs_debug()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_panel_delete_failure_logs_debug()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

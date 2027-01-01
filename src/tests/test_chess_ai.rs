@@ -3000,7 +3000,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6560,7 +6560,7 @@ impl ChessAiTest {
         __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&(selector.clone().get_options()), 4 as i64).default)), self.__base.long_message, None);
     }
     pub fn test_chess_detail_view_exposes_mode_and_difficulty(&mut self) {
-        let mut view = GameDetailView::new((r#type("Cog", (), serde_json::Value::Object(vec![].into_iter().collect())))(), "chess", false, (), ());
+        let mut view = GameDetailView::new((todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))(), "chess", false, (), ());
         let mut selects = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).collect::<Vec<_>>();
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_32| __XlatePyVal::Bool(*(__pyv_32))).collect())]), self.__base.long_message, None);
@@ -6873,9 +6873,9 @@ impl ChessPaginationTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_chess_has_no_reaction_input_path(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(Chess, "on_reaction_add"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(chess_module, "reaction_emoji"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(Chess::new({ let _ = (()); serde_json::Value::Null }), "reaction_sessions"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 
@@ -6915,8 +6915,8 @@ impl ChessPageTurnTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_interaction" => __xlate_catch(|| { self.make_interaction(); }),
-                        "test_page_navigation_does_not_change_board_or_turn" => __xlate_catch_future(async { (self.test_page_navigation_does_not_change_board_or_turn()).await; }).await,
-                        "test_candidate_on_second_page_executes_the_move" => __xlate_catch_future(async { (self.test_candidate_on_second_page_executes_the_move()).await; }).await,
+                        "test_page_navigation_does_not_change_board_or_turn" => __xlate_ut_catch_future(async { (self.test_page_navigation_does_not_change_board_or_turn()).await; }).await,
+                        "test_candidate_on_second_page_executes_the_move" => __xlate_ut_catch_future(async { (self.test_candidate_on_second_page_executes_the_move()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7590,7 +7590,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_candidate_on_second_page_executes_the_move()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_candidate_on_second_page_executes_the_move()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7628,7 +7628,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_page_navigation_does_not_change_board_or_turn()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_page_navigation_does_not_change_board_or_turn()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

@@ -1,7 +1,5 @@
 //! Starboard: repost messages that receive enough star reactions.
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -3065,26 +3063,26 @@ pub fn __global__cache() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__cache_lock() -> &'static std::sync::Mutex<Option<Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Lock>>> = std::sync::OnceLock::new();
+pub fn __global__cache_lock() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__locks() -> &'static std::sync::Mutex<HashMap<String, Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Lock>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+pub fn __global__locks() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
     *__global__cache_lock().lock().unwrap() = None;
-    { let mut __g = __global__locks().lock().unwrap(); __g.clear() };
+    { (__global__locks().lock().unwrap().clone()).as_object_mut().unwrap().clear(); };
 }
 
 pub fn _entry_store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__entries().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
@@ -3092,15 +3090,15 @@ pub fn _entry_store() -> crate::core::support::storage::KVStore {
 pub async fn _entries_cache() -> Value {
     if __global__cache().lock().unwrap().clone().is_none() {
         if __global__cache_lock().lock().unwrap().clone().is_none() {
-            *__global__cache_lock().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
+            *__global__cache_lock().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/starboard.py:59:8)
     }
     (__global__cache().lock().unwrap().clone()).clone().unwrap()
 }
 
-pub fn _lock_for(key: String) -> Lock {
-    { let __ga0 = key; let __ga1 = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"); let mut __g = __global__locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() }
+pub fn _lock_for(key: String) -> Value {
+    (__global__locks().lock().unwrap().clone()).as_object_mut().unwrap().entry(key).or_insert({ let _ = (todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null }).clone()
 }
 
 pub fn _entry_key(guild_id: i64, message_id: i64) -> String {
@@ -3228,7 +3226,7 @@ pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -
             }
             let mut author_id = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (users) escape into enclosing scope (core/support/server_assist/features/starboard.py:118:12)
-            return users.into_iter().filter(|user| __xlate_value_compare("!=", &{ let _ = (getattr(user, "id", ())); serde_json::Value::Null }, &author_id)).count() as i64;
+            return users.into_iter().filter(|user| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).count() as i64;
         }
     }
     0
@@ -3394,10 +3392,10 @@ pub async fn _handle(cog: &Value, payload: &Value) {
 
 pub async fn _handle_locked(guild: &Value, payload: &Value, current: &Value, source_channel: &Value) {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (core/support/server_assist/features/starboard.py:291:4)
-    if { let _ = &getattr(message, "author", ()); false } {
+    if { let _ = &todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"); false } {
         return;
     }
-    if (!(__truthy(&((current).get("allow_self").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self"))).clone()))) && __xlate_value_compare("==", &{ let _ = ({ let _ = &getattr(message, "author", ()); () }); serde_json::Value::Null }, &payload.get("user_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))) {
+    if (!(__truthy(&((current).get("allow_self").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self"))).clone()))) && __xlate_value_compare("==", &{ let _ = ({ let _ = &todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"); () }); serde_json::Value::Null }, &payload.get("user_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))) {
         return;
     }
     let mut count = (_reaction_count(message, __str_of(&((current).get("emoji").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji"))).clone())), ((current).get("allow_self").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self"))).clone()).as_bool().unwrap())).await;
@@ -3420,7 +3418,7 @@ pub async fn _handle_locked(guild: &Value, payload: &Value, current: &Value, sou
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (board) escape into enclosing scope (core/support/server_assist/features/starboard.py:314:8)
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (board) escape into enclosing scope (core/support/server_assist/features/starboard.py:325:4)
-    (_put_entry((key_guild).as_i64().unwrap(), key_message, &(serde_json::Value::Object(vec![(("board_id").to_string(), serde_json::to_value(&(((getattr(board, "id", 0)) as i64))).unwrap()), (("channel_id").to_string(), ((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()).clone()), (("count").to_string(), serde_json::to_value(&(count)).unwrap())].into_iter().collect())))).await;
+    (_put_entry((key_guild).as_i64().unwrap(), key_message, &(serde_json::Value::Object(vec![(("board_id").to_string(), serde_json::to_value(&(((todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")) as i64))).unwrap()), (("channel_id").to_string(), ((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()).clone()), (("count").to_string(), serde_json::to_value(&(count)).unwrap())].into_iter().collect())))).await;
 }
 
 pub async fn on_raw_reaction_add(cog: &Value, payload: &Value) {

@@ -4367,7 +4367,7 @@ impl OdaiShiritori {
         crate::core::game::hub::game_restore::save_session("shiritori".to_string(), g.channel_id, Some(g.guild_id), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shiritori/cog.py:362:4)
-    pub async fn restore_after_restart(&self) {
+    pub async fn restore_after_restart(&mut self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("shiritori".to_string());
         for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;

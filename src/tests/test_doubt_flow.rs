@@ -2447,7 +2447,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5991,15 +5991,15 @@ impl DoubtFlowTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "new_game" => __xlate_catch(|| { self.new_game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_join_after_start_is_rejected" => __xlate_catch_future(async { (self.test_join_after_start_is_rejected()).await; }).await,
-                        "test_too_few_players_closes_recruitment" => __xlate_catch_future(async { (self.test_too_few_players_closes_recruitment()).await; }).await,
-                        "test_second_doubt_in_running_channel_is_refused" => __xlate_catch_future(async { (self.test_second_doubt_in_running_channel_is_refused()).await; }).await,
-                        "test_last_card_without_doubt_wins" => __xlate_catch_future(async { (self.test_last_card_without_doubt_wins()).await; }).await,
-                        "test_last_card_truthfully_doubted_still_wins" => __xlate_catch_future(async { (self.test_last_card_truthfully_doubted_still_wins()).await; }).await,
-                        "test_last_card_lie_doubted_takes_back" => __xlate_catch_future(async { (self.test_last_card_lie_doubted_takes_back()).await; }).await,
-                        "test_cannot_play_during_doubt_window" => __xlate_catch_future(async { (self.test_cannot_play_during_doubt_window()).await; }).await,
-                        "test_empty_hand_play_button_is_graceful" => __xlate_catch_future(async { (self.test_empty_hand_play_button_is_graceful()).await; }).await,
-                        "test_every_card_is_selectable_with_big_hand" => __xlate_catch_future(async { (self.test_every_card_is_selectable_with_big_hand()).await; }).await,
+                        "test_join_after_start_is_rejected" => __xlate_ut_catch_future(async { (self.test_join_after_start_is_rejected()).await; }).await,
+                        "test_too_few_players_closes_recruitment" => __xlate_ut_catch_future(async { (self.test_too_few_players_closes_recruitment()).await; }).await,
+                        "test_second_doubt_in_running_channel_is_refused" => __xlate_ut_catch_future(async { (self.test_second_doubt_in_running_channel_is_refused()).await; }).await,
+                        "test_last_card_without_doubt_wins" => __xlate_ut_catch_future(async { (self.test_last_card_without_doubt_wins()).await; }).await,
+                        "test_last_card_truthfully_doubted_still_wins" => __xlate_ut_catch_future(async { (self.test_last_card_truthfully_doubted_still_wins()).await; }).await,
+                        "test_last_card_lie_doubted_takes_back" => __xlate_ut_catch_future(async { (self.test_last_card_lie_doubted_takes_back()).await; }).await,
+                        "test_cannot_play_during_doubt_window" => __xlate_ut_catch_future(async { (self.test_cannot_play_during_doubt_window()).await; }).await,
+                        "test_empty_hand_play_button_is_graceful" => __xlate_ut_catch_future(async { (self.test_empty_hand_play_button_is_graceful()).await; }).await,
+                        "test_every_card_is_selectable_with_big_hand" => __xlate_ut_catch_future(async { (self.test_every_card_is_selectable_with_big_hand()).await; }).await,
                         "test_cards_sorted_by_rank" => __xlate_catch(|| { self.test_cards_sorted_by_rank(); }),
                         _ => Ok(()),
                     };
@@ -6135,7 +6135,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cannot_play_during_doubt_window()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cannot_play_during_doubt_window()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6219,7 +6219,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_empty_hand_play_button_is_graceful()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_empty_hand_play_button_is_graceful()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6261,7 +6261,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_every_card_is_selectable_with_big_hand()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_every_card_is_selectable_with_big_hand()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6303,7 +6303,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_after_start_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_after_start_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6345,7 +6345,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_last_card_lie_doubted_takes_back()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_last_card_lie_doubted_takes_back()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6387,7 +6387,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_last_card_truthfully_doubted_still_wins()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_last_card_truthfully_doubted_still_wins()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6429,7 +6429,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_last_card_without_doubt_wins()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_last_card_without_doubt_wins()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6471,7 +6471,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_second_doubt_in_running_channel_is_refused()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_second_doubt_in_running_channel_is_refused()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -6513,7 +6513,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_too_few_players_closes_recruitment()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_too_few_players_closes_recruitment()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

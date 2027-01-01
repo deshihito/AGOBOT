@@ -2464,7 +2464,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -6106,10 +6106,10 @@ impl ServerAssistHubRemovedTest {
     pub fn test_hub_view_and_entry_are_removed(&mut self) {
         // project import `cogs.support` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ServerAssistCog (tests/test_hcd_copy_fixes.py:70:8)
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(support_module, "ServerAssistHomeView"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(support_module, "AssistFeatureSelect"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((hasattr(ServerAssistCog, "show_home"))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((hasattr(ServerAssistCog, "show_feature"))), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
+        __xlate_assert_true(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, None);
     }
 }
 

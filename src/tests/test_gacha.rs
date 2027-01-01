@@ -3402,7 +3402,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7123,48 +7123,48 @@ impl PullTest {
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         let mut message = match cog {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("NEW!").to_string()), match message {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_55) => __xlate_py_from_json((__pyv_55)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((crate::core::game::gacha::gacha::SINGLE_PRICE)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_54) => __xlate_py_from_json((__pyv_54)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((crate::core::game::gacha::gacha::SINGLE_PRICE)) as i128)), self.__base.long_message, None);
         __td_51.exit();
     }
     pub fn test_duplicate_converts_to_coins(&mut self) {
-        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_56.name();
+        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_55.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         match cog {};
         let mut message = match cog {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("かぶり").to_string()), match message {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_59) => __xlate_py_from_json((__pyv_59)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((crate::core::game::gacha::gacha::SINGLE_PRICE)) as i128))), __xlate_py_subscript(__XlatePyVal::List(((crate::core::game::gacha::gacha::DUPLICATE_COINS)).iter().map(|__pyv_66| { let __pyt_67 = (__pyv_66); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_67.0).to_string()), __XlatePyVal::Int((*(&__pyt_67.1)) as i128)]) }).collect()), __XlatePyVal::Str(("R").to_string()))), self.__base.long_message, None);
-        __td_56.exit();
+        __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_58) => __xlate_py_from_json((__pyv_58)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((crate::core::game::gacha::gacha::SINGLE_PRICE)) as i128))), __xlate_py_subscript(__XlatePyVal::List(((crate::core::game::gacha::gacha::DUPLICATE_COINS)).iter().map(|__pyv_65| { let __pyt_66 = (__pyv_65); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_66.0).to_string()), __XlatePyVal::Int((*(&__pyt_66.1)) as i128)]) }).collect()), __XlatePyVal::Str(("R").to_string()))), self.__base.long_message, None);
+        __td_55.exit();
     }
     pub fn test_insufficient_funds(&mut self) {
-        let __td_68 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_68.name();
+        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_67.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         let mut message = match cog {};
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("足りません").to_string()), match message {}, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_68.exit();
+        __td_67.exit();
     }
     pub fn test_ten_pull_price_and_count(&mut self) {
-        let __td_69 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_69.name();
+        let __td_68 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_68.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
         let mut cog = self._cog(tmp, wallet, __XlateRandom::new_seeded(42));
         let mut message = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut owned_total = match cog {}.sum::<i64>();
+        let mut owned_total = match cog {};
         let mut dup_lines = match message {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_69.exit();
+        __td_68.exit();
     }
     pub fn test_pull_blocked_while_imprisoned(&mut self) {
-        let __td_70 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_70.name();
+        let __td_69 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_69.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         let mut shared = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
@@ -7173,8 +7173,8 @@ impl PullTest {
         { let __v = Some(shared); *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_73) => __xlate_py_from_json((__pyv_73)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((10000)) as i128), self.__base.long_message, None);
-        __td_70.exit();
+        __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_72) => __xlate_py_from_json((__pyv_72)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((10000)) as i128), self.__base.long_message, None);
+        __td_69.exit();
     }
 }
 

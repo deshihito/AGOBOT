@@ -1303,7 +1303,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4905,10 +4905,10 @@ impl UnifiedBoardDispatchTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cog_and_interaction" => __xlate_catch(|| { self.make_cog_and_interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_rta_board_opens_with_defaults" => __xlate_catch_future(async { (self.test_rta_board_opens_with_defaults()).await; }).await,
-                        "test_legacy_local_fastest_presets" => __xlate_catch_future(async { (self.test_legacy_local_fastest_presets()).await; }).await,
-                        "test_legacy_global_fastest_presets" => __xlate_catch_future(async { (self.test_legacy_global_fastest_presets()).await; }).await,
-                        "test_legacy_slowest_presets" => __xlate_catch_future(async { (self.test_legacy_slowest_presets()).await; }).await,
+                        "test_rta_board_opens_with_defaults" => __xlate_ut_catch_future(async { (self.test_rta_board_opens_with_defaults()).await; }).await,
+                        "test_legacy_local_fastest_presets" => __xlate_ut_catch_future(async { (self.test_legacy_local_fastest_presets()).await; }).await,
+                        "test_legacy_global_fastest_presets" => __xlate_ut_catch_future(async { (self.test_legacy_global_fastest_presets()).await; }).await,
+                        "test_legacy_slowest_presets" => __xlate_ut_catch_future(async { (self.test_legacy_slowest_presets()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4943,12 +4943,21 @@ impl UnifiedBoardDispatchTest {
         let __never_46 = match rta {};
         let mut args = match __never_46 {};
         let mut kwargs = match __never_46 {};
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match args {}, __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("local").to_string()), __XlatePyVal::Bool((false))]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_legacy_local_fastest_presets(&mut self) {
         for value in { let __t = (("bump_leaderboard".to_string(), "up_leaderboard".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+            let __never_47 = (self.dispatch(value)).await;
+            let mut _rta = match __never_47 {};
+            let mut interaction = match __never_47 {};
+            let mut view = self.board_view(match interaction {});
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        }
+    }
+    pub async fn test_legacy_global_fastest_presets(&mut self) {
+        for value in { let __t = (("bump_global_leaderboard".to_string(), "up_global_leaderboard".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let __never_48 = (self.dispatch(value)).await;
             let mut _rta = match __never_48 {};
             let mut interaction = match __never_48 {};
@@ -4956,20 +4965,11 @@ impl UnifiedBoardDispatchTest {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
-    pub async fn test_legacy_global_fastest_presets(&mut self) {
-        for value in { let __t = (("bump_global_leaderboard".to_string(), "up_global_leaderboard".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+    pub async fn test_legacy_slowest_presets(&mut self) {
+        for (value, scope) in { let __t = ((("bump_slowest".to_string(), "local".to_string()), ("up_slowest".to_string(), "local".to_string()), ("bump_global_slowest".to_string(), "global".to_string()), ("up_global_slowest".to_string(), "global".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
             let __never_49 = (self.dispatch(value)).await;
             let mut _rta = match __never_49 {};
             let mut interaction = match __never_49 {};
-            let mut view = self.board_view(match interaction {});
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        }
-    }
-    pub async fn test_legacy_slowest_presets(&mut self) {
-        for (value, scope) in { let __t = ((("bump_slowest".to_string(), "local".to_string()), ("up_slowest".to_string(), "local".to_string()), ("bump_global_slowest".to_string(), "global".to_string()), ("up_global_slowest".to_string(), "global".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            let __never_50 = (self.dispatch(value)).await;
-            let mut _rta = match __never_50 {};
-            let mut interaction = match __never_50 {};
             let mut view = self.board_view(match interaction {});
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -5010,7 +5010,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_legacy_global_fastest_presets()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_legacy_global_fastest_presets()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5048,7 +5048,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_legacy_local_fastest_presets()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_legacy_local_fastest_presets()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5086,7 +5086,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_legacy_slowest_presets()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_legacy_slowest_presets()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5124,7 +5124,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_rta_board_opens_with_defaults()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_rta_board_opens_with_defaults()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

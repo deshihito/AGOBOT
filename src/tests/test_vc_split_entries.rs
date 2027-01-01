@@ -1371,7 +1371,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5031,10 +5031,10 @@ impl DispatchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_music_entries_route_to_music_cog" => __xlate_catch_future(async { (self.test_music_entries_route_to_music_cog()).await; }).await,
-                        "test_music_queue_receives_interaction_not_responder" => __xlate_catch_future(async { (self.test_music_queue_receives_interaction_not_responder()).await; }).await,
-                        "test_music_search_opens_selective_search_modal" => __xlate_catch_future(async { (self.test_music_search_opens_selective_search_modal()).await; }).await,
-                        "test_gvc_auto_connect_routes_with_room_name" => __xlate_catch_future(async { (self.test_gvc_auto_connect_routes_with_room_name()).await; }).await,
+                        "test_music_entries_route_to_music_cog" => __xlate_ut_catch_future(async { (self.test_music_entries_route_to_music_cog()).await; }).await,
+                        "test_music_queue_receives_interaction_not_responder" => __xlate_ut_catch_future(async { (self.test_music_queue_receives_interaction_not_responder()).await; }).await,
+                        "test_music_search_opens_selective_search_modal" => __xlate_ut_catch_future(async { (self.test_music_search_opens_selective_search_modal()).await; }).await,
+                        "test_gvc_auto_connect_routes_with_room_name" => __xlate_ut_catch_future(async { (self.test_gvc_auto_connect_routes_with_room_name()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5055,7 +5055,7 @@ impl DispatchTest {
         let mut cases = serde_json::Value::Object(vec![(("music_playlist").to_string(), (music.get_attr("_playlist_library_impl")).clone()), (("music_spatial").to_string(), (music.get_attr("_spatial_impl")).clone()), (("music_autoplay").to_string(), (music.get_attr("_autoplay_panel_impl")).clone()), (("music_queue").to_string(), (music.get_attr("_queue_impl")).clone()), (("music_files").to_string(), (music.get_attr("_files_impl")).clone())].into_iter().collect());
         for (value, r#impl) in cases.as_object().unwrap().iter() {
             let __ut_label_14 = vec![format!("value={}", __xlate_py_repr(&__XlatePyVal::Str((value).to_string())))].join(", ");
-            let __ut_res_13 = __xlate_catch_future(async {
+            let __ut_res_13 = __xlate_ut_catch_future(async {
                 todo!("UNIMPLEMENTED: method `reset_mock` has no rule");
                 (self._dispatch(hub, _FakeInteraction::new(1, 10), value, HashMap::new())).await;
                 todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
@@ -5152,10 +5152,10 @@ impl ImplLandingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_playlist_library_impl_opens_library_view" => __xlate_catch_future(async { (self.test_playlist_library_impl_opens_library_view()).await; }).await,
-                        "test_autoplay_panel_impl_opens_history_view" => __xlate_catch_future(async { (self.test_autoplay_panel_impl_opens_history_view()).await; }).await,
-                        "test_text_chat_toggle_impl_opens_view_for_owner" => __xlate_catch_future(async { (self.test_text_chat_toggle_impl_opens_view_for_owner()).await; }).await,
-                        "test_text_chat_toggle_impl_unknown_room" => __xlate_catch_future(async { (self.test_text_chat_toggle_impl_unknown_room()).await; }).await,
+                        "test_playlist_library_impl_opens_library_view" => __xlate_ut_catch_future(async { (self.test_playlist_library_impl_opens_library_view()).await; }).await,
+                        "test_autoplay_panel_impl_opens_history_view" => __xlate_ut_catch_future(async { (self.test_autoplay_panel_impl_opens_history_view()).await; }).await,
+                        "test_text_chat_toggle_impl_opens_view_for_owner" => __xlate_ut_catch_future(async { (self.test_text_chat_toggle_impl_opens_view_for_owner()).await; }).await,
+                        "test_text_chat_toggle_impl_unknown_room" => __xlate_ut_catch_future(async { (self.test_text_chat_toggle_impl_unknown_room()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5289,7 +5289,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_gvc_auto_connect_routes_with_room_name()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_gvc_auto_connect_routes_with_room_name()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5327,7 +5327,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_music_entries_route_to_music_cog()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_music_entries_route_to_music_cog()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5365,7 +5365,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_music_queue_receives_interaction_not_responder()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_music_queue_receives_interaction_not_responder()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5403,7 +5403,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_music_search_opens_selective_search_modal()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_music_search_opens_selective_search_modal()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5639,7 +5639,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_autoplay_panel_impl_opens_history_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_autoplay_panel_impl_opens_history_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5677,7 +5677,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_playlist_library_impl_opens_library_view()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_playlist_library_impl_opens_library_view()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5715,7 +5715,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_text_chat_toggle_impl_opens_view_for_owner()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_text_chat_toggle_impl_opens_view_for_owner()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5753,7 +5753,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_text_chat_toggle_impl_unknown_room()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_text_chat_toggle_impl_unknown_room()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

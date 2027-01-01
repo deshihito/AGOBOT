@@ -3280,7 +3280,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4692,8 +4692,8 @@ impl EconomyPanelTrimTest {
         use crate::core::general::workshop::cog::WorkshopView;
         use crate::core::general::items::cog::ItemsView;
         for view in (ItemsView::new((), 1), WorkshopView::new((), 1)).into_iter() {
-            let mut labels = view.children.into_iter().map(|c| getattr(c, "label", ())).collect::<Vec<_>>();
-            __xlate_assert_not_in(__XlatePyVal::Str(("更新").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_19| { let _ = (__pyv_19); __XlatePyVal::Null }).collect()), self.__base.long_message, Some(format!("{}", r#type(view).__name__)));
+            let mut labels = view.children.into_iter().map(|c| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).collect::<Vec<_>>();
+            __xlate_assert_not_in(__XlatePyVal::Str(("更新").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_19| { let _ = (__pyv_19); __XlatePyVal::Null }).collect()), self.__base.long_message, Some(format!("{}", todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))));
         }
     }
     pub fn test_items_effect_remaining_uses_shared_format(&mut self) {

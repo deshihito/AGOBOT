@@ -2127,7 +2127,7 @@ pub struct DeliverMixin {
 }
 impl DeliverMixin {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub async fn _deliver(&self, session: &Value, audio: HashMap<String, Vec<u8>>, reason: String) {
+    pub async fn _deliver(&mut self, session: &Value, audio: HashMap<String, Vec<u8>>, reason: String) {
         let mut channel = (session).get("text_channel").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel"))).clone();
         let mut elapsed = (((__xlate_value_binop("-", &serde_json::to_value(&(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())).unwrap(), &(session).get("start").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "start"))).clone())).as_f64().unwrap()) as i64);
         let mut headline = self.STOP_REASONS.get(reason, self.STOP_REASONS["stop"]);
@@ -2175,7 +2175,7 @@ impl DeliverMixin {
         }
     }
     // UNIMPLEMENTED: function `_send_recording` has unannotated parameter(s): headline (core/vc/rec/deliver.py:58:4)
-    pub async fn build_files(&self, audio: HashMap<String, Vec<u8>>, limit: i64) -> (Vec<__XlateDiscordFile>, Vec<(String, i64)>) {
+    pub async fn build_files(&mut self, audio: HashMap<String, Vec<u8>>, limit: i64) -> (Vec<__XlateDiscordFile>, Vec<(String, i64)>) {
         let mut stamp = ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64);
         let mut files: Vec<__XlateDiscordFile> = Vec::<__XlateDiscordFile>::new();
         let mut skipped: Vec<(String, i64)> = Vec::<(String, i64)>::new();
@@ -2197,7 +2197,7 @@ impl DeliverMixin {
         }
         (files, skipped)
     }
-    pub async fn encode(&self, pcm: Vec<u8>) -> (Option<Vec<u8>>, String) {
+    pub async fn encode(&mut self, pcm: Vec<u8>) -> (Option<Vec<u8>>, String) {
         let mut mp3 = (self.to_mp3(pcm)).await;
         if (mp3).as_ref().is_some_and(|__x| !__x.is_empty()) {
             return (Some(mp3.clone().unwrap()), "mp3".to_string());

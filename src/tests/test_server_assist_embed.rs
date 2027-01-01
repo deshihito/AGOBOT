@@ -3489,7 +3489,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7105,14 +7105,14 @@ impl EmbedBuilderTest {
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
                         "test_parse_color" => __xlate_catch(|| { self.test_parse_color(); }),
-                        "test_modal_posts_embed" => __xlate_catch_future(async { (self.test_modal_posts_embed()).await; }).await,
-                        "test_invalid_color_is_rejected" => __xlate_catch_future(async { (self.test_invalid_color_is_rejected()).await; }).await,
-                        "test_settings_view_and_create_button" => __xlate_catch_future(async { (self.test_settings_view_and_create_button()).await; }).await,
-                        "test_create_button_requires_enabled_state" => __xlate_catch_future(async { (self.test_create_button_requires_enabled_state()).await; }).await,
-                        "test_modal_rejects_non_manager" => __xlate_catch_future(async { (self.test_modal_rejects_non_manager()).await; }).await,
-                        "test_create_cooldown_rejects_rapid_repeat" => __xlate_catch_future(async { (self.test_create_cooldown_rejects_rapid_repeat()).await; }).await,
-                        "test_embed_total_length_limit" => __xlate_catch_future(async { (self.test_embed_total_length_limit()).await; }).await,
-                        "test_submit_cooldown_rejects_two_open_modals" => __xlate_catch_future(async { (self.test_submit_cooldown_rejects_two_open_modals()).await; }).await,
+                        "test_modal_posts_embed" => __xlate_ut_catch_future(async { (self.test_modal_posts_embed()).await; }).await,
+                        "test_invalid_color_is_rejected" => __xlate_ut_catch_future(async { (self.test_invalid_color_is_rejected()).await; }).await,
+                        "test_settings_view_and_create_button" => __xlate_ut_catch_future(async { (self.test_settings_view_and_create_button()).await; }).await,
+                        "test_create_button_requires_enabled_state" => __xlate_ut_catch_future(async { (self.test_create_button_requires_enabled_state()).await; }).await,
+                        "test_modal_rejects_non_manager" => __xlate_ut_catch_future(async { (self.test_modal_rejects_non_manager()).await; }).await,
+                        "test_create_cooldown_rejects_rapid_repeat" => __xlate_ut_catch_future(async { (self.test_create_cooldown_rejects_rapid_repeat()).await; }).await,
+                        "test_embed_total_length_limit" => __xlate_ut_catch_future(async { (self.test_embed_total_length_limit()).await; }).await,
+                        "test_submit_cooldown_rejects_two_open_modals" => __xlate_ut_catch_future(async { (self.test_submit_cooldown_rejects_two_open_modals()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7313,7 +7313,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_create_button_requires_enabled_state()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_create_button_requires_enabled_state()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7355,7 +7355,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_create_cooldown_rejects_rapid_repeat()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_create_cooldown_rejects_rapid_repeat()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7439,7 +7439,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_embed_total_length_limit()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_embed_total_length_limit()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7523,7 +7523,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_invalid_color_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_invalid_color_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7565,7 +7565,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_modal_posts_embed()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_modal_posts_embed()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7607,7 +7607,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_modal_rejects_non_manager()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_modal_rejects_non_manager()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7691,7 +7691,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_settings_view_and_create_button()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_settings_view_and_create_button()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7733,7 +7733,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_submit_cooldown_rejects_two_open_modals()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_submit_cooldown_rejects_two_open_modals()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

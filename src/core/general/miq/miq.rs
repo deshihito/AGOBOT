@@ -2748,16 +2748,16 @@ pub fn __global__MIQ_FONT_OBJ_CACHE() -> &'static std::sync::Mutex<Value> {
     DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
-pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn _miq_emoji_font_path() -> Option<String> {
-    if { let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()); false } {
-        return { let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()); None };
+    if __global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone().is_some() {
+        return (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone().map(|__x| __str_of(&(__x)));
     }
-    *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = "";
+    *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = Some(serde_json::to_value(&("")).unwrap());
     let mut root = _MIQ_REPO_ROOT;
     for cand in { let __t = (_MIQ_EMOJI_PATHS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
         let mut p = if !(cand.starts_with(&"/")) { root.join(cand).to_string_lossy().into_owned() } else { cand.to_string() };
@@ -2765,7 +2765,7 @@ pub fn _miq_emoji_font_path() -> Option<String> {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_EMOJI_PATH_CACHE) escape into enclosing scope (core/general/miq/miq.py:304:12)
         }
     }
-    { let _ = ({ let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }); None }
+    ({ let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } }).clone().map(|__x| __str_of(&(__x)))
 }
 
 pub fn _miq_font_cmap(path: String) -> Option<Value> {
@@ -3255,14 +3255,14 @@ pub fn __global__MIQ_DATA() -> &'static std::sync::Mutex<Option<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<Option<Lock>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Lock>>> = std::sync::OnceLock::new();
+pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn _miq_lock() -> Lock {
+pub fn _miq_lock() -> Value {
     if __global__MIQ_LOCK().lock().unwrap().clone().is_none() {
-        *__global__MIQ_LOCK().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
+        *__global__MIQ_LOCK().lock().unwrap() = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
     }
     (__global__MIQ_LOCK().lock().unwrap().clone()).clone().unwrap()
 }

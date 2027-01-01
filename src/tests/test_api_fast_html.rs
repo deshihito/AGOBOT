@@ -1231,7 +1231,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4841,7 +4841,7 @@ impl FastHtmlEndpointsRemovedTest {
         (self.env).stop();
     }
     pub fn test_no_fast_routes_registered(&mut self) {
-        let mut paths = app.routes.into_iter().map(|route| getattr(route, "path", "").to_string()).collect::<std::collections::HashSet<_>>();
+        let mut paths = app.routes.into_iter().map(|route| todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known").to_string()).collect::<std::collections::HashSet<_>>();
         __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((paths.iter().cloned().map(|p| p.starts_with(&"/v1/fast"))).collect::<Vec<_>>()).iter().map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2))).collect())]), self.__base.long_message, Some(format!("{}", paths)));
     }
     pub fn test_fast_endpoints_return_404(&mut self) {
@@ -4855,7 +4855,7 @@ impl FastHtmlEndpointsRemovedTest {
     }
     pub fn test_storage_internals_removed(&mut self) {
         for name in { let __t = (("FASTHTML_TTL_SECONDS".to_string(), "FASTHTML_MAX_BYTES".to_string(), "FASTHTML_MAX_PER_USER".to_string(), "_fasthtml_load_index".to_string(), "_fasthtml_save_index".to_string(), "_fasthtml_dir".to_string(), "FastHtmlCreateRequest".to_string(), "FastHtmlDeleteRequest".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() } {
-            __xlate_assert_false(__XlatePyVal::Bool((hasattr(api_app, name))), self.__base.long_message, Some(format!("{}", name)));
+            __xlate_assert_false(todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known"), self.__base.long_message, Some(format!("{}", name)));
         }
     }
     pub fn test_app_still_boots_and_healthz_works(&mut self) {

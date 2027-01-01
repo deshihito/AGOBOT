@@ -1573,18 +1573,18 @@ pub fn __global__partner_loaded_at() -> &'static std::sync::Mutex<Option<f64>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__partner_refresh_task() -> &'static std::sync::Mutex<Option<Task>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Task>>> = std::sync::OnceLock::new();
+pub fn __global__partner_refresh_task() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__kv_factory() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn _get_kv(namespace: String) -> Value {
-    if { let _ = (__global__kv_factory().lock().unwrap().clone()); false } {
+    if __global__kv_factory().lock().unwrap().clone().is_some() {
         return _kv_factory(namespace);
     }
     use crate::core::support::storage::KVStore;
@@ -1635,7 +1635,7 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
         let __try_res_0 = __xlate_catch_future((async || -> Option<Vec<Creative>> {
             let mut records = todo!("UNIMPLEMENTED: method `load_all` has no rule");
             let mut registry = todo!("UNIMPLEMENTED: method `load_all` has no rule");
-            creatives = partner_creatives_from_records(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { match records {} } else { &(serde_json::Value::Object(vec![].into_iter().collect())) }, if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { match registry {}.collect::<std::collections::HashSet<_>>() } else { std::collections::HashSet::new() });
+            creatives = partner_creatives_from_records(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { match records {} } else { &(serde_json::Value::Object(vec![].into_iter().collect())) }, if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { match registry {} } else { std::collections::HashSet::new() });
             None
         })()).await;
         match __try_res_0 {
@@ -1687,7 +1687,7 @@ pub fn _schedule_refresh() {
         return;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/ads.py:182:4)
-    *__global__partner_refresh_task().lock().unwrap() = Some(r#loop.create_task(refresh_partner_ads(false)));
+    *__global__partner_refresh_task().lock().unwrap() = Some(serde_json::to_value(&(r#loop.create_task(refresh_partner_ads(false)))).unwrap());
 }
 
 pub fn _pick_house() -> Option<Creative> {

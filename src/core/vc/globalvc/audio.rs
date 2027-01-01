@@ -326,12 +326,12 @@ pub fn _start_room_playback(room_name: String) {
 
 pub fn _request_playback(mut vc: VoiceRecvClient) {
     let mut now = __xlate_monotonic();
-    if now - getattr(vc, "_gvc_last_kick", 0.0) < 0.5 {
+    if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
         return;
     }
     vc._gvc_last_kick = now;
-    let mut r#loop = getattr(vc, "loop", ());
-    if { let _ = (r#loop); true } {
+    let mut r#loop = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    if match r#loop {} {
         return;
     }
     {
@@ -339,7 +339,7 @@ pub fn _request_playback(mut vc: VoiceRecvClient) {
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-            todo!("UNIMPLEMENTED: method `call_soon_threadsafe` has no rule");
+            match r#loop {};
             None
         }));
         match __try_res_0 {

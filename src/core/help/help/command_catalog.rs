@@ -2734,7 +2734,7 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
 
 pub fn _slash_root(command: Command) -> Command {
     let mut root = command;
-    while { let _ = (getattr(root, "parent", ())); false } {
+    while todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
         root = root.parent;
     }
     root
@@ -2759,22 +2759,24 @@ pub fn _slash_usage(name: String, options: Vec<Value>) -> String {
 pub fn _slash_entry(command: Command) -> Value {
     let mut root = _slash_root(command);
     let mut permissions: Vec<String> = _flag_names(root.default_permissions);
-    let mut guild_only = getattr(root, "guild_only", false);
-    let mut contexts = getattr(root, "allowed_contexts", ());
-    if ({ let _ = (contexts); false } && contexts.guild && !((contexts.dm_channel || contexts.private_channel))) {
-        guild_only = true;
+    let mut guild_only = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    let mut contexts = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    if (match contexts {} && match contexts {} && (match contexts {} || match contexts {})) {
+        let _ = true;
     }
     let mut node = command;
     while node.is_some() {
-        for check in getattr(node, "checks", vec![]).iter().cloned() {
-            let (mut perms, mut only) = _check_info(check);
+        {
+            let __never_0 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known").iter().cloned();
+            let mut check = match __never_0 {};
+            let (mut perms, mut only) = _check_info(match check {});
             permissions = _merge_unique(vec![serde_json::to_value(&(permissions)).unwrap(), serde_json::to_value(&(perms)).unwrap()]);
-            guild_only = (guild_only || only);
+            let _ = { let __v = (match guild_only {}).clone(); if { let _ = &(__v); true } { __v } else { only } };
         }
-        node = getattr(node, "parent", ());
+        node = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
     }
     let mut options = command.parameters.into_iter().map(|p| _slash_option(p)).collect::<Vec<_>>();
-    serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(command.qualified_name)).unwrap()), (("kind").to_string(), serde_json::to_value(&("slash")).unwrap()), (("summary").to_string(), serde_json::to_value(&(_clean_description(command.description))).unwrap()), (("usage").to_string(), serde_json::to_value(&(_slash_usage(command.qualified_name, options))).unwrap()), (("options").to_string(), serde_json::to_value(&(options)).unwrap()), (("permissions").to_string(), serde_json::to_value(&(permissions)).unwrap()), (("guild_only").to_string(), serde_json::to_value(&(guild_only)).unwrap()), (("aliases").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("hidden").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(command.qualified_name)).unwrap()), (("kind").to_string(), serde_json::to_value(&("slash")).unwrap()), (("summary").to_string(), serde_json::to_value(&(_clean_description(command.description))).unwrap()), (("usage").to_string(), serde_json::to_value(&(_slash_usage(command.qualified_name, options))).unwrap()), (("options").to_string(), serde_json::to_value(&(options)).unwrap()), (("permissions").to_string(), serde_json::to_value(&(permissions)).unwrap()), (("guild_only").to_string(), { let _ = (match guild_only {}); serde_json::Value::Null }), (("aliases").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("hidden").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())
 }
 
 // UNIMPLEMENTED: function `_annotation_type` has unannotated parameter(s): annotation (core/help/help/command_catalog.py:195:0)
@@ -2813,15 +2815,15 @@ pub fn _prefix_entry(command: Command) -> Value {
 pub fn registered_commands(bot: __XlateBot) -> Value {
     let mut found: Value = serde_json::Value::Object(vec![].into_iter().collect());
     {
-        let __never_0 = todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported");
-        let mut command = match __never_0 {};
+        let __never_1 = todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported");
+        let mut command = match __never_1 {};
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             found[command_key("slash".to_string(), match command {})] = { let _ = (match command {}); serde_json::Value::Null };
         }
     }
     {
-        let __never_1 = todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported");
-        let mut command = match __never_1 {};
+        let __never_2 = todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported");
+        let mut command = match __never_2 {};
         found[command_key("prefix".to_string(), match command {})] = { let _ = (match command {}); serde_json::Value::Null };
     }
     found
@@ -2918,16 +2920,16 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
     expect({ let __v = &(catalog); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == std::collections::HashSet::from(["generated_at".to_string(), "categories".to_string(), "commands".to_string()]), format!("最上位のキーが違います: {}", { let mut __v = catalog.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }));
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_3: Option<Vec<String>> = None;
-        let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_2 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+        let mut __try_ret_4: Option<Vec<String>> = None;
+        let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
             __XlateDatetime::fromisoformat(&__get_str(&catalog, "generated_at", ""));
             None
         }));
-        match __try_res_2 {
+        match __try_res_3 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_3 = __r;
+                    __try_ret_4 = __r;
                 } else {
                 }
             }
@@ -2935,26 +2937,26 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                        let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                             problems.push("generated_at が ISO 8601 ではありません".to_string());
                             None
                         }));
-                        match __h_res_5 {
-                            Ok(__hr) => { __try_ret_3 = __hr; }
-                            Err(__hp) => { __try_pend_4 = Some(__hp); }
+                        match __h_res_6 {
+                            Ok(__hr) => { __try_ret_4 = __hr; }
+                            Err(__hp) => { __try_pend_5 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_4 = Some(__payload);
+                        __try_pend_5 = Some(__payload);
                     }
                 } else {
-                    __try_pend_4 = Some(__payload);
+                    __try_pend_5 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_4 {
+        if let Some(__p) = __try_pend_5 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_3 {
+        if let Some(__v) = __try_ret_4 {
             return __v;
         }
     }

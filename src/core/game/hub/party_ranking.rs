@@ -1824,7 +1824,7 @@ pub fn _default_client() -> Option<crate::core::support::api_client::APIClient> 
         let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<APIClient>> {
             // project import `config` resolved via crate::
-            return Some({ let _ = (getattr(config, "db_api", ())); None });
+            return Some(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"));
             None
         }));
         match __try_res_5 {
@@ -1934,14 +1934,14 @@ pub fn is_ranked(game: String) -> bool {
     __global_REGISTERED_GAMES().lock().unwrap().clone().contains(&game)
 }
 
-pub fn __global__shared() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__shared() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn shared() -> PartyRanking {
-    if { let _ = (__global__shared().lock().unwrap().clone()); true } {
-        *__global__shared().lock().unwrap() = PartyRanking::new(serde_json::to_value(&(__data__MISSING())).unwrap(), 5.0);
+    if __global__shared().lock().unwrap().clone().is_none() {
+        *__global__shared().lock().unwrap() = Some(serde_json::to_value(&(PartyRanking::new(serde_json::to_value(&(__data__MISSING())).unwrap(), 5.0))).unwrap());
     }
     __global__shared().lock().unwrap().clone()
 }

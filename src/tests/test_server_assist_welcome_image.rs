@@ -5209,7 +5209,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -8758,9 +8758,9 @@ impl WelcomeImageSettingsTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_image_defaults" => __xlate_catch(|| { self.test_image_defaults(); }),
-                        "test_image_settings_round_trip_and_validation" => __xlate_catch_future(async { (self.test_image_settings_round_trip_and_validation()).await; }).await,
-                        "test_join_sends_image_when_enabled" => __xlate_catch_future(async { (self.test_join_sends_image_when_enabled()).await; }).await,
-                        "test_join_without_image_sends_no_file" => __xlate_catch_future(async { (self.test_join_without_image_sends_no_file()).await; }).await,
+                        "test_image_settings_round_trip_and_validation" => __xlate_ut_catch_future(async { (self.test_image_settings_round_trip_and_validation()).await; }).await,
+                        "test_join_sends_image_when_enabled" => __xlate_ut_catch_future(async { (self.test_join_sends_image_when_enabled()).await; }).await,
+                        "test_join_without_image_sends_no_file" => __xlate_ut_catch_future(async { (self.test_join_without_image_sends_no_file()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9008,10 +9008,10 @@ impl WelcomeChannelSelectTest {
                         "_view" => __xlate_catch(|| { self._view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_interaction" => __xlate_catch(|| { self._interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_select" => __xlate_catch(|| { self._select(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_select_saves_welcome_channel" => __xlate_catch_future(async { (self.test_select_saves_welcome_channel()).await; }).await,
-                        "test_select_saves_goodbye_channel" => __xlate_catch_future(async { (self.test_select_saves_goodbye_channel()).await; }).await,
-                        "test_select_without_send_permission_is_rejected" => __xlate_catch_future(async { (self.test_select_without_send_permission_is_rejected()).await; }).await,
-                        "test_select_clear_welcome_channel" => __xlate_catch_future(async { (self.test_select_clear_welcome_channel()).await; }).await,
+                        "test_select_saves_welcome_channel" => __xlate_ut_catch_future(async { (self.test_select_saves_welcome_channel()).await; }).await,
+                        "test_select_saves_goodbye_channel" => __xlate_ut_catch_future(async { (self.test_select_saves_goodbye_channel()).await; }).await,
+                        "test_select_without_send_permission_is_rejected" => __xlate_ut_catch_future(async { (self.test_select_without_send_permission_is_rejected()).await; }).await,
+                        "test_select_clear_welcome_channel" => __xlate_ut_catch_future(async { (self.test_select_clear_welcome_channel()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9133,8 +9133,8 @@ impl WelcomeSendLoggingTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_missing_channel_logs_warning" => __xlate_catch_future(async { (self.test_missing_channel_logs_warning()).await; }).await,
-                        "test_no_send_permission_logs_warning" => __xlate_catch_future(async { (self.test_no_send_permission_logs_warning()).await; }).await,
+                        "test_missing_channel_logs_warning" => __xlate_ut_catch_future(async { (self.test_missing_channel_logs_warning()).await; }).await,
+                        "test_no_send_permission_logs_warning" => __xlate_ut_catch_future(async { (self.test_no_send_permission_logs_warning()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -9158,7 +9158,7 @@ impl WelcomeSendLoggingTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::welcome::KEY, HashMap::from([("welcome_enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("welcome_channel_id".to_string(), serde_json::to_value(&(555)).unwrap())]))).await;
         let mut guild = FakeGuild::new(1);
         __xlate_log_capture_begin(Some(crate::core::support::server_assist::features::welcome::__data_logger().name.clone()), 30i64);
-        let __ut_res_22 = __xlate_catch_future(async {
+        let __ut_res_22 = __xlate_ut_catch_future(async {
             (crate::core::support::server_assist::features::welcome::on_member_join({ let _ = (()); &serde_json::Value::Null }, FakeMember::new(guild, false))).await;
         }).await;
         let __ut_records_23 = __xlate_log_capture_end();
@@ -9171,7 +9171,7 @@ impl WelcomeSendLoggingTest {
         let mut guild = FakeGuild::new(1);
         guild.channel.permissions_for = |_me| __XlateNamespace::new(vec![("send_messages".to_string(), serde_json::to_value(&(false)).unwrap())]);
         __xlate_log_capture_begin(Some(crate::core::support::server_assist::features::welcome::__data_logger().name.clone()), 30i64);
-        let __ut_res_27 = __xlate_catch_future(async {
+        let __ut_res_27 = __xlate_ut_catch_future(async {
             (crate::core::support::server_assist::features::welcome::on_member_join({ let _ = (()); &serde_json::Value::Null }, FakeMember::new(guild, false))).await;
         }).await;
         let __ut_records_28 = __xlate_log_capture_end();
@@ -9549,7 +9549,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_clear_welcome_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_clear_welcome_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9591,7 +9591,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_saves_goodbye_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_saves_goodbye_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9633,7 +9633,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_saves_welcome_channel()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_saves_welcome_channel()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9675,7 +9675,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_select_without_send_permission_is_rejected()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_select_without_send_permission_is_rejected()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9763,7 +9763,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_image_settings_round_trip_and_validation()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_image_settings_round_trip_and_validation()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9805,7 +9805,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_sends_image_when_enabled()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_sends_image_when_enabled()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9847,7 +9847,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_join_without_image_sends_no_file()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_join_without_image_sends_no_file()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9893,7 +9893,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_missing_channel_logs_warning()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_missing_channel_logs_warning()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -9935,7 +9935,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_no_send_permission_logs_warning()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_no_send_permission_logs_warning()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

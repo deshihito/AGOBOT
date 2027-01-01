@@ -3871,7 +3871,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7651,7 +7651,7 @@ impl ActivityExtractionTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "test_top_clan_picks_highest_points" => __xlate_catch(|| { self.test_top_clan_picks_highest_points(); }),
                         "test_top_clan_empty" => __xlate_catch(|| { self.test_top_clan_empty(); }),
-                        "_activity_view" => __xlate_catch_future(async { (self._activity_view()).await; }).await,
+                        "_activity_view" => __xlate_ut_catch_future(async { (self._activity_view()).await; }).await,
                         "test_activity_embed_sections" => __xlate_catch(|| { self.test_activity_embed_sections(); }),
                         _ => Ok(()),
                     };

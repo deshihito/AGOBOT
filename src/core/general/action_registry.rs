@@ -2002,7 +2002,7 @@ impl ActionRegistry {
         self._by_id.insert(spec.id, spec);
         spec
     }
-    pub fn register_many(&self, specs: Vec<ActionSpec>) {
+    pub fn register_many(&mut self, specs: Vec<ActionSpec>) {
         for spec in specs.iter().cloned() {
             self.register(spec);
         }

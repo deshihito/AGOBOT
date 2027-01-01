@@ -1688,7 +1688,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5218,10 +5218,10 @@ impl OmniRushCliTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cli" => __xlate_catch(|| { self.make_cli(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_cli_uses_careful_permissions_clean_workspace_and_clean_env" => __xlate_catch_future(async { (self.test_cli_uses_careful_permissions_clean_workspace_and_clean_env()).await; }).await,
-                        "test_default_model_uses_official_default_without_model_override" => __xlate_catch_future(async { (self.test_default_model_uses_official_default_without_model_override()).await; }).await,
-                        "test_login_error_is_reported_without_forwarding_stderr" => __xlate_catch_future(async { (self.test_login_error_is_reported_without_forwarding_stderr()).await; }).await,
-                        "test_only_allowlisted_models_are_executable" => __xlate_catch_future(async { (self.test_only_allowlisted_models_are_executable()).await; }).await,
+                        "test_cli_uses_careful_permissions_clean_workspace_and_clean_env" => __xlate_ut_catch_future(async { (self.test_cli_uses_careful_permissions_clean_workspace_and_clean_env()).await; }).await,
+                        "test_default_model_uses_official_default_without_model_override" => __xlate_ut_catch_future(async { (self.test_default_model_uses_official_default_without_model_override()).await; }).await,
+                        "test_login_error_is_reported_without_forwarding_stderr" => __xlate_ut_catch_future(async { (self.test_login_error_is_reported_without_forwarding_stderr()).await; }).await,
+                        "test_only_allowlisted_models_are_executable" => __xlate_ut_catch_future(async { (self.test_only_allowlisted_models_are_executable()).await; }).await,
                         "test_cli_timeout_defaults_and_is_bounded_by_environment_setting" => __xlate_catch(|| { self.test_cli_timeout_defaults_and_is_bounded_by_environment_setting(); }),
                         _ => Ok(()),
                     };
@@ -5264,7 +5264,7 @@ impl OmniRushCliTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_omnirush.py:53:8)
     }
     pub async fn test_only_allowlisted_models_are_executable(&mut self) {
-        let __ut_res_0 = __xlate_catch_future(async {
+        let __ut_res_0 = __xlate_ut_catch_future(async {
             (crate::core::general::ai::ai_omnirush::chat("omnirush::made-up-model".to_string(), "質問".to_string(), { None })).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_0, "OmniRushError", "OmniRushError", None, self.__base.long_message, None);
@@ -5364,7 +5364,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_cli_uses_careful_permissions_clean_workspace_and_clean_env()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_cli_uses_careful_permissions_clean_workspace_and_clean_env()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5402,7 +5402,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_default_model_uses_official_default_without_model_override()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_default_model_uses_official_default_without_model_override()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5440,7 +5440,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_login_error_is_reported_without_forwarding_stderr()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_login_error_is_reported_without_forwarding_stderr()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5478,7 +5478,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_only_allowlisted_models_are_executable()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_only_allowlisted_models_are_executable()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

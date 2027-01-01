@@ -1414,7 +1414,7 @@ pub fn _json_default(value: &Value) -> Value {
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return serde_json::to_value(&(__str_of(&value))).unwrap();
     }
-    __xlate_raise("TypeError", format!("{}", format!("Object of type {} is not JSON serializable", r#type(value).__name__)));
+    __xlate_raise("TypeError", format!("{}", format!("Object of type {} is not JSON serializable", todo!("UNIMPLEMENTED: dynamic `type` has no Rust equivalent"))));
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -1451,37 +1451,37 @@ impl _Query {
         { let __v = (serde_json::Value::Object(vec![(("column").to_string(), serde_json::to_value(&(column)).unwrap()), (("op").to_string(), serde_json::to_value(&(operator)).unwrap()), (("value").to_string(), (value).clone())].into_iter().collect())).clone(); if let Some(__a) = (self.payload["filters"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         self.clone()
     }
-    pub fn eq(&self, column: String, value: &Value) -> _Query {
+    pub fn eq(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "eq".to_string(), value)
     }
-    pub fn neq(&self, column: String, value: &Value) -> _Query {
+    pub fn neq(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "neq".to_string(), value)
     }
-    pub fn gt(&self, column: String, value: &Value) -> _Query {
+    pub fn gt(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "gt".to_string(), value)
     }
-    pub fn gte(&self, column: String, value: &Value) -> _Query {
+    pub fn gte(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "gte".to_string(), value)
     }
-    pub fn lt(&self, column: String, value: &Value) -> _Query {
+    pub fn lt(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "lt".to_string(), value)
     }
-    pub fn lte(&self, column: String, value: &Value) -> _Query {
+    pub fn lte(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "lte".to_string(), value)
     }
-    pub fn like(&self, column: String, value: String) -> _Query {
+    pub fn like(&mut self, column: String, value: String) -> _Query {
         self._filter(column, "like".to_string(), &(serde_json::to_value(&(value)).unwrap()))
     }
-    pub fn ilike(&self, column: String, value: String) -> _Query {
+    pub fn ilike(&mut self, column: String, value: String) -> _Query {
         self._filter(column, "ilike".to_string(), &(serde_json::to_value(&(value)).unwrap()))
     }
-    pub fn contains(&self, column: String, value: &Value) -> _Query {
+    pub fn contains(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "contains".to_string(), value)
     }
-    pub fn is_(&self, column: String, value: &Value) -> _Query {
+    pub fn is_(&mut self, column: String, value: &Value) -> _Query {
         self._filter(column, "is".to_string(), value)
     }
-    pub fn in_(&self, column: String, values: Vec<Value>) -> _Query {
+    pub fn in_(&mut self, column: String, values: Vec<Value>) -> _Query {
         self._filter(column, "in".to_string(), &(serde_json::to_value(&(values.iter().cloned().collect::<Vec<_>>())).unwrap()))
     }
     pub fn order(&mut self, column: String, desc: bool, _kwargs: HashMap<String, Value>) -> _Query {

@@ -334,7 +334,7 @@ pub struct VoiceSession {
     pub cleanup: Option<Cleanup>,
     pub text_channel: Value,
     pub vc: Value,
-    pub idle_task: Option<Task>,
+    pub idle_task: Option<Value>,
     pub idle_exempt: bool,
     pub shared_leases: HashMap<String, VoiceLease>,
 }
@@ -369,7 +369,7 @@ impl std::fmt::Display for VoiceSession {
 }
 impl VoiceSession {
     pub fn __xlate_placeholder() -> Self { Self { guild: serde_json::Value::Null, feature: String::new(), user_id: 0i64, user_name: String::new(), channel_id: None, started_at: 0.0f64, cleanup: None, text_channel: serde_json::Value::Null, vc: serde_json::Value::Null, idle_task: None, idle_exempt: false, shared_leases: std::collections::HashMap::new() } }
-    pub fn new(guild: &Value, feature: String, user_id: i64, user_name: String, channel_id: Option<i64>, started_at: f64, cleanup: Option<Cleanup>, text_channel: &Value, vc: &Value, idle_task: Option<Task>, idle_exempt: bool, shared_leases: HashMap<String, VoiceLease>) -> Self {
+    pub fn new(guild: &Value, feature: String, user_id: i64, user_name: String, channel_id: Option<i64>, started_at: f64, cleanup: Option<Cleanup>, text_channel: &Value, vc: &Value, idle_task: Option<Value>, idle_exempt: bool, shared_leases: HashMap<String, VoiceLease>) -> Self {
         Self { guild: (guild).clone(), feature, user_id, user_name, channel_id, started_at, cleanup, text_channel: (text_channel).clone(), vc: (vc).clone(), idle_task, idle_exempt, shared_leases }
     }
     pub fn guild_id(&self) -> i64 {

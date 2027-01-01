@@ -1595,17 +1595,17 @@ pub async fn lifespan(mut app: FastAPI) {
 }
 
 pub fn _pool(request: Request) -> ConnectionPool {
-    let mut pool = getattr(request.app.state, "pool", ());
-    if { let _ = (pool); true } {
+    let mut pool = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    if match pool {} {
         __xlate_raise("HTTPException", String::new());
     }
-    pool
+    match pool {}
 }
 
 pub fn _database_error(exc: Error) -> HTTPException {
-    let mut state = { let __v = (getattr(exc, "sqlstate", ())).clone(); if { let _ = (__v); false } { __v } else { "DATABASE_ERROR" } };
-    let mut diagnostic = getattr(exc, "diag", ());
-    let mut message = { let __v = ({ let _ = &diagnostic; () }).clone(); if { let _ = (__v); false } { __v } else { "Database operation failed" } };
+    let mut state = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "DATABASE_ERROR" } };
+    let mut diagnostic = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    let mut message = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "Database operation failed" } };
     __data_log().warning(&format!("Database request failed ({}): {}", state, message));
     HTTPException()
 }

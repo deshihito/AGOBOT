@@ -271,7 +271,7 @@ pub fn __global__candidates_cache() -> &'static std::sync::Mutex<Vec<Value>> {
 
 pub fn patch_voice_recv_client() {
     let mut vc_cls = voice_recv.VoiceRecvClient;
-    if getattr(vc_cls, "_dave_patch_applied", false) {
+    if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
         return;
     }
     vc_cls._dave_patch_applied = true;

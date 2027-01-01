@@ -1332,7 +1332,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4876,7 +4876,7 @@ impl FakeQuery {
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
             { let __v = { let _ = (match row {}); serde_json::Value::Null }; if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![match row {}]))).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), { let _ = (match row {}); serde_json::Value::Null })]);
         }
         if self.op.as_str() == "update" {
             for r in r#match.iter().cloned() {
@@ -4953,11 +4953,11 @@ impl RatingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_village_win_saves_everyone" => __xlate_catch_future(async { (self.test_village_win_saves_everyone()).await; }).await,
-                        "test_result_does_not_depend_on_order" => __xlate_catch_future(async { (self.test_result_does_not_depend_on_order()).await; }).await,
-                        "test_second_game_updates_existing_rows" => __xlate_catch_future(async { (self.test_second_game_updates_existing_rows()).await; }).await,
-                        "test_db_error_does_not_break_game_end" => __xlate_catch_future(async { (self.test_db_error_does_not_break_game_end()).await; }).await,
-                        "test_ranking_shows_saved_ratings" => __xlate_catch_future(async { (self.test_ranking_shows_saved_ratings()).await; }).await,
+                        "test_village_win_saves_everyone" => __xlate_ut_catch_future(async { (self.test_village_win_saves_everyone()).await; }).await,
+                        "test_result_does_not_depend_on_order" => __xlate_ut_catch_future(async { (self.test_result_does_not_depend_on_order()).await; }).await,
+                        "test_second_game_updates_existing_rows" => __xlate_ut_catch_future(async { (self.test_second_game_updates_existing_rows()).await; }).await,
+                        "test_db_error_does_not_break_game_end" => __xlate_ut_catch_future(async { (self.test_db_error_does_not_break_game_end()).await; }).await,
+                        "test_ranking_shows_saved_ratings" => __xlate_ut_catch_future(async { (self.test_ranking_shows_saved_ratings()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4984,7 +4984,7 @@ impl RatingTest {
         let mut game = game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string()), (3, "騎士".to_string()), (4, "一般通過あごむに".to_string()), (5, "狂人".to_string())]));
         self.cog();
         let mut rows = self.by_id(db);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__xlate_py_set_of(match rows {}), __XlatePyVal::Set(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((5)) as i128)]), self.__base.long_message, None);
         for pid in { let __t = ((2, 3, 4)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -5014,7 +5014,7 @@ impl RatingTest {
         let mut roles = HashMap::from([(1, ("人狼").to_string()), (2, ("占い師").to_string()), (3, ("騎士").to_string())]);
         self.cog();
         self.cog();
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(db.rows) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(db.rows) { Some(__pyv_2) => __xlate_py_from_json((__pyv_2)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -5077,7 +5077,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_db_error_does_not_break_game_end()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_db_error_does_not_break_game_end()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5115,7 +5115,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_ranking_shows_saved_ratings()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_ranking_shows_saved_ratings()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5153,7 +5153,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_result_does_not_depend_on_order()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_result_does_not_depend_on_order()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5191,7 +5191,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_second_game_updates_existing_rows()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_second_game_updates_existing_rows()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -5229,7 +5229,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_village_win_saves_everyone()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_village_win_saves_everyone()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

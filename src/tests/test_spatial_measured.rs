@@ -1712,7 +1712,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5230,24 +5230,22 @@ impl LoadMeasuredTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        { let __v = (); *crate::core::vc::music::measured::__global__speaker_cache().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::vc::music::measured::__global__speaker_cache().lock().unwrap() = __v; }
     }
     pub fn tearDown(&mut self) {
-        { let __v = (); *crate::core::vc::music::measured::__global__speaker_cache().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::vc::music::measured::__global__speaker_cache().lock().unwrap() = __v; }
     }
     pub fn test_speakers(&mut self) {
         let mut speakers = crate::core::vc::music::measured::load_speakers();
-        { let __v = { let _ = (speakers); __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __xlate_assert_eq(__xlate_py_set_of({ let _ = (speakers); __XlatePyVal::Null }), __XlatePyVal::Set(vec![__XlatePyVal::Str(("studio").to_string()), __XlatePyVal::Str(("theater").to_string()), __XlatePyVal::Str(("pa").to_string()), __XlatePyVal::Str(("small").to_string())]), self.__base.long_message, None);
-        {
-            let __never_0 = todo!("UNIMPLEMENTED: method `values` has no rule");
-            let mut data = match __never_0 {};
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            let mut d = match data {};
-            __xlate_assert_almost_eq(__XlatePyVal::Float((((match d {}) as f64))), __XlatePyVal::Float((1.0)), Some(5), None, false, self.__base.long_message, None);
-            __xlate_assert_cmp(__XlatePyVal::Float((((match d {}) as f64))), __XlatePyVal::Float((0.35)), "less", self.__base.long_message, None);
-            __xlate_assert_cmp(__XlatePyVal::Float((((match d {}) as f64))), __XlatePyVal::Float((((match d {}) as f64))), "greater", self.__base.long_message, None);
+        { let __v = match &(speakers) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __xlate_assert_eq(__xlate_py_set_of(match &(speakers) { Some(__pyv_4) => __xlate_py_from_json((__pyv_4)), None => __XlatePyVal::Null }), __XlatePyVal::Set(vec![__XlatePyVal::Str(("studio").to_string()), __XlatePyVal::Str(("theater").to_string()), __XlatePyVal::Str(("pa").to_string()), __XlatePyVal::Str(("small").to_string())]), self.__base.long_message, None);
+        for data in (speakers).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned() {
+            __xlate_assert_eq(__xlate_py_from_json(&((data).get("fir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fir"))).clone().get("shape").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((256)) as i128)]), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_from_json(&((data).get("directivity").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "directivity"))).clone().get("shape").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((72)) as i128)]), self.__base.long_message, None);
+            let mut d = (data).get("directivity").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "directivity"))).clone();
+            __xlate_assert_almost_eq(__xlate_py_builtin("float", vec![__xlate_py_subscript(__xlate_py_from_json(&(d)), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((0)) as i128)]))]), __XlatePyVal::Float((1.0)), Some(5), None, false, self.__base.long_message, None);
+            __xlate_assert_cmp(__xlate_py_builtin("float", vec![__xlate_py_subscript(__xlate_py_from_json(&(d)), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((36)) as i128)]))]), __XlatePyVal::Float((0.35)), "less", self.__base.long_message, None);
+            __xlate_assert_cmp(__xlate_py_builtin("float", vec![__xlate_py_subscript(__xlate_py_from_json(&(d)), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((36)) as i128)]))]), __xlate_py_builtin("float", vec![__xlate_py_subscript(__xlate_py_from_json(&(d)), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((36)) as i128)]))]), "greater", self.__base.long_message, None);
         }
     }
     pub fn test_missing_files_fall_back_to_none(&mut self) {
@@ -5255,28 +5253,28 @@ impl LoadMeasuredTest {
         measured._ASSETS = std::path::PathBuf::from(__xlate_mkdtemp_args(None, None, None));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<()> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                { let __v = { let _ = (crate::core::vc::music::measured::load_speakers()); __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                { let __v = match &(crate::core::vc::music::measured::load_speakers()) { Some(__pyv_9) => __xlate_py_from_json((__pyv_9)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
                 None
             }));
-            match __try_res_1 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_2 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_3 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
             measured._ASSETS = original.clone();
-            if let Some(__p) = __try_pend_3 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_2 {
+            if let Some(__v) = __try_ret_6 {
                 return;
             }
         }
@@ -5313,18 +5311,18 @@ impl AirAbsorptionTest {
     }
     pub fn test_iso9613_values(&mut self) {
         let mut alpha = measured._BAND_ALPHA;
-        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_6| __XlatePyVal::Float(*(__pyv_6))).collect()), __XlatePyVal::Int(((0)) as i128)), __xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_9| __XlatePyVal::Float(*(__pyv_9))).collect()), __XlatePyVal::Int(((1)) as i128)), "less", self.__base.long_message, None);
-        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_12| __XlatePyVal::Float(*(__pyv_12))).collect()), __XlatePyVal::Int(((1)) as i128)), __xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_15| __XlatePyVal::Float(*(__pyv_15))).collect()), __XlatePyVal::Int(((2)) as i128)), "less", self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_17 = __XlatePyVal::Float((0.08)); let __pyc_21 = __xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_20| __XlatePyVal::Float(*(__pyv_20))).collect()), __XlatePyVal::Int(((2)) as i128)); __xlate_py_compare("<", &__pyc_17, &__pyc_21) && { let __pyc_22 = __XlatePyVal::Float((0.12)); __xlate_py_compare("<", &__pyc_21, &__pyc_22) } }), self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_12| __XlatePyVal::Float(*(__pyv_12))).collect()), __XlatePyVal::Int(((0)) as i128)), __xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_15| __XlatePyVal::Float(*(__pyv_15))).collect()), __XlatePyVal::Int(((1)) as i128)), "less", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_18| __XlatePyVal::Float(*(__pyv_18))).collect()), __XlatePyVal::Int(((1)) as i128)), __xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_21| __XlatePyVal::Float(*(__pyv_21))).collect()), __XlatePyVal::Int(((2)) as i128)), "less", self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_23 = __XlatePyVal::Float((0.08)); let __pyc_27 = __xlate_py_subscript(__XlatePyVal::List((alpha).iter().map(|__pyv_26| __XlatePyVal::Float(*(__pyv_26))).collect()), __XlatePyVal::Int(((2)) as i128)); __xlate_py_compare("<", &__pyc_23, &__pyc_27) && { let __pyc_28 = __XlatePyVal::Float((0.12)); __xlate_py_compare("<", &__pyc_27, &__pyc_28) } }), self.__base.long_message, None);
     }
     pub fn test_gains(&mut self) {
-        __xlate_assert_eq({ let __pyt_24 = (crate::core::vc::music::measured::air_absorption_gains(0.0)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Float(*(&__pyt_24.0)), __XlatePyVal::Float(*(&__pyt_24.1)), __XlatePyVal::Float(*(&__pyt_24.2))]) }, __XlatePyVal::Tuple(vec![__XlatePyVal::Float((1.0)), __XlatePyVal::Float((1.0)), __XlatePyVal::Float((1.0))]), self.__base.long_message, None);
+        __xlate_assert_eq({ let __pyt_30 = (crate::core::vc::music::measured::air_absorption_gains(0.0)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Float(*(&__pyt_30.0)), __XlatePyVal::Float(*(&__pyt_30.1)), __XlatePyVal::Float(*(&__pyt_30.2))]) }, __XlatePyVal::Tuple(vec![__XlatePyVal::Float((1.0)), __XlatePyVal::Float((1.0)), __XlatePyVal::Float((1.0))]), self.__base.long_message, None);
         let mut near = crate::core::vc::music::measured::air_absorption_gains(2.0);
         let mut far = crate::core::vc::music::measured::air_absorption_gains(30.0);
         for (g_near, g_far) in { let __t = (near); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.zip({ let __t = (far); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_cmp(__XlatePyVal::Float((g_near)), __XlatePyVal::Float((g_far)), "greater", self.__base.long_message, None);
         }
-        __xlate_assert_cmp(__xlate_py_subscript({ let __pyt_27 = (far).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Float(*(&__pyt_27.0)), __XlatePyVal::Float(*(&__pyt_27.1)), __XlatePyVal::Float(*(&__pyt_27.2))]) }, __XlatePyVal::Int(((2)) as i128)), __xlate_py_subscript({ let __pyt_30 = (far).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Float(*(&__pyt_30.0)), __XlatePyVal::Float(*(&__pyt_30.1)), __XlatePyVal::Float(*(&__pyt_30.2))]) }, __XlatePyVal::Int(((0)) as i128)), "less", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript({ let __pyt_33 = (far).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Float(*(&__pyt_33.0)), __XlatePyVal::Float(*(&__pyt_33.1)), __XlatePyVal::Float(*(&__pyt_33.2))]) }, __XlatePyVal::Int(((2)) as i128)), __xlate_py_subscript({ let __pyt_36 = (far).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Float(*(&__pyt_36.0)), __XlatePyVal::Float(*(&__pyt_36.1)), __XlatePyVal::Float(*(&__pyt_36.2))]) }, __XlatePyVal::Int(((0)) as i128)), "less", self.__base.long_message, None);
     }
 }
 
@@ -5367,8 +5365,8 @@ impl DistanceSelectTest {
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
     }
     pub fn test_panel_has_distance_select_and_no_agc(&mut self) {
-        let __never_31 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap())].into_iter().collect())));
-        let mut spatial = match __never_31 {};
+        let __never_37 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap())].into_iter().collect())));
+        let mut spatial = match __never_37 {};
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct FakeCog {
         }
@@ -5378,8 +5376,8 @@ impl DistanceSelectTest {
         }
         let mut view = match spatial {};
         let mut placeholders = match view {};
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match placeholders {}).collect::<Vec<_>>()).iter().map(|__pyv_34| __XlatePyVal::Bool(*(__pyv_34))).collect())]), self.__base.long_message, None);
-        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match placeholders {}).collect::<Vec<_>>()).iter().map(|__pyv_37| __XlatePyVal::Bool(*(__pyv_37))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match placeholders {}).collect::<Vec<_>>()).iter().map(|__pyv_40| __XlatePyVal::Bool(*(__pyv_40))).collect())]), self.__base.long_message, None);
+        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match placeholders {}).collect::<Vec<_>>()).iter().map(|__pyv_43| __XlatePyVal::Bool(*(__pyv_43))).collect())]), self.__base.long_message, None);
     }
 }
 
@@ -5451,7 +5449,7 @@ impl RotationCoherenceTest {
     pub fn test_band_angles_zero_when_off(&mut self) {
         let mut src = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap()), (("spatial_rot_mode").to_string(), serde_json::to_value(&("off")).unwrap())].into_iter().collect())));
         src.read();
-        __xlate_assert_eq(__XlatePyVal::List((src._last_band_angles).iter().map(|__pyv_39| __XlatePyVal::Float(*(__pyv_39))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0))]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((src._last_band_angles).iter().map(|__pyv_45| __XlatePyVal::Float(*(__pyv_45))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((0.0))]), self.__base.long_message, None);
     }
     pub fn test_distance_compensation_keeps_level(&mut self) {
         // import math (mapped)
@@ -5516,7 +5514,7 @@ impl SpatialPanelFixesTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "test_select_defaults_follow_state" => __xlate_catch(|| { self.test_select_defaults_follow_state(); }),
-                        "test_toggle_spatial_defers_before_reload" => __xlate_catch_future(async { (self.test_toggle_spatial_defers_before_reload()).await; }).await,
+                        "test_toggle_spatial_defers_before_reload" => __xlate_ut_catch_future(async { (self.test_toggle_spatial_defers_before_reload()).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5533,9 +5531,9 @@ impl SpatialPanelFixesTest {
     }
     pub fn test_select_defaults_follow_state(&mut self) {
         let mut state = serde_json::Value::Object(vec![(("spatial_room_size").to_string(), serde_json::to_value(&(0.75)).unwrap()), (("spatial_distance").to_string(), serde_json::to_value(&(8.0)).unwrap()), (("spatial_speaker").to_string(), serde_json::to_value(&("pa")).unwrap())].into_iter().collect());
-        let __never_40 = self._make_view(&(state));
-        let mut view = match __never_40 {};
-        let mut _spatial = match __never_40 {};
+        let __never_46 = self._make_view(&(state));
+        let mut view = match __never_46 {};
+        let mut _spatial = match __never_46 {};
         for (select, expected) in ((match view {}, "0.75".to_string()), (match view {}, "8.0".to_string()), (match view {}, "pa".to_string())) {
             let mut defaults = select.options.into_iter().filter(|o| o.default).map(|o| o.value).collect::<Vec<_>>();
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -5544,9 +5542,9 @@ impl SpatialPanelFixesTest {
     pub async fn test_toggle_spatial_defers_before_reload(&mut self) {
         // from unittest.mock import AsyncMock, MagicMock (mapped)
         let mut state = serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("flat")).unwrap())].into_iter().collect());
-        let __never_41 = self._make_view(&(state));
-        let mut view = match __never_41 {};
-        let mut spatial = match __never_41 {};
+        let __never_47 = self._make_view(&(state));
+        let mut view = match __never_47 {};
+        let mut spatial = match __never_47 {};
         let mut order: Vec<String> = Vec::new();
         let mut interaction = __XlateMock::new("MagicMock");
         { let __mock = ((interaction).attr("response")).clone(); __mock.set_attr_mock("is_done", ({ let __mock = __XlateMock::new("MagicMock"); __mock.set_return_py(__XlatePyVal::Bool((false))); __mock }).clone()); }
@@ -5560,7 +5558,7 @@ impl SpatialPanelFixesTest {
         let _ = match view {};
         let _ = match spatial {};
         match view {};
-        __xlate_assert_eq(__XlatePyVal::List((order).iter().map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("apply").to_string()), __XlatePyVal::Str(("update").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((order).iter().map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("apply").to_string()), __XlatePyVal::Str(("update").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(state)), __XlatePyVal::Str(("eq").to_string())), __XlatePyVal::Str(("spatial").to_string()), self.__base.long_message, None);
     }
 }
@@ -5599,9 +5597,9 @@ impl LiveModeTest {
     }
     pub fn test_live_band_angles(&mut self) {
         // import math (mapped)
-        let __never_44 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap()), (("spatial_rot_mode").to_string(), serde_json::to_value(&("live")).unwrap())].into_iter().collect())));
-        let mut src = match __never_44 {};
-        let mut _spatial = match __never_44 {};
+        let __never_50 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap()), (("spatial_rot_mode").to_string(), serde_json::to_value(&("live")).unwrap())].into_iter().collect())));
+        let mut src = match __never_50 {};
+        let mut _spatial = match __never_50 {};
         let mut vocal_angles = vec![];
         for _ in 0..400 {
             match src {};
@@ -5616,24 +5614,24 @@ impl LiveModeTest {
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
     }
     pub fn test_wfs_tap_tables(&mut self) {
-        let __never_45 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap())].into_iter().collect())));
-        let mut _src = match __never_45 {};
-        let mut spatial = match __never_45 {};
+        let __never_51 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap())].into_iter().collect())));
+        let mut _src = match __never_51 {};
+        let mut spatial = match __never_51 {};
         {
-            let __never_46 = (match spatial {}, match spatial {});
-            let mut table = match __never_46 {};
+            let __never_52 = (match spatial {}, match spatial {});
+            let mut table = match __never_52 {};
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
             let mut offsets = match table {};
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(match offsets {}, __xlate_py_sorted_of(match offsets {}), self.__base.long_message, None);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
-        __xlate_assert_cmp(__XlatePyVal::Int(((match spatial {})) as i128), __XlatePyVal::Int(((match spatial {})) as i128), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(match spatial {}, match spatial {}, "greater", self.__base.long_message, None);
     }
     pub fn test_live_mode_renders(&mut self) {
         // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_spatial_measured.py:315:8)
-        let __never_48 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap()), (("spatial_rot_mode").to_string(), serde_json::to_value(&("live")).unwrap()), (("spatial_room_size").to_string(), serde_json::to_value(&(0.3)).unwrap())].into_iter().collect())));
-        let mut src = match __never_48 {};
-        let mut _spatial = match __never_48 {};
+        let __never_53 = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap()), (("spatial_rot_mode").to_string(), serde_json::to_value(&("live")).unwrap()), (("spatial_room_size").to_string(), serde_json::to_value(&(0.3)).unwrap())].into_iter().collect())));
+        let mut src = match __never_53 {};
+        let mut _spatial = match __never_53 {};
         let mut frame = _np.frombuffer(match src {});
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(__XlatePyVal::Float((((_np.max(_np.abs(frame))) as f64))), __XlatePyVal::Float((0.0)), "greater", self.__base.long_message, None);
@@ -5713,8 +5711,8 @@ impl FdnReverbTest {
                 energies.push(((_np.sum(todo!("UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust")) + _np.sum(todo!("UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust"))) as f64));
             }
         }
-        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((energies).iter().map(|__pyv_51| __XlatePyVal::Float(*(__pyv_51))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Float((0.0)), "greater", self.__base.long_message, None);
-        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((energies).iter().map(|__pyv_54| __XlatePyVal::Float(*(__pyv_54))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __xlate_py_subscript(__XlatePyVal::List((energies).iter().map(|__pyv_57| __XlatePyVal::Float(*(__pyv_57))).collect()), __XlatePyVal::Int(((0)) as i128)), "less", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((energies).iter().map(|__pyv_56| __XlatePyVal::Float(*(__pyv_56))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Float((0.0)), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_subscript(__XlatePyVal::List((energies).iter().map(|__pyv_59| __XlatePyVal::Float(*(__pyv_59))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __xlate_py_subscript(__XlatePyVal::List((energies).iter().map(|__pyv_62| __XlatePyVal::Float(*(__pyv_62))).collect()), __XlatePyVal::Int(((0)) as i128)), "less", self.__base.long_message, None);
     }
 }
 
@@ -6394,7 +6392,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_toggle_spatial_defers_before_reload()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_toggle_spatial_defers_before_reload()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

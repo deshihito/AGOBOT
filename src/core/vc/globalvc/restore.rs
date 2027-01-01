@@ -1720,8 +1720,8 @@ impl RestoreMixin {
         let mut user: Option<__XlateNamespace> = None;
         let mut user_id = (__get(&info, "user_id")).clone();
         if __truthy(&(user_id)) {
-            let mut get_member = getattr(guild, "get_member", ());
-            user = if { let _ = &get_member; false } { get_member(user_id) } else { () };
+            let mut get_member = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            user = if callable(match get_member {}) { get_member(user_id) } else { () };
         }
         if user.is_none() {
             user = Some(__XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]));

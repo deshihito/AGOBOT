@@ -3428,21 +3428,21 @@ impl MiqLineEntry {
 
 // UNIMPLEMENTED: function `_miq_line_avatar_image` has unannotated parameter(s): entry (core/general/miq/miq_line.py:183:0)
 
-pub fn __global__MIQ_UNICODE_EMOJI_SUPPORTED() -> &'static std::sync::Mutex<()> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+pub fn __global__MIQ_UNICODE_EMOJI_SUPPORTED() -> &'static std::sync::Mutex<Option<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn _miq_unicode_emoji_supported() -> bool {
-    if { let _ = (__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone()); false } {
-        return __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone();
+    if __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone().is_some() {
+        return ((__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone()).clone().unwrap()).as_bool().unwrap();
     }
-    *__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap() = false;
+    *__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap() = Some(serde_json::to_value(&(false)).unwrap());
     let mut path = _miq_emoji_font_path();
     if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_UNICODE_EMOJI_SUPPORTED) escape into enclosing scope (core/general/miq/miq_line.py:212:8)
     }
-    __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone()
+    ((__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone()).clone().unwrap()).as_bool().unwrap()
 }
 
 // UNIMPLEMENTED: function `_miq_line_media_image` has unannotated parameter(s): value (core/general/miq/miq_line.py:225:0)

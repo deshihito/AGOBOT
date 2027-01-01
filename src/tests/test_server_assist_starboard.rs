@@ -3499,7 +3499,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -7159,16 +7159,16 @@ impl StarboardSettingsTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "test_feature_is_discovered" => __xlate_catch(|| { self.test_feature_is_discovered(); }),
                         "test_defaults" => __xlate_catch(|| { self.test_defaults(); }),
-                        "test_threshold_is_clamped" => __xlate_catch_future(async { (self.test_threshold_is_clamped()).await; }).await,
+                        "test_threshold_is_clamped" => __xlate_ut_catch_future(async { (self.test_threshold_is_clamped()).await; }).await,
                         "make_cog" => __xlate_catch(|| { self.make_cog(); }),
-                        "test_below_threshold_does_not_post" => __xlate_catch_future(async { (self.test_below_threshold_does_not_post()).await; }).await,
-                        "test_threshold_posts_to_starboard" => __xlate_catch_future(async { (self.test_threshold_posts_to_starboard()).await; }).await,
-                        "test_next_reaction_edits_existing_board" => __xlate_catch_future(async { (self.test_next_reaction_edits_existing_board()).await; }).await,
-                        "test_concurrent_reactions_create_one_board_post" => __xlate_catch_future(async { (self.test_concurrent_reactions_create_one_board_post()).await; }).await,
-                        "test_removing_below_threshold_deletes_board" => __xlate_catch_future(async { (self.test_removing_below_threshold_deletes_board()).await; }).await,
-                        "test_self_reaction_is_ignored" => __xlate_catch_future(async { (self.test_self_reaction_is_ignored()).await; }).await,
-                        "test_bot_message_is_ignored" => __xlate_catch_future(async { (self.test_bot_message_is_ignored()).await; }).await,
-                        "test_message_delete_removes_board_post" => __xlate_catch_future(async { (self.test_message_delete_removes_board_post()).await; }).await,
+                        "test_below_threshold_does_not_post" => __xlate_ut_catch_future(async { (self.test_below_threshold_does_not_post()).await; }).await,
+                        "test_threshold_posts_to_starboard" => __xlate_ut_catch_future(async { (self.test_threshold_posts_to_starboard()).await; }).await,
+                        "test_next_reaction_edits_existing_board" => __xlate_ut_catch_future(async { (self.test_next_reaction_edits_existing_board()).await; }).await,
+                        "test_concurrent_reactions_create_one_board_post" => __xlate_ut_catch_future(async { (self.test_concurrent_reactions_create_one_board_post()).await; }).await,
+                        "test_removing_below_threshold_deletes_board" => __xlate_ut_catch_future(async { (self.test_removing_below_threshold_deletes_board()).await; }).await,
+                        "test_self_reaction_is_ignored" => __xlate_ut_catch_future(async { (self.test_self_reaction_is_ignored()).await; }).await,
+                        "test_bot_message_is_ignored" => __xlate_ut_catch_future(async { (self.test_bot_message_is_ignored()).await; }).await,
+                        "test_message_delete_removes_board_post" => __xlate_ut_catch_future(async { (self.test_message_delete_removes_board_post()).await; }).await,
                         "test_settings_view_controls" => __xlate_catch(|| { self.test_settings_view_controls(); }),
                         _ => Ok(()),
                     };
@@ -7337,7 +7337,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_below_threshold_does_not_post()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_below_threshold_does_not_post()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7379,7 +7379,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_bot_message_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_bot_message_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7421,7 +7421,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_concurrent_reactions_create_one_board_post()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_concurrent_reactions_create_one_board_post()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7547,7 +7547,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_message_delete_removes_board_post()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_message_delete_removes_board_post()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7589,7 +7589,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_next_reaction_edits_existing_board()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_next_reaction_edits_existing_board()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7631,7 +7631,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_removing_below_threshold_deletes_board()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_removing_below_threshold_deletes_board()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7673,7 +7673,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_self_reaction_is_ignored()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_self_reaction_is_ignored()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7757,7 +7757,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_threshold_is_clamped()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_threshold_is_clamped()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }
@@ -7799,7 +7799,7 @@ if __ut_setup_ok {
 if __ut_outcome != "ok" { __ut_setup_ok = false; }
 }
 if __ut_setup_ok {
-let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_threshold_posts_to_starboard()));
+let __ut_res = __xlate_block_on(__xlate_ut_catch_future(__ut_case.test_threshold_posts_to_starboard()));
 if let Err((__kind, __msg)) = __ut_res {
 if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
 }

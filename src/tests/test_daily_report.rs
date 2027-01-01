@@ -2067,7 +2067,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -5771,39 +5771,39 @@ impl SendTest {
         let mut store = match __never_16 {};
         match store {};
         let mut sent = match cog {};
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((user1.sent).iter().map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("777 AGO").to_string()), __xlate_py_subscript(__XlatePyVal::List((user1.sent).iter().map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((user2.sent).iter().map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(match sent {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((user1.sent).iter().map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("777 AGO").to_string()), __xlate_py_subscript(__XlatePyVal::List((user1.sent).iter().map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((user2.sent).iter().map(|__pyv_24| __XlatePyVal::Str((__pyv_24).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let _ = match cog {};
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match sent {}, __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __td_15.exit();
     }
     pub fn test_forbidden_dm_skipped_quietly_and_marked(&mut self) {
-        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_26.name();
+        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_25.name();
         let mut user = _FakeUser::new(1, true);
-        let __never_27 = self._cog(tmp, HashMap::from([(1, user)]));
-        let mut cog = match __never_27 {};
-        let mut store = match __never_27 {};
+        let __never_26 = self._cog(tmp, HashMap::from([(1, user)]));
+        let mut cog = match __never_26 {};
+        let mut store = match __never_26 {};
         match store {};
         let mut sent = match cog {};
+        __xlate_assert_eq(match sent {}, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __td_26.exit();
+        __td_25.exit();
     }
     pub fn test_before_send_hour_nothing_sent(&mut self) {
-        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_28.name();
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
         let mut user = _FakeUser::new(1, false);
-        let __never_29 = self._cog(tmp, HashMap::from([(1, user)]));
-        let mut cog = match __never_29 {};
-        let mut store = match __never_29 {};
+        let __never_28 = self._cog(tmp, HashMap::from([(1, user)]));
+        let mut cog = match __never_28 {};
+        let mut store = match __never_28 {};
         match store {};
         let mut sent = match cog {};
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((user.sent).iter().map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __td_28.exit();
+        __xlate_assert_eq(match sent {}, __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((user.sent).iter().map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __td_27.exit();
     }
 }
 
@@ -5839,8 +5839,8 @@ impl RegistryTest {
         let mut spec = default_registry().by_id("general:daily_report".to_string());
         __xlate_assert_eq(__XlatePyVal::Str((spec.genre).to_string()), __XlatePyVal::Str(("money").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string())).collect()), self.__base.long_message, None);
     }
 }
 

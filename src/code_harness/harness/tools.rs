@@ -2834,7 +2834,7 @@ impl ToolExecutor {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (page) escape into enclosing scope (code-harness/harness/tools.py:252:12)
             let mut results = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             if match results {} {
-                return (match results {}.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, r) = __comp_item.clone(); Some(format!("{}. {}\n{}\n{}", i + 1, r["title"], r["url"], r["snippet"])) })).collect::<Vec<_>>().join("\n\n");
+                return match results {};
             }
         }
         let mut suffix = if !(last_error).is_empty() { format!(" (last error: {})", last_error) } else { "".to_string() };

@@ -1,4 +1,8 @@
+use std::collections::HashSet;
+
 use std::path::PathBuf;
+
+use serde_json::Value;
 
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -1215,7 +1219,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4736,37 +4740,37 @@ impl LoadHrtfTablesTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        { let __v = (); *crate::core::vc::music::hrtf::__global__cache().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::vc::music::hrtf::__global__cache().lock().unwrap() = __v; }
     }
     pub fn tearDown(&mut self) {
-        { let __v = (); *crate::core::vc::music::hrtf::__global__cache().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::vc::music::hrtf::__global__cache().lock().unwrap() = __v; }
     }
     pub fn test_tables_shape(&mut self) {
         let mut result = crate::core::vc::music::hrtf::load_hrtf_tables();
-        { let __v = { let _ = (result); __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(result) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         let (mut num_directions, mut hrir_len, mut table_l, mut table_r) = result;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Int(((((table_l).len() as i64))) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((72)) as i128)), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((table_r).len() as i64))) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((72)) as i128)), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        for ir in table_l.values() {
+        __xlate_assert_eq(__xlate_py_from_json(&(num_directions)), __XlatePyVal::Int(((72)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&(hrir_len)), __XlatePyVal::Int(((144)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(table_l))]), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((72)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(table_r))]), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((72)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Set(({ let __v = &(table_l); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let y = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); Some(y) }).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_3| __xlate_py_from_json((__pyv_3))).collect()), __XlatePyVal::Set(vec![__xlate_py_unary("-", __XlatePyVal::Float((4.0))), __XlatePyVal::Float((0.0)), __XlatePyVal::Float((4.0))]), self.__base.long_message, None);
+        for ir in table_l.as_object().unwrap().values() {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_front_is_symmetric(&mut self) {
         let (_, _, mut table_l, mut table_r) = crate::core::vc::music::hrtf::load_hrtf_tables();
-        np.testing.assert_allclose(table_l[(0.0, 0)], table_r[(0.0, 0)]);
+        np.testing.assert_allclose({ let __v = &(table_l); let __i: i64 = ((0.0, 0)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, { let __v = &(table_r); let __i: i64 = ((0.0, 0)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } });
     }
     pub fn test_left_source_reaches_left_ear_first(&mut self) {
         let (_, _, mut table_l, mut table_r) = crate::core::vc::music::hrtf::load_hrtf_tables();
-        let mut left = table_l[(0.0, 18)];
-        let mut right = table_r[(0.0, 18)];
+        let mut left = { let __v = &(table_l); let __i: i64 = ((0.0, 18)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
+        let mut right = { let __v = &(table_r); let __i: i64 = ((0.0, 18)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_cmp(__XlatePyVal::Int(((_onset(left))) as i128), __XlatePyVal::Int(((_onset(right))) as i128), "less", self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
-        let mut left270 = table_l[(0.0, 54)];
-        let mut right270 = table_r[(0.0, 54)];
+        let mut left270 = { let __v = &(table_l); let __i: i64 = ((0.0, 54)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
+        let mut right270 = { let __v = &(table_r); let __i: i64 = ((0.0, 54)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_cmp(__XlatePyVal::Int(((_onset(right270))) as i128), __XlatePyVal::Int(((_onset(left270))) as i128), "less", self.__base.long_message, None);
     }
     pub fn test_elevations_differ(&mut self) {
@@ -4778,28 +4782,28 @@ impl LoadHrtfTablesTest {
         hrtf._HRTF_PATH = std::path::PathBuf::from("/nonexistent/kemar_hrir_48k.npz");
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                { let __v = { let _ = (crate::core::vc::music::hrtf::load_hrtf_tables()); __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                { let __v = match &(crate::core::vc::music::hrtf::load_hrtf_tables()) { Some(__pyv_8) => __xlate_py_from_json((__pyv_8)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
                 None
             }));
-            match __try_res_0 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_6 = Some(__payload);
                 }
             }
             hrtf._HRTF_PATH = original.clone();
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_5 {
                 return;
             }
         }

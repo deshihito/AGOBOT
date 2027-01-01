@@ -3870,11 +3870,11 @@ impl WelcomeView {
             items.push(__XlateTextDisplay::new(format!("-# {}", crate::core::support::localization::localization::text("language_support_note".to_string(), "ja".to_string(), HashMap::new())), None));
         }
         items.push(__XlateActionRow::new(vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")], None));
-        let mut admin_row = vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")];
+        let mut admin_row = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable");
         if permissions_button {
-            admin_row.push(todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"));
+            match admin_row {};
         }
-        items.push(__XlateActionRow::new(admin_row.clone().into_iter().map(|__i| __i.into_item()).collect::<Vec<__XlateUiItem>>(), None));
+        items.push(todo!("UNIMPLEMENTED: discord.ui.ActionRow argument types are not provable"));
         let mut descriptions = (texts).get("locale_descriptions").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locale_descriptions"))).clone();
         let mut select = todo!("UNIMPLEMENTED: discord.ui.Select keyword 'placeholder' type is not provable");
         items.push(todo!("UNIMPLEMENTED: discord.ui.ActionRow argument types are not provable"));

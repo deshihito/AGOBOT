@@ -1307,7 +1307,7 @@ pub async fn set_optout(user_id: i64, feature: String, value: bool, mut store: O
     values.insert(feature, value);
     if values.values().cloned().collect::<Vec<_>>().iter().cloned().any(|__x| __x) {
         (store.set(format!("{}", user_id), values)).await;
-    } else if hasattr(store, "delete") {
+    } else if todo!("UNIMPLEMENTED: dynamic `hasattr` target/attribute is not statically known") {
         (store.delete(format!("{}", user_id))).await;
     } else {
         (store.set(format!("{}", user_id), values)).await;

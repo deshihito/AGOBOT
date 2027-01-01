@@ -2725,8 +2725,8 @@ pub struct TTSCog {
     pub voice_sessions: crate::core::vc::voice_session::VoiceSessionManager,
     pub settings: HashMap<i64, TTSSettings>,
     pub read_channels: HashMap<i64, i64>,
-    pub queues: HashMap<i64, Queue>,
-    pub workers: HashMap<i64, Task>,
+    pub queues: HashMap<i64, Value>,
+    pub workers: HashMap<i64, Value>,
     pub _speakers: Option<Vec<Value>>,
     pub _session: Option<ClientSession>,
 }
@@ -2750,7 +2750,7 @@ impl TTSCog {
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn cog_unload(&self) {
         for task in self.workers.values().cloned().collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
-            task.cancel();
+            todo!("UNIMPLEMENTED: method `cancel` has no rule");
         }
         if (self._session.is_some() && !(self._session.closed)) {
             todo!("UNIMPLEMENTED: method `close` has no rule");
@@ -2869,14 +2869,14 @@ impl TTSCog {
     pub fn get_settings(&self, user_id: i64) -> TTSSettings {
         { let __v = (self.settings.get(&user_id).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") } }
     }
-    pub async fn _speaker_name(&self, speaker: i64) -> String {
+    pub async fn _speaker_name(&mut self, speaker: i64) -> String {
         let mut speakers = (self._load_speakers()).await;
         if ({ let __cmp_9 = speaker; (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64)) } && __truthy(&(__xlate_index(&(speakers), speaker as i64)))) {
             return __str_of(&__xlate_index(&(speakers), speaker as i64));
         }
         format!("話者ID {}", speaker)
     }
-    pub async fn _voice_display(&self, cfg: TTSSettings) -> String {
+    pub async fn _voice_display(&mut self, cfg: TTSSettings) -> String {
         if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
             return format!("Sarashina（{}）", cfg.sarashina_voice);
         }
@@ -2982,7 +2982,7 @@ impl TTSCog {
         }
         { let __v = (self._speakers).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }
     }
-    pub async fn _synthesize(&self, text: String, speaker: i64) -> String {
+    pub async fn _synthesize(&mut self, text: String, speaker: i64) -> String {
         let mut session = (self._get_session()).await;
         let mut params = serde_json::Value::Object(vec![(("speaker").to_string(), serde_json::to_value(&(speaker)).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap())].into_iter().collect());
         if (__data_TTS_API_KEY()).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -3009,7 +3009,7 @@ impl TTSCog {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/tts.py:342:8)
         path
     }
-    pub async fn _synthesize_all(&self, text: String, cfg: TTSSettings) -> Vec<String> {
+    pub async fn _synthesize_all(&mut self, text: String, cfg: TTSSettings) -> Vec<String> {
         if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
             let mut paths: Vec<String> = Vec::<String>::new();
             {
@@ -3074,7 +3074,7 @@ impl TTSCog {
             }
             __xlate_raise("Exception", format!("{}", match errors {}));
         }
-        match results {}.collect::<Vec<_>>()
+        match results {}
     }
     pub fn _remove(path: String) {
         {
@@ -3223,7 +3223,7 @@ impl TTSCog {
         }
     }
     // UNIMPLEMENTED: return type of `_say_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:537:4)
-    pub async fn _resolve_speaker(&self, mut value: String) -> i64 {
+    pub async fn _resolve_speaker(&mut self, mut value: String) -> i64 {
         value = value.trim().to_string();
         if (!value.is_empty() && value.chars().all(|__c| __c.is_numeric())) {
             return __xlate_parse_int(&value);

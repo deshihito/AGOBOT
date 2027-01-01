@@ -1303,7 +1303,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
+async fn __xlate_ut_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -2731,7 +2731,7 @@ impl UnifiedCallSitesTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_build_content_error" => __xlate_catch_future(async { (self._build_content_error()).await; }).await,
+                        "_build_content_error" => __xlate_ut_catch_future(async { (self._build_content_error()).await; }).await,
                         "test_ai_input_raises_shared_message" => __xlate_catch(|| { self.test_ai_input_raises_shared_message(); }),
                         "test_d1_endpoint_default" => __xlate_catch(|| { self.test_d1_endpoint_default(); }),
                         "test_help_summary_comes_from_command_meta" => __xlate_catch(|| { self.test_help_summary_comes_from_command_meta(); }),
