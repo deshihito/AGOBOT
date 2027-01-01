@@ -1750,21 +1750,23 @@ impl SaitoRelay {
                 return { None };
             }
             let mut guild = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
-            let mut guild_name = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "サーバー" } };
+            let mut guild_name = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
             let mut rows: Vec<BoardRow> = Vec::new();
-            for member in { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().cloned() {
-                if { let _ = &member; false } {
+            {
+                let __never_0 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+                let mut member = match __never_0 {};
+                if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
                     continue;
                 }
                 if total >= MEMBERS_BOARD_MAX {
                     break;
                 }
                 total += 1;
-                user_ids.push(((member.id) as i64));
-                let mut username = format!("{}", { let __v = ({ let _ = &member; "" }).clone(); if !(__v).is_empty() { __v } else { "" } });
+                user_ids.push(((match member {}) as i64));
+                let mut username = format!("{}", todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"));
                 rows.push(BoardRow::new());
             }
-            sections.push((guild_name.to_string(), rows));
+            sections.push((match guild_name {}, rows));
         }
         let mut avatars = (fetch_avatar_bytes(self.bot, user_ids)).await;
         todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")
@@ -1774,16 +1776,16 @@ impl SaitoRelay {
     pub async fn _notify(peer: crate::core::support::legacy::Responder, text: String) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_2: Option<()> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
                 todo!("UNIMPLEMENTED: method `send` has no rule");
                 None
             })()).await;
-            match __try_res_0 {
+            match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_2 = __r;
                     } else {
                     }
                 }
@@ -1791,26 +1793,26 @@ impl SaitoRelay {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 logging.debug("saito notify failed");
                                 None
                             }));
-                            match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                            match __h_res_4 {
+                                Ok(__hr) => { __try_ret_2 = __hr; }
+                                Err(__hp) => { __try_pend_3 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_3 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_3 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_2 {
                 return;
             }
         }

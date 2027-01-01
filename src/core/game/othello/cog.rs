@@ -975,6 +975,14 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> 
     })
     .await
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2411,7 +2419,7 @@ impl Othello {
         }
         let mut black = (__get(&g.players, BLACK)).clone();
         let mut white = (__get(&g.players, WHITE)).clone();
-        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("black").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &black, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(black) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("white").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &white, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(white) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&({ let __v = &((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| row.join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(g.turn)).unwrap()), (("pass_count").to_string(), serde_json::to_value(&(g.pass_count)).unwrap())].into_iter().collect());
+        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("black").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &black, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(black) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("white").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &white, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(white) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&({ let __v = &((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| __xlate_join_value(&(row), "")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(g.turn)).unwrap()), (("pass_count").to_string(), serde_json::to_value(&(g.pass_count)).unwrap())].into_iter().collect());
         crate::core::game::hub::game_restore::save_session("othello".to_string(), ((g.channel_id).clone().unwrap()).as_i64().unwrap(), (g.guild_id).clone().map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/othello/cog.py:409:4)

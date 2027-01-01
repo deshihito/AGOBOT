@@ -175,7 +175,7 @@ impl SpeechDetector {
         while ((self._pending).len() as i64) >= __data_FRAME_BYTES() {
             let mut frame = (__xlate_slice_vec(&self._pending, None, Some(__data_FRAME_BYTES() as i64), None)).clone();
             { let __lo = 0usize; let __hi = if (__data_FRAME_BYTES()) < 0 { ((__data_FRAME_BYTES()) + self._pending.len() as i64).max(0) as usize } else { (__data_FRAME_BYTES()).min(self._pending.len() as i64) as usize }.max(__lo); self._pending.drain(__lo..__hi); }
-            detected = (todo!("UNIMPLEMENTED: method `is_speech` has no rule") || detected);
+            detected = todo!("UNIMPLEMENTED: method `is_speech` has no rule");
         }
         detected
     }

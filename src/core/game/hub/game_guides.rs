@@ -175,7 +175,7 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
     for part in parts.iter().cloned() {
         let mut candidate = if !(text).is_empty() { format!("{}\n\n{}", text, part) } else { part };
         if ((candidate).len() as i64) > limit - ((more).chars().count() as i64) {
-            return ((!(text).is_empty() || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))) + more;
+            return ({ let __v = (text).clone(); if !(__v).is_empty() { __v } else { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } }) + more;
         }
         text = candidate;
     }

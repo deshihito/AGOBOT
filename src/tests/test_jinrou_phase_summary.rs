@@ -977,49 +977,6 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-trait __XlateOrStr {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
-}
-impl __XlateOrStr for String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.clone() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &&str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { (*self).to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
-    }
-}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();

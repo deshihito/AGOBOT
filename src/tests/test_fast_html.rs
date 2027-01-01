@@ -8411,7 +8411,7 @@ impl FlowTest {
 pub fn _find_button(view: crate::core::general::fast_html::FastHtmlResultView, name: String) -> __XlateUiItem {
     for child in view.clone().get_children().iter().cloned() {
         let mut callback = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
-        let mut func = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { match callback {} } } } };
+        let mut func = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
         if (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") || todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")) {
             return child;
         }

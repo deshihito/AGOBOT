@@ -2534,14 +2534,14 @@ pub fn render_miq_gif(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     let mut raw: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut durs: Vec<i64> = Vec::<i64>::new();
     {
-        let __never_0 = todo!("UNIMPLEMENTED: PIL ImageSequence.Iterator is unsupported (no proven rule)").enumerate().map(|(__i, __x)| (__i as i64 + 0, __x));
+        let __never_0 = todo!("UNIMPLEMENTED: PIL ImageSequence.Iterator is unsupported (no proven rule)");
         let mut i = match __never_0 {};
         let mut fr = match __never_0 {};
         if match i {} {
             break;
         }
         raw.push(match fr {});
-        durs.push((((match fr {} || (80 != 0))) as i64));
+        durs.push(((match fr {}) as i64));
     }
     if !(!(raw).is_empty()) {
         let (mut raw, mut durs) = (vec![src.convert("RGBA")], vec![100]);

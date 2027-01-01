@@ -2767,11 +2767,11 @@ pub fn _slash_entry(command: Command) -> Value {
     let mut node = command;
     while node.is_some() {
         {
-            let __never_0 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known").iter().cloned();
+            let __never_0 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
             let mut check = match __never_0 {};
             let (mut perms, mut only) = _check_info(match check {});
             permissions = _merge_unique(vec![serde_json::to_value(&(permissions)).unwrap(), serde_json::to_value(&(perms)).unwrap()]);
-            let _ = { let __v = (match guild_only {}).clone(); if { let _ = &(__v); true } { __v } else { only } };
+            let _ = match guild_only {};
         }
         node = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
     }

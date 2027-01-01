@@ -98,6 +98,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct __XlateColor { pub value: i64 }
 impl __XlateColor {
@@ -1845,7 +1853,7 @@ impl AutoReactSettingsView {
     // UNIMPLEMENTED: function `can_manage` has unannotated parameter(s): interaction (core/support/autoreact.py:53:4)
     pub fn embed(&self) -> __XlateEmbed {
         let mut rows = __get_or(&self.settings, "channels", serde_json::Value::Object(vec![].into_iter().collect()));
-        let mut lines = rows.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (channel_id, emojis) = __comp_item.clone(); Some(format!("<#{}>: {}", channel_id, emojis.join(" "))) }).collect::<Vec<_>>();
+        let mut lines = rows.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (channel_id, emojis) = __comp_item.clone(); Some(format!("<#{}>: {}", channel_id, __xlate_join_value(&(emojis), " "))) }).collect::<Vec<_>>();
         __XlateEmbed::new(Some("Auto react設定".to_string()), Some(format!("{}{}", "メッセージ受信時に自動で付ける絵文字をチャンネルごとに設定します。\n複数の絵文字は改行またはカンマで区切ってください。空欄で選択チャンネルの設定を解除します。\n\n", if !(lines).is_empty() { lines.join("\n") } else { "設定済みチャンネルはありません。".to_string() })), None, Some(16777215), None)
     }
     // UNIMPLEMENTED: function `refresh` has unannotated parameter(s): interaction (core/support/autoreact.py:67:4)

@@ -272,7 +272,7 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
     }
     { let __s = &ts; std::fs::write(&__data_OUT_TS(), __s).unwrap(); __s.chars().count() as i64 };
     let mut missing = match roles {};
-    println!("{} 役職を書き出しました。絵がない役職: {}", match roles {}, { let __v = (match missing {}).clone(); if { let _ = &(__v); true } { __v } else { "なし" } });
+    println!("{} 役職を書き出しました。絵がない役職: {}", match roles {}, match missing {});
     0
 }
 

@@ -4592,11 +4592,13 @@ impl DbApiUsersIO {
         let mut offset = 0;
         while true {
             let mut response = todo!("UNIMPLEMENTED: method `execute` has no rule");
-            let mut page = (match response {} || !(vec![]).is_empty());
-            for row in page {
-                rows.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(format!("{}", row.get("user_id")))).unwrap()), (("balance").to_string(), serde_json::to_value(&((((row.get("balance") || (0 != 0))) as i64))).unwrap()), (("debt").to_string(), serde_json::to_value(&((((row.get("debt") || (0 != 0))) as i64))).unwrap())].into_iter().collect()));
+            let mut page = match response {};
+            {
+                let __never_0 = match page {};
+                let mut row = match __never_0 {};
+                rows.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(format!("{}", match row {}))).unwrap()), (("balance").to_string(), serde_json::to_value(&(((match row {}) as i64))).unwrap()), (("debt").to_string(), serde_json::to_value(&(((match row {}) as i64))).unwrap())].into_iter().collect()));
             }
-            if ((page).len() as i64) < PAGE_SIZE {
+            if match page {} {
                 return rows;
             }
             offset += PAGE_SIZE;
@@ -4615,16 +4617,16 @@ pub fn build_users_io() -> UsersIO {
 pub fn _read_json(path: &PathBuf) -> Value {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Value> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+        let mut __try_ret_2: Option<Value> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
             return Some(serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(path).unwrap()).unwrap());
             None
         }));
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -4632,26 +4634,26 @@ pub fn _read_json(path: &PathBuf) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "OSError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                             return Some({ let _ = (()); serde_json::Value::Null });
                             None
                         }));
-                        match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                        match __h_res_4 {
+                            Ok(__hr) => { __try_ret_2 = __hr; }
+                            Err(__hp) => { __try_pend_3 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return __v;
         }
     }
@@ -4668,7 +4670,7 @@ pub fn _write_json(path: &PathBuf, payload: &Value) {
 pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
     let mut rows = users_io.fetch_all();
     let mut pool_raw = _read_json(&(data_dir.join("economy_pool.json")));
-    let mut summary: Value = { let mut __dict_4 = serde_json::Map::new(); __dict_4.insert(("rows").to_string(), serde_json::to_value(&(rows)).unwrap()); for (__dk, __dv) in (summarize_users(rows)) { __dict_4.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } serde_json::Value::Object(__dict_4) };
+    let mut summary: Value = { let mut __dict_5 = serde_json::Map::new(); __dict_5.insert(("rows").to_string(), serde_json::to_value(&(rows)).unwrap()); for (__dk, __dv) in (summarize_users(rows)) { __dict_5.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } serde_json::Value::Object(__dict_5) };
     summary["pool"] = serde_json::to_value(&(if (pool_raw.is_object()) { Some(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "pool")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })) } else { { let _ = (()); None } })).unwrap();
     summary["treasury"] = serde_json::to_value(&(if (pool_raw.is_object()) { Some(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "treasury")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })) } else { { let _ = (()); None } })).unwrap();
     summary["already_reset"] = serde_json::to_value(&(is_reset_state(rows, &(pool_raw)))).unwrap();
@@ -4681,7 +4683,7 @@ pub fn apply_reset(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf, 
     let mut gambling_path = data_dir.join("gambling.json");
     let mut pool_raw = _read_json(&(pool_path));
     if is_reset_state(rows, &(pool_raw)) {
-        return { let mut __dict_5 = serde_json::Map::new(); __dict_5.insert(("already_reset").to_string(), serde_json::to_value(&(true)).unwrap()); for (__dk, __dv) in (summarize_users(rows)) { __dict_5.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_5.insert(("pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap()); serde_json::Value::Object(__dict_5) };
+        return { let mut __dict_6 = serde_json::Map::new(); __dict_6.insert(("already_reset").to_string(), serde_json::to_value(&(true)).unwrap()); for (__dk, __dv) in (summarize_users(rows)) { __dict_6.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_6.insert(("pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap()); serde_json::Value::Object(__dict_6) };
     }
     { let __r = if true { std::fs::create_dir_all(backup_dir) } else { std::fs::create_dir(backup_dir) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
     _write_json(&(backup_dir.join("users.json")), &(serde_json::to_value(&(rows)).unwrap()));
@@ -4701,7 +4703,7 @@ pub fn apply_reset(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf, 
         _write_json(&(gambling_path), &(clear_gambling_sessions(&(gambling_raw))));
     }
     let mut after = users_io.fetch_all();
-    { let mut __dict_6 = serde_json::Map::new(); __dict_6.insert(("already_reset").to_string(), serde_json::to_value(&(false)).unwrap()); __dict_6.insert(("backup_dir").to_string(), serde_json::to_value(&(backup_dir.to_string_lossy().into_owned())).unwrap()); for (__dk, __dv) in (summarize_users(after)) { __dict_6.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_6.insert(("pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap()); __dict_6.insert(("treasury").to_string(), serde_json::to_value(&(0)).unwrap()); serde_json::Value::Object(__dict_6) }
+    { let mut __dict_7 = serde_json::Map::new(); __dict_7.insert(("already_reset").to_string(), serde_json::to_value(&(false)).unwrap()); __dict_7.insert(("backup_dir").to_string(), serde_json::to_value(&(backup_dir.to_string_lossy().into_owned())).unwrap()); for (__dk, __dv) in (summarize_users(after)) { __dict_7.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_7.insert(("pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap()); __dict_7.insert(("treasury").to_string(), serde_json::to_value(&(0)).unwrap()); serde_json::Value::Object(__dict_7) }
 }
 
 pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf) -> Value {
@@ -4722,7 +4724,7 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
     }
     let mut after = users_io.fetch_all();
     let mut pool_raw = _read_json(&(data_dir.join("economy_pool.json")));
-    { let mut __dict_7 = serde_json::Map::new(); for (__dk, __dv) in (summarize_users(after)) { __dict_7.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_7.insert(("pool").to_string(), serde_json::to_value(&(if (pool_raw.is_object()) { serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "pool")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()); serde_json::Value::Object(__dict_7) }
+    { let mut __dict_8 = serde_json::Map::new(); for (__dk, __dv) in (summarize_users(after)) { __dict_8.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_8.insert(("pool").to_string(), serde_json::to_value(&(if (pool_raw.is_object()) { serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "pool")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()); serde_json::Value::Object(__dict_8) }
 }
 
 pub fn _print_summary(title: String, summary: &Value) {

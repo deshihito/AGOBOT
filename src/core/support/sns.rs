@@ -4603,8 +4603,8 @@ impl SnsNotifyMessage {
         }
         children.push(todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"));
         if __xlate_value_compare("in", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&(("youtube".to_string(), "github".to_string(), "rss".to_string()))).unwrap()) {
-            let mut title = __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("(タイトルなし)").to_string());
-            children.push((__XlateTextDisplay::new(format!("**{}**", title), None)).into_item());
+            let mut title = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+            children.push((__XlateTextDisplay::new(format!("**{}**", match title {}), None)).into_item());
             if (item.thumbnail).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 children.push((__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None)).into_item());
             }

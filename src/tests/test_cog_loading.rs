@@ -3146,7 +3146,7 @@ impl CogLoadingTest {
                 }
                 let mut module = sys.modules.get(ext);
                 {
-                    let __never_5 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known").as_object().unwrap().iter();
+                    let __never_5 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
                     let mut label = match __never_5 {};
                     let mut error = match __never_5 {};
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_cog_loading.py:61:20)

@@ -2439,7 +2439,7 @@ pub fn _retry_after(value: Option<String>) -> f64 {
             return __v;
         }
     }
-    std::cmp::max(1, f64::min(((seconds) as f64), ((300) as f64)))
+    f64::max(((1) as f64), ((f64::min(((seconds) as f64), ((300) as f64))) as f64))
 }
 
 pub async fn _call(route: Route, messages: Vec<Value>, max_tokens: i64, reasoning_effort: Option<String>) -> String {

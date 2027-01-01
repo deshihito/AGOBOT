@@ -1013,49 +1013,6 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
-trait __XlateOrStr {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
-}
-impl __XlateOrStr for String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.clone() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &&str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { (*self).to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
-    }
-}
 fn __xlate_bytes_repr(__b: &[u8]) -> String {
     let mut __out = String::from("b'");
     for &__c in __b {
@@ -4141,7 +4098,7 @@ impl QuestFetcher {
     }
     pub fn _fail(&mut self, message: String, retry_after: Option<f64>) -> QuestError {
         self._failures += 1;
-        let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) { retry_after.unwrap() } else { std::cmp::min(3600, todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)")) };
+        let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) { retry_after.unwrap() } else { { let _ = 3600; todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)") } };
         self._defer(std::cmp::max(delay, QUEST_POLL_SECONDS));
         self.last_error = Some(message.clone());
         QuestError::new(message)
@@ -4364,8 +4321,8 @@ impl QuestNotifyMessage {
             children.push((__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None)).into_item());
         }
         children.push((__XlateTextDisplay::new("### 🎯 新しい Discord Quest".to_string(), None)).into_item());
-        let mut title = __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("(タイトルなし)").to_string());
-        let mut lines = vec![format!("**{}**", title)];
+        let mut title = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+        let mut lines = vec![format!("**{}**", match title {})];
         if !(item.game).is_empty() {
             lines.push(format!("ゲーム: {}", discord.utils.escape_markdown(item.game)));
         }

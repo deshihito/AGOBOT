@@ -2812,7 +2812,7 @@ impl EmojisCatalogTest {
     pub fn test_constant_format(&mut self) {
         let mut pat = __XlatePattern::new(&"^<a?:[A-Za-z0-9_]+:[0-9]+>$");
         {
-            let __never_0 = todo!("UNIMPLEMENTED: dynamic `vars` has no Rust equivalent").iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>();
+            let __never_0 = todo!("UNIMPLEMENTED: dynamic `vars` has no Rust equivalent");
             let mut name = match __never_0 {};
             let mut value = match __never_0 {};
             if (match name {} || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {

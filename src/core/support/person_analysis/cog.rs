@@ -4418,8 +4418,8 @@ impl PersonAnalysisView {
         } else {
             let mut display = crate::core::general::user_names::fallback_name(self.center_id);
         }
-        let mut username = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if !(__v).is_empty() { __v } else { "" } };
-        (display, username.to_string())
+        let mut username = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        (display, match username {})
     }
     pub fn embed(&self) -> __XlateEmbed {
         if !(self.enabled) {

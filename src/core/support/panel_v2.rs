@@ -3178,7 +3178,7 @@ impl PanelLayoutView {
             __this._delete_message_on_timeout = match explicit {};
         } else {
             let mut own_timeout = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
-            let mut has_own_timeout = (match own_timeout {} && match own_timeout {});
+            let mut has_own_timeout = match own_timeout {};
             __this._delete_message_on_timeout = match has_own_timeout {};
         }
         __this._tracked_message = ();

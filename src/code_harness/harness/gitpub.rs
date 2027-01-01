@@ -997,6 +997,14 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1706,7 +1714,7 @@ impl GatewayGitBackend {
                                     let mut __try_ret_11: Option<(i64, Value)> = None;
                                     let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
                                     let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                        return Some((exc.code, serde_json::from_str::<serde_json::Value>(&{ let __v = (match raw {}).clone(); if { let _ = &(__v); true } { __v } else { "{}" } }).unwrap()));
+                                        return Some((exc.code, serde_json::from_str::<serde_json::Value>(&match raw {}).unwrap()));
                                         None
                                     }));
                                     match __try_res_10 {
@@ -1781,7 +1789,7 @@ impl GatewayGitBackend {
         if code != 200 {
             return format!("ERROR: {}", __str_of(&{ let __v = (__get(&body, "error")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("push failed (HTTP {})", code))).unwrap() } }));
         }
-        format!("OK: pushed branch {} ({})", __str_of(&__get(&body, "branch")), { let __v = (__get(&body, "pushed")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }.join(", "))
+        format!("OK: pushed branch {} ({})", __str_of(&__get(&body, "branch")), __xlate_join_value(&({ let __v = (__get(&body, "pushed")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }), ", "))
     }
     pub fn pull_request(&mut self, root: &PathBuf, title: Option<String>, body: Option<String>, repo: Option<String>) -> String {
         let (mut code, mut resp) = self._post("/internal/git/pull-request".to_string(), &(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(title)).unwrap()), (("body").to_string(), serde_json::to_value(&(body)).unwrap()), (("repo").to_string(), serde_json::to_value(&(repo)).unwrap())].into_iter().collect())));
@@ -1789,7 +1797,7 @@ impl GatewayGitBackend {
             return format!("ERROR: {}", __str_of(&{ let __v = (__get(&resp, "error")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("PR creation failed (HTTP {})", code))).unwrap() } }));
         }
         let mut urls = { let __v = (__get(&resp, "pr_urls")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
-        format!("{}{}", "OK: pull request created: ", { let __v = (urls.join(", ")).clone(); if !(__v).is_empty() { __v } else { ("(no url returned)").to_string() } })
+        format!("{}{}", "OK: pull request created: ", { let __v = (__xlate_join_value(&(urls), ", ")).clone(); if !(__v).is_empty() { __v } else { ("(no url returned)").to_string() } })
     }
 }
 

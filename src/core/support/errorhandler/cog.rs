@@ -2292,7 +2292,7 @@ impl ErrorHandler {
         if prefix_has_local_handler(ctx) {
             return;
         }
-        let mut usage = prefix_usage(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "!" } }.to_string());
+        let mut usage = prefix_usage(todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"), todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"));
         let (mut message, mut unexpected) = classify(error, usage);
         if unexpected {
             let mut error_id = new_error_id();

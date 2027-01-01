@@ -994,6 +994,14 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2164,7 +2172,7 @@ impl TrpgSession {
                 line.push_str(&format!(" 精神 {}/{}", __str_of(&(character).get("mental").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mental"))).clone()), __str_of(&(character).get("max_mental").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_mental"))).clone())));
             }
             if __truthy(&((character).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone())) {
-                line.push_str(&format!("{}{}", " 所持: ", (character).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().join("、")));
+                line.push_str(&format!("{}{}", " 所持: ", __xlate_join_value(&((character).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()), "、")));
             }
             lines.push(line.clone());
         }
