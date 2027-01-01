@@ -8323,11 +8323,13 @@ impl DrawCycleTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("embed").to_string()), ((kwargs)).clone(), self.__base.long_message, None);
         let mut gallery_urls: Vec<()> = Vec::new();
         for child in __xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string())).walk_children() {
-            for item in { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
-                gallery_urls.push({ let _ = &{ let _ = &item; () }; () });
+            {
+                let __never_33 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+                let mut item = match __never_33 {};
+                gallery_urls.push({ let _ = &todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known"); () });
             }
         }
-        __xlate_assert_in(__XlatePyVal::Str(("attachment://bingo_card.png").to_string()), __XlatePyVal::List((gallery_urls).iter().map(|__pyv_34| { let _ = (__pyv_34); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("attachment://bingo_card.png").to_string()), __XlatePyVal::List((gallery_urls).iter().map(|__pyv_35| { let _ = (__pyv_35); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("あと").to_string()), ((__xlate_py_attr((__xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string()))).clone(), "_body"))).clone(), self.__base.long_message, None);
     }
 }

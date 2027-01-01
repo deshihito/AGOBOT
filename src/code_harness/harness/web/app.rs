@@ -2773,7 +2773,7 @@ pub fn _http_json(url: String, method: String, token: Option<String>, data: Opti
                                 let mut __try_ret_13: Option<(i64, Value)> = None;
                                 let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
                                 let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                    return Some((exc.code, serde_json::from_str::<serde_json::Value>(&{ let __v = (match raw {}).clone(); if { let _ = &(__v); true } { __v } else { "{}" } }).unwrap()));
+                                    return Some((exc.code, serde_json::from_str::<serde_json::Value>(&match raw {}).unwrap()));
                                     None
                                 }));
                                 match __try_res_12 {

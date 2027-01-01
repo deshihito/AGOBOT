@@ -93,49 +93,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-trait __XlateOrStr {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
-}
-impl __XlateOrStr for String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.clone() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &&str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { (*self).to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
-    }
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker { raw() }

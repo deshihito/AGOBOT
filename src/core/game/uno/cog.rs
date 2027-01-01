@@ -988,6 +988,14 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -4332,7 +4340,7 @@ impl Uno {
             let mut remains: Vec<String> = Vec::new();
             for p_id in { let __v = &(game.get("players").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 if __xlate_value_compare("!=", &p_id, &serde_json::to_value(&(winner_id)).unwrap()) {
-                    let mut cards_str = (game.get("hands").cloned().unwrap_or(serde_json::Value::Null)).get((p_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p_id))).clone().join(", ");
+                    let mut cards_str = __xlate_join_value(&((game.get("hands").cloned().unwrap_or(serde_json::Value::Null)).get((p_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p_id))).clone()), ", ");
                     remains.push(format!("<@{}>: {} ({}枚)", __str_of(&p_id), cards_str, __len(&(game.get("hands").cloned().unwrap_or(serde_json::Value::Null)).get((p_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p_id))).clone())));
                 }
             }

@@ -2570,7 +2570,7 @@ impl WalletCog {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
                 let mut current = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).select("balance").eq("user_id", user_id).execute();
-                let mut old_balance = if current.data { (((todo!("UNIMPLEMENTED: method `get` has no rule") || (0 != 0))) as i64) } else { 0 };
+                let mut old_balance = if current.data { ((todo!("UNIMPLEMENTED: method `get` has no rule")) as i64) } else { 0 };
                 if current.data {
                     let mut updated = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).update(&(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(amount)).unwrap())].into_iter().collect())), HashMap::new()).eq("user_id", user_id).eq("balance", old_balance).execute();
                 } else {

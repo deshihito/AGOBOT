@@ -2919,8 +2919,8 @@ impl RestoreMixin {
             __data_logger().info(&format!("guild {}: 復旧先の VC が見つからないため音楽を復旧しません", guild_id));
             return false;
         }
-        let mut members = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } };
-        if !(members.iter().any(|m| !({ let _ = &(*m); false }))) {
+        let mut members = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match members {} {
             __data_logger().info(&format!("guild {}: VC に人がいないため音楽を復旧しません", guild_id));
             return false;
         }

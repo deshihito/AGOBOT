@@ -975,6 +975,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3924,11 +3932,11 @@ pub fn format_permission_report(results: Vec<Value>) -> String {
     let mut lines: Vec<String> = Vec::new();
     for r in results.iter().cloned() {
         if __truthy(&((r).get("skipped").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skipped"))).clone())) {
-            lines.push(format!("➖ **{}**: 確認していません（{}）", __str_of(&(r).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone()), (r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone().join("・")));
+            lines.push(format!("➖ **{}**: 確認していません（{}）", __str_of(&(r).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone()), __xlate_join_value(&((r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone()), "・")));
         } else if (__truthy(&((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone())) || __truthy(&((r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone()))) {
             let mut parts = vec![];
             if __truthy(&((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone())) {
-                parts.push(format!("{}{}", "足りない権限: ", (r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone().join("、")));
+                parts.push(format!("{}{}", "足りない権限: ", __xlate_join_value(&((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone()), "、")));
             }
             parts.extend((r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone());
             lines.push(format!("{}{}", format!("{} **{}**: ", FAILED, __str_of(&(r).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone())), parts.join(" / ")));

@@ -550,8 +550,8 @@ pub fn _grant_vc_exp(user: &Value, now: f64) -> bool {
     let mut accum = _as_float(__get(&user, "vc_accum_sec"), 0.0) + delta;
     user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
     let mut granted = false;
-    while accum >= crate::core::general::common::__data_VC_EXP_INTERVAL() {
-        accum -= crate::core::general::common::__data_VC_EXP_INTERVAL();
+    while accum >= ((crate::core::general::common::__data_VC_EXP_INTERVAL()) as f64) {
+        accum -= ((crate::core::general::common::__data_VC_EXP_INTERVAL()) as f64);
         user["vc_exp"] = serde_json::to_value(&(_as_int(__get(&user, "vc_exp"), 0) + VC_EXP_PER_GRANT)).unwrap();
         granted = true;
     }

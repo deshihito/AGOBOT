@@ -15,8 +15,6 @@
 //! 確認する。processing のまま古くなったオプは「中断」として failed に
 //! 倒す（買い・売りは冪等ではないため、再試行はしない）。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -877,16 +875,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2521,7 +2509,7 @@ pub fn build_snapshot(store: &Value, mut now: Option<__XlateDatetime>) -> Value 
     let mut halted = match __never_0 {};
     let mut reason = match __never_0 {};
     let mut history = match state {};
-    serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&((((match state {} || (0 != 0))) as f64))).unwrap()), (("history").to_string(), { let _ = (match history {}); serde_json::Value::Null }), (("halted").to_string(), { let _ = (match halted {}); serde_json::Value::Null }), (("haltReason").to_string(), serde_json::to_value(&(if match halted {} { match reason {} } else { serde_json::Value::String(("").to_string()) })).unwrap()), (("tradeCapAga").to_string(), { let _ = (todo!("UNIMPLEMENTED: method `trade_cap_aga` has no rule")); serde_json::Value::Null }), (("balances").to_string(), serde_json::to_value(&((match state {} || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))).items().into_iter().filter_map(|__comp_item| { let (user_id, amount) = __comp_item.clone(); Some((format!("{}", user_id), ((amount) as f64))) }).collect::<std::collections::HashMap<_, _>>())).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(now.clone().unwrap().astimezone(__data_JST()).isoformat())).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&(((match state {}) as f64))).unwrap()), (("history").to_string(), { let _ = (match history {}); serde_json::Value::Null }), (("halted").to_string(), { let _ = (match halted {}); serde_json::Value::Null }), (("haltReason").to_string(), serde_json::to_value(&(if match halted {} { match reason {} } else { serde_json::Value::String(("").to_string()) })).unwrap()), (("tradeCapAga").to_string(), { let _ = (todo!("UNIMPLEMENTED: method `trade_cap_aga` has no rule")); serde_json::Value::Null }), (("balances").to_string(), { let _ = (todo!("UNIMPLEMENTED: method `items` has no rule")); serde_json::Value::Null }), (("updatedAt").to_string(), serde_json::to_value(&(now.clone().unwrap().astimezone(__data_JST()).isoformat())).unwrap())].into_iter().collect())
 }
 
 pub struct WorldBoxMarketBridge {
@@ -2545,7 +2533,7 @@ impl WorldBoxMarketBridge {
         }
         let mut handled = 0;
         {
-            let __never_1 = match records {}.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>();
+            let __never_1 = match records {};
             let mut key = match __never_1 {};
             let mut raw = match __never_1 {};
             if handled >= limit {

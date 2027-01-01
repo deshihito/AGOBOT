@@ -974,6 +974,14 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3958,7 +3966,7 @@ impl PlaceView {
         let mut options = vec![];
         for idx in game.available_cards().iter().cloned() {
             let (mut _owner, mut words) = { let __seq = &({ let __v = &((game.pool).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (idx) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
-            options.push(__XlateSelectOption::new(__xlate_slice_str(&words.join("、"), None, Some(100 as i64), None), format!("{}", idx), None, None, false));
+            options.push(__XlateSelectOption::new(__xlate_slice_str(&__xlate_join_value(&(words), "、"), None, Some(100 as i64), None), format!("{}", idx), None, None, false));
         }
         let mut card_select = todo!("UNIMPLEMENTED: discord.ui.Select keyword 'options' type is not provable");
         // UNIMPLEMENTED: function `on_card` has unannotated parameter(s): inter (core/game/yotsuba/cog.py:76:8)

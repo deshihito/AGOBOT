@@ -1906,16 +1906,18 @@ pub fn _room_members(room_name: String) -> Vec<Value> {
     let mut members: Vec<Value> = Vec::<serde_json::Value>::new();
     for vc in __data_GLOBAL_ROOMS().get(&room_name).cloned().unwrap_or(vec![]) {
         let mut channel = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
-        for member in { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
-            if { let _ = &member; false } {
+        {
+            let __never_12 = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            let mut member = match __never_12 {};
+            if todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known") {
                 continue;
             }
-            let mut member_id = { let _ = &member; () };
-            if ({ let _ = (member_id); true } || seen.contains(&member_id)) {
+            let mut member_id = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+            if (match member_id {} || match member_id {}) {
                 continue;
             }
-            { seen.insert(member_id); };
-            members.push(serde_json::to_value(&((member, todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")))).unwrap());
+            { seen.insert(match member_id {}); };
+            members.push((match member {}, todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")));
         }
     }
     members
@@ -1956,16 +1958,16 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
                 _remove_vc_from_rooms(vc);
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_13: Option<()> = None;
-                    let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut __try_ret_14: Option<()> = None;
+                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                         vc.stop_listening();
                         None
                     }));
-                    match __try_res_12 {
+                    match __try_res_13 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_13 = __r;
+                                __try_ret_14 = __r;
                             } else {
                             }
                         }
@@ -1973,26 +1975,26 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         __data_logger().debug(&format!("{}", "stop_listening 失敗 (無視)"));
                                         None
                                     }));
-                                    match __h_res_15 {
-                                        Ok(__hr) => { __try_ret_13 = __hr; }
-                                        Err(__hp) => { __try_pend_14 = Some(__hp); }
+                                    match __h_res_16 {
+                                        Ok(__hr) => { __try_ret_14 = __hr; }
+                                        Err(__hp) => { __try_pend_15 = Some(__hp); }
                                     }
                                 } else {
-                                    __try_pend_14 = Some(__payload);
+                                    __try_pend_15 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_14 = Some(__payload);
+                                __try_pend_15 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_14 {
+                    if let Some(__p) = __try_pend_15 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_13 {
+                    if let Some(__v) = __try_ret_14 {
                         return;
                     }
                 }
@@ -2005,16 +2007,16 @@ pub async fn _disconnect_and_cleanup(vc: VoiceRecvClient) {
     _remove_vc_from_rooms(vc);
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_17: Option<()> = None;
-        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+        let mut __try_ret_18: Option<()> = None;
+        let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
             vc.stop_listening();
             None
         }));
-        match __try_res_16 {
+        match __try_res_17 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_17 = __r;
+                    __try_ret_18 = __r;
                 } else {
                 }
             }
@@ -2022,41 +2024,41 @@ pub async fn _disconnect_and_cleanup(vc: VoiceRecvClient) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             __data_logger().debug(&format!("{}", "stop_listening 失敗 (無視)"));
                             None
                         }));
-                        match __h_res_19 {
-                            Ok(__hr) => { __try_ret_17 = __hr; }
-                            Err(__hp) => { __try_pend_18 = Some(__hp); }
+                        match __h_res_20 {
+                            Ok(__hr) => { __try_ret_18 = __hr; }
+                            Err(__hp) => { __try_pend_19 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_19 = Some(__payload);
                     }
                 } else {
-                    __try_pend_18 = Some(__payload);
+                    __try_pend_19 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_18 {
+        if let Some(__p) = __try_pend_19 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_17 {
+        if let Some(__v) = __try_ret_18 {
             return;
         }
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_21: Option<()> = None;
-        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
+        let mut __try_ret_22: Option<()> = None;
+        let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_21 = __xlate_catch_future((async || -> Option<()> {
             (vc.disconnect()).await;
             None
         })()).await;
-        match __try_res_20 {
+        match __try_res_21 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_21 = __r;
+                    __try_ret_22 = __r;
                 } else {
                 }
             }
@@ -2064,26 +2066,26 @@ pub async fn _disconnect_and_cleanup(vc: VoiceRecvClient) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             __data_logger().debug(&format!("{}", "disconnect 失敗 (無視)"));
                             None
                         }));
-                        match __h_res_23 {
-                            Ok(__hr) => { __try_ret_21 = __hr; }
-                            Err(__hp) => { __try_pend_22 = Some(__hp); }
+                        match __h_res_24 {
+                            Ok(__hr) => { __try_ret_22 = __hr; }
+                            Err(__hp) => { __try_pend_23 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_23 = Some(__payload);
                     }
                 } else {
-                    __try_pend_22 = Some(__payload);
+                    __try_pend_23 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_22 {
+        if let Some(__p) = __try_pend_23 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_21 {
+        if let Some(__v) = __try_ret_22 {
             return;
         }
     }
@@ -2122,16 +2124,16 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_25: Option<()> = None;
-            let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_26: Option<()> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/rooms.py:24:4)
                 None
             }));
-            match __try_res_24 {
+            match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_25 = __r;
+                        __try_ret_26 = __r;
                     } else {
                     }
                 }
@@ -2139,26 +2141,26 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 let mut np = ();
                                 None
                             }));
-                            match __h_res_27 {
-                                Ok(__hr) => { __try_ret_25 = __hr; }
-                                Err(__hp) => { __try_pend_26 = Some(__hp); }
+                            match __h_res_28 {
+                                Ok(__hr) => { __try_ret_26 = __hr; }
+                                Err(__hp) => { __try_pend_27 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_26 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     } else {
-                        __try_pend_26 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_26 {
+            if let Some(__p) = __try_pend_27 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_25 {
+            if let Some(__v) = __try_ret_26 {
                 return;
             }
         }

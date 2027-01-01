@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -1628,8 +1626,8 @@ impl AutoplayMixin {
             return false;
         }
         let mut channel = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
-        let mut members = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().filter(|m| !({ let _ = &(**m); false })).map(|m| ((*m)).clone()).collect::<Vec<_>>();
-        if !(!(members).is_empty()) {
+        let mut members = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+        if match members {} {
             return false;
         }
         if state["queue"].full() {
@@ -1637,13 +1635,13 @@ impl AutoplayMixin {
         }
         let mut store = crate::core::vc::music::history::get_store();
         store.__base.maybe_flush();
-        let mut histories = members.iter().map(|m| (((*m).id).clone(), store.user_tracks((*m).id))).collect::<std::collections::HashMap<_, _>>();
+        let mut histories = match members {};
         let mut related = (self._fetch_related_tracks(guild_id, state)).await;
         let mut global_pool = store.all_tracks();
         let mut exclude = self._autoplay_exclude_keys(state);
-        let mut member_names = members.iter().map(|m| (((*m).id).clone(), { let __v = ({ let _ = &(*m); () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &(*m); "" }).clone(); if !(__v).is_empty() { __v } else { "メンバー" } } } })).collect::<std::collections::HashMap<_, _>>();
+        let mut member_names = match members {};
         for _attempt in 0..3 {
-            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(histories, Some(related), Some(global_pool), exclude, todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch"), state.get("autoplay_last_user_id"));
+            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(match histories {}, Some(related), Some(global_pool), exclude, todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch"), state.get("autoplay_last_user_id"));
             if picked.is_none() {
                 return false;
             }
@@ -1655,7 +1653,7 @@ impl AutoplayMixin {
             }
             let mut label: String = String::new();
             if kind.as_str() == "history" {
-                label = format!("{}の履歴から", member_names.get(__get(&candidate, "user_id"), "メンバー"));
+                label = format!("{}の履歴から", match member_names {});
             } else if kind.as_str() == "related" {
                 label = "関連曲".to_string();
             } else {

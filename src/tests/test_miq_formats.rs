@@ -981,6 +981,14 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -10521,7 +10529,7 @@ impl MiqMoreFormatsTest {
         let mut text = "あいうえおかきくけこさしすせそたちつてと";
         let (mut columns, mut adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns(text.to_string(), font, 200);
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((columns).iter().map(|__pyv_47| __xlate_py_from_json((__pyv_47))).collect())]), __XlatePyVal::Int(((2)) as i128), "greater_equal", self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str(("").to_string()), "join", vec![__XlatePyVal::List(((columns.iter().cloned().map(|col| col.join(""))).collect::<Vec<_>>()).iter().map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string())).collect())]), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str(("").to_string()), "join", vec![__XlatePyVal::List(((columns.iter().cloned().map(|col| __xlate_join_value(&(col), ""))).collect::<Vec<_>>()).iter().map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string())).collect())]), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         for col in columns.iter().cloned() {
             __xlate_assert_cmp(__xlate_py_binop("*", __xlate_py_builtin("len", vec![__xlate_py_from_json(&(col))]), __XlatePyVal::Int(((adv)) as i128)), __XlatePyVal::Int(((200)) as i128), "less_equal", self.__base.long_message, None);
         }
@@ -10529,7 +10537,7 @@ impl MiqMoreFormatsTest {
     pub fn test_vertical_columns_newline_breaks_column(&mut self) {
         let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).clone().map(|__x| __str_of(&(__x))), 40);
         let (mut columns, mut _adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns("あっ\nイク\nあう".to_string(), font, 1000);
-        __xlate_assert_eq(__XlatePyVal::List((columns.iter().map(|col| (*col).join("")).collect::<Vec<_>>()).iter().map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あっ").to_string()), __XlatePyVal::Str(("イク").to_string()), __XlatePyVal::Str(("あう").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((columns.iter().map(|col| __xlate_join_value(&((*col)), "")).collect::<Vec<_>>()).iter().map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あっ").to_string()), __XlatePyVal::Str(("イク").to_string()), __XlatePyVal::Str(("あう").to_string())]), self.__base.long_message, None);
     }
     pub fn test_fit_vertical_fits_width(&mut self) {
         let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = crate::core::general::miq::miq_styles::_miq_fit_vertical(("長い文章を縦書きにすると列が増えていきます").repeat(((4)).max(0) as usize), (self.font_path).clone().map(|__x| __str_of(&(__x))), 300, 400, 50, 20);

@@ -1013,6 +1013,14 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+fn __xlate_join_value(__v: &serde_json::Value, __sep: &str) -> String {
+    match __v {
+        serde_json::Value::Array(__a) => __a.iter().map(|__x| __x.as_str().map(|__s| __s.to_string()).unwrap_or_else(|| __xlate_raise("TypeError", "sequence item: expected str instance".to_string()))).collect::<Vec<String>>().join(__sep),
+        serde_json::Value::Object(__m) => __m.keys().cloned().collect::<Vec<String>>().join(__sep),
+        serde_json::Value::String(__s) => __s.chars().map(|__c| __c.to_string()).collect::<Vec<String>>().join(__sep),
+        _ => __xlate_raise("TypeError", "can only join an iterable".to_string()),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -4428,7 +4436,7 @@ impl WordleGame {
         format!("Wordle（{}）", mode)
     }
     pub fn board_body(&mut self, reveal: bool) -> String {
-        let mut lines = self.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let cols = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(format!("{}　`{}`　{}", cols.join(""), todo!("UNIMPLEMENTED: method `upper` has no rule"), __str_of(&u.get("display_name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())))) }).collect::<Vec<_>>();
+        let mut lines = self.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let cols = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(format!("{}　`{}`　{}", __xlate_join_value(&(cols), ""), todo!("UNIMPLEMENTED: method `upper` has no rule"), __str_of(&u.get("display_name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())))) }).collect::<Vec<_>>();
         lines.extend({ let __seq = (vec!["⬜⬜⬜⬜⬜".to_string()]); let __n = ((MAX_GUESSES - ((self.guesses).len() as i64))).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
         let mut st = self.letter_status();
         let mut used = { let __v = (({ let mut __v = st.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|c| format!("{}{}", todo!("UNIMPLEMENTED: method `upper` has no rule"), __str_of(&(st).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone())))).collect::<Vec<_>>().join(" ")).clone(); if !(__v).is_empty() { __v } else { "まだありません".to_string() } };

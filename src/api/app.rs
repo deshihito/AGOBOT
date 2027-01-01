@@ -1603,10 +1603,10 @@ pub fn _pool(request: Request) -> ConnectionPool {
 }
 
 pub fn _database_error(exc: Error) -> HTTPException {
-    let mut state = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "DATABASE_ERROR" } };
+    let mut state = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
     let mut diagnostic = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
-    let mut message = { let __v = (todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known")).clone(); if { let _ = (__v); false } { __v } else { "Database operation failed" } };
-    __data_log().warning(&format!("Database request failed ({}): {}", state, message));
+    let mut message = todo!("UNIMPLEMENTED: dynamic `getattr` target/attribute is not statically known");
+    __data_log().warning(&format!("Database request failed ({}): {}", match state {}, match message {}));
     HTTPException()
 }
 

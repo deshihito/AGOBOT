@@ -2822,7 +2822,7 @@ impl Guess {
             if match current {} {
                 return { None };
             }
-            let mut old_balance = (((match current {} || (0 != 0))) as i64);
+            let mut old_balance = ((match current {}) as i64);
             let mut new_balance = std::cmp::max(0, old_balance + delta);
             let mut result = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
             if match result {} {

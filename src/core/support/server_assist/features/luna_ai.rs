@@ -1750,6 +1750,9 @@ impl<T> __XlateDeque<T> {
             }
         }
     }
+    pub fn push(&mut self, __x: T) {
+        self.append(__x);
+    }
     pub fn appendleft(&mut self, __x: T) {
         if self.maxlen == Some(0) {
             return;
@@ -6377,7 +6380,7 @@ pub fn _log_db_error(action: String, exc: BaseException) {
 pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
     if match rows {} {
-        return format!("{}", __XlateOrStr::__xlate_or_str((match rows {}).clone(), || ("").to_string()));
+        return format!("{}", match rows {});
     }
     "".to_string()
 }
@@ -6397,23 +6400,23 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
 
 pub fn _load_recent_turns_sync(client: &Value, channel_id: i64, limit: i64) -> Vec<Value> {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    { let mut __v = { let __v = (match rows {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }.clone(); __v.reverse(); __v }.into_iter().collect::<Vec<_>>()
+    match rows {}
 }
 
 pub fn _load_unintegrated_sync(client: &Value, channel_id: i64, limit: i64) -> Vec<Value> {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    { let __v = (match rows {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }.into_iter().collect::<Vec<_>>()
+    match rows {}
 }
 
 pub fn _count_unintegrated_sync(client: &Value, channel_id: i64) -> i64 {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    (({ let __v = (match rows {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }).len() as i64)
+    match rows {}
 }
 
 pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id: i64) {
     todo!("UNIMPLEMENTED: method `execute` has no rule");
     let mut recent = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    let mut keep_from = prune_keep_from_id({ let __v = (match recent {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }.into_iter().map(|row| row.get("id")).collect::<Vec<_>>());
+    let mut keep_from = prune_keep_from_id(match recent {});
     if keep_from.is_some() {
         todo!("UNIMPLEMENTED: method `execute` has no rule");
     }

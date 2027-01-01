@@ -1080,6 +1080,9 @@ impl<T> __XlateDeque<T> {
             }
         }
     }
+    pub fn push(&mut self, __x: T) {
+        self.append(__x);
+    }
     pub fn appendleft(&mut self, __x: T) {
         if self.maxlen == Some(0) {
             return;
